@@ -8,15 +8,16 @@
 
 Hi, I'm **Mohamed**, a level-2 nursing student at the **Faculty of Nursing, Egyptian
 Chinese University (ECU)**. Before our Applied Nutrition exam I built a revision site
-for my classmates — then I turned it into one home for all our subjects:
-pick your subject, and you get the same study experience for each one.
+for my classmates — then classmates from other levels asked for their subjects too,
+so it became one home for ECU Nursing subjects: pick your level and subject,
+and you get the same study experience for each one.
 
 It brings the whole course together in one place: every lecture as a clear mind map with
 Arabic explanations, questions you can solve with instant feedback, the doctor's revision
 session turned into interactive practice, and a final exam to test yourself before the
 real thing. No accounts, no downloads — just open the link and start studying.
 
-**▶️ Try it live:** https://h7am0.github.io/ECU-Nursing/ *(Applied Nutrition ready; other subjects are added before their exams)*
+**▶️ Try it live:** https://h7am0.github.io/ECU-Nursing/ *(Biochemistry, Applied Nutrition, Chinese, Health Assessment and Pathophysiology)*
 
 **📢 Community:** revision PDFs and updates are shared on the ECU Nursing Telegram channel —
 [https://t.me/ecu_nursing](https://t.me/ecu_nursing)
