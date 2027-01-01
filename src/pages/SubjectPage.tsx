@@ -13,9 +13,10 @@ const loaders: Record<string, () => Promise<SubjectContent>> = {
   biochemistry: () => import("../data/biochemistry").then(m => m.biochemistryContent),
 };
 
-type Tab = "overview" | "topics" | "doctor" | "revision" | "flashcards" | "exam";
+type Tab = "overview" | "topics" | "visual" | "doctor" | "revision" | "flashcards" | "exam";
 const TABS: { key: Tab; label: string; icon: string }[] = [
   { key: "overview", label: "خريطة المنهج", icon: "🗺️" },
+  { key: "visual", label: "ملخصات بصرية", icon: "🖼️" },
   { key: "topics", label: "الموضوعات والأسئلة", icon: "📚" },
   { key: "doctor", label: "مراجعة الدكتور", icon: "⭐" },
   { key: "revision", label: "المراجعة النهائية", icon: "🔁" },
@@ -56,7 +57,7 @@ export default function SubjectPage() {
       ) : (
         <>
           <div className="flex gap-1.5 mt-5 overflow-x-auto pb-1" role="tablist">
-            {TABS.filter(t => !(t.key === "doctor" && content.hideDoctorRevision)).map(t => (
+            {TABS.filter(t => !(t.key === "doctor" && content.hideDoctorRevision) && !(t.key === "visual" && !content.visualSummaries?.length)).map(t => (
               <button key={t.key} onClick={() => setTab(t.key)}
                 className={`arabic-text shrink-0 px-3 py-2 rounded-xl text-sm font-bold transition-colors ${tab === t.key ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
                 {t.icon} {t.label}
@@ -67,6 +68,13 @@ export default function SubjectPage() {
           {tab === "overview" && (
             <div className="mt-5 space-y-3">
               <p className="arabic-text leading-relaxed bg-card border border-border rounded-2xl px-5 py-4">{content.overviewAr}</p>
+              {content.visualSummaries?.length ? (
+                <button onClick={() => setTab("visual")}
+                  className="w-full text-center bg-gradient-to-l from-teal-600 to-sky-600 text-white rounded-2xl px-5 py-4 font-bold shadow-sm hover:opacity-95 transition-opacity">
+                  <span className="arabic-text block">🖼️ ملخصات بصرية للامتحان ({content.visualSummaries.length} صور)</span>
+                  <span className="arabic-text block text-sm font-medium text-white/85 mt-1">إنفوجرافيك لكل موضوع بترجمة عربي وصندوق «لازم تحفظ» — دوس عشان تشوفها وتكبرها</span>
+                </button>
+              ) : null}
               {content.topics.map(t => (
                 <button key={t.id} onClick={() => { setTopicId(t.id); setTab("topics"); }}
                   className="w-full text-left bg-card border border-border rounded-2xl px-5 py-4 hover:border-primary transition-colors">
@@ -80,6 +88,31 @@ export default function SubjectPage() {
               </p>
             </div>
           )}
+
+          {tab === "visual" && content.visualSummaries?.length ? (
+            <div className="mt-5 space-y-6">
+              <div className="bg-card border border-border rounded-2xl px-5 py-4 text-center">
+                <p className="arabic-text font-bold">🖼️ ملخصات بصرية للامتحان</p>
+                <p className="arabic-text text-sm text-muted-foreground mt-1 leading-relaxed">
+                  كل صورة ملخصة موضوع من المحاضرات، إنجليزي وترجمة عربي وصندوق «لازم تحفظ».
+                  دوس على أي صورة عشان تكبرها وتقراها براحتك، واحفظها على موبايلك لليلة الامتحان.
+                </p>
+              </div>
+              {content.visualSummaries.map(v => (
+                <figure key={v.src} className="bg-card border border-border rounded-2xl p-3 shadow-sm">
+                  <a href={v.src} target="_blank" rel="noreferrer" aria-label={`تكبير صورة ${v.title}`}>
+                    <img src={v.src} alt={v.title} loading="lazy" decoding="async"
+                      className={`w-full h-auto rounded-xl bg-white ${v.orientation === "portrait" ? "max-w-xl mx-auto" : ""}`} />
+                  </a>
+                  <figcaption className="px-2 pt-3 pb-1">
+                    <span className="font-bold block">{v.title}</span>
+                    <span className="arabic-text block text-sm text-muted-foreground leading-relaxed mt-1">{v.captionAr}</span>
+                    <a href={v.src} target="_blank" rel="noreferrer" className="arabic-text inline-block mt-2 text-sm font-bold text-primary hover:underline">🔍 افتحها بحجمها الكامل</a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ) : null}
 
           {tab === "topics" && (
             topic ? (

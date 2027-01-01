@@ -41,6 +41,13 @@ export interface DoctorRevisionSection {
   questions: DoctorRevisionQuestion[];
 }
 
+export interface VisualSummary {
+  src: string;
+  title: string;
+  captionAr: string;
+  orientation: "portrait" | "landscape";
+}
+
 export interface SubjectContent {
   id: string;
   overviewAr: string;
@@ -65,6 +72,8 @@ export interface SubjectContent {
    * section, and never fill it with invented questions).
    */
   hideDoctorRevision?: boolean;
+  /** Infographic visual summaries (NotebookLM), lazy-loaded gallery. */
+  visualSummaries?: VisualSummary[];
   examMinutes: number;
   /** What is still missing from LMS (lectures / doctor revision / video). */
   gapsAr: string[];

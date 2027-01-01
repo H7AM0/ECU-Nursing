@@ -1097,6 +1097,14 @@ export const biochemistryContent: SubjectContent = {
   doctorRevision,
   doctorEmphasisSourceAr:
     "الأسئلة دي من دليل دراسة المحاضرة 3 (الدهون) وكويز وحالة محاضرة المعادن للدكتورة مروة دهبي.",
+  visualSummaries: [
+    { src: "images/infographics/biochem-summary.webp", title: "Biochemistry — High-Yield Exam Summary", captionAr: "الملخص الشامل للمادة كلها في صورة واحدة: إنزيمات وكربوهيدرات وبروتين وأحماض نووية ومعادن، مع صندوق «لازم تحفظ». ابدأ بيها ليلة الامتحان.", orientation: "landscape" },
+    { src: "images/infographics/biochem-enzymes.webp", title: "Enzymes", captionAr: "الإنزيمات: التركيب والتسمية والتصنيف والإنزيمات الإكلينيكية، بترجمة عربي تحت المصطلحات المهمة.", orientation: "portrait" },
+    { src: "images/infographics/biochem-carbohydrate.webp", title: "Carbohydrate Metabolism", captionAr: "أيض الكربوهيدرات: الجليكوليزيس ودورة كريبس وتكوين الجلوكوز والجليكوجين، ومسارات سكر الدم.", orientation: "landscape" },
+    { src: "images/infographics/biochem-protein.webp", title: "Protein Metabolism", captionAr: "أيض البروتين والأحماض الأمينية: التصنيف ونقل الأمين ALT وAST وأهم النقاط اللي تتحفظ صم.", orientation: "portrait" },
+    { src: "images/infographics/biochem-nucleic-acids.webp", title: "Nucleic Acids", captionAr: "الأحماض النووية: DNA مقابل RNA والقواعد النيتروجينية والـ Central Dogma من DNA لـ RNA لبروتين.", orientation: "landscape" },
+    { src: "images/infographics/biochem-minerals.webp", title: "Minerals", captionAr: "المعادن: النحاس ومرض ويلسون، الزنك، اليود والغدة الدرقية، والفلورايد، وأعراض النقص لكل معدن.", orientation: "portrait" },
+  ],
   examMinutes: 30,
   gapsAr: [
     "محاضرة المقدمة (5 صفحات) أهدافها بتذكر سحب الدم والأنابيب والمنظّم (buffer) والمحاليل الوريدية، لكن الشرح الموجود في الملف بيقف عند البلازما والسيرم، فالموضوع اتبنى على اللي موجود فعلًا.",
