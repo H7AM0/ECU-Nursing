@@ -69,20 +69,12 @@ export default function App() {
         <main className="max-w-5xl mx-auto px-4 pb-16">
           <PageSwitch />
         </main>
-        <footer className="text-center py-6 text-sm text-muted-foreground border-t border-border mt-8">
-          <p className="font-medium">ECU Nursing</p>
-          <p className="mt-1">Prepared and organized by ECU Nursing Telegram Channel</p>
-          <a
-            href="https://t.me/ecu_nursing"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block mt-2 text-primary hover:underline font-semibold"
-          >
-            📢 Join ECU Nursing Telegram Channel — t.me/ecu_nursing
-          </a>
-          <p className="mt-4 text-xs">
-            Made with 🤍 by{" "}
-            <span className="font-semibold text-foreground">Hamo • حـمــو</span>
+        <footer className="text-center py-5 text-sm text-muted-foreground border-t border-border mt-8 px-4">
+          <p className="arabic-text">
+            <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer" className="text-primary hover:underline font-bold">📢 قناة ECU Nursing على تيليجرام</a>
+          </p>
+          <p className="mt-2 text-xs">
+            Made with 🤍 by <span className="font-semibold text-foreground">Hamo • حـمــو</span>
             {" · "}
             <a href="https://www.instagram.com/by_7amo/" target="_blank" rel="noreferrer" className="text-primary hover:underline font-semibold">Instagram</a>
             {" · "}

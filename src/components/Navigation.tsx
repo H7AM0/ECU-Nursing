@@ -34,6 +34,10 @@ export default function Navigation({ dark, onToggleDark }: Props) {
   const [toolsOpen, setToolsOpen] = useState(false);
 
   const subjectRoutes = ["/lecture", "/overview", "/doctor-revision", "/revision", "/exam", "/search", "/flashcards", "/starred"];
+  // Declutter: Applied-Nutrition links only inside that subject.
+  // On the subjects home / other subjects the bar is just المواد + Telegram.
+  const inApplied = location === "/applied-nutrition" || subjectRoutes.some(r => location.startsWith(r));
+  const visibleLinks = inApplied ? mainLinks : mainLinks.slice(0, 1);
   const isActive = (to: string) =>
     to === "/"
       ? location === "/" || location.startsWith("/subject/")
@@ -69,12 +73,13 @@ export default function Navigation({ dark, onToggleDark }: Props) {
 
         {/* Desktop */}
         <div className="hidden lg:flex items-center gap-1">
-          {mainLinks.map(l => (
+          {visibleLinks.map(l => (
             <Link key={l.to} href={l.to} className={linkClass(isActive(l.to))}>
               {l.label}
             </Link>
           ))}
 
+          {inApplied && (
           <div className="relative">
             <button
               onClick={() => setToolsOpen(o => !o)}
@@ -101,6 +106,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
               </div>
             )}
           </div>
+          )}
 
           <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
             className="ml-1 px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
@@ -112,6 +118,13 @@ export default function Navigation({ dark, onToggleDark }: Props) {
         {/* Mobile */}
         <div className="lg:hidden flex items-center gap-2">
           {darkToggle}
+          {!inApplied && (
+            <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+              className="px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0077b5] text-white">
+              Telegram
+            </a>
+          )}
+          {inApplied && (
           <button
             className="p-2 rounded-lg hover:bg-muted"
             onClick={() => setMobileOpen(o => !o)}
@@ -122,13 +135,14 @@ export default function Navigation({ dark, onToggleDark }: Props) {
             <div className="w-5 h-0.5 bg-foreground mb-1"></div>
             <div className="w-5 h-0.5 bg-foreground"></div>
           </button>
+          )}
         </div>
       </div>
 
       {/* Mobile menu */}
       {mobileOpen && (
         <div className="lg:hidden bg-card border-t border-border px-4 pb-4 pt-2 space-y-1">
-          {mainLinks.map(l => (
+          {visibleLinks.map(l => (
             <Link key={l.to} href={l.to} onClick={() => setMobileOpen(false)}
               className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive(l.to)

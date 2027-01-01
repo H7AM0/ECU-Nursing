@@ -9,7 +9,7 @@ import Logo from "../components/Logo";
  */
 export default function SubjectsPage() {
   return (
-    <div className="pt-8">
+    <div className="pt-6">
       <header className="text-center">
         <div className="flex justify-center"><Logo size={72} /></div>
         <h1 className="font-extrabold text-2xl sm:text-3xl text-foreground mt-2">
@@ -32,26 +32,7 @@ export default function SubjectsPage() {
         </div>
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-3 mt-8 text-center rise-in" style={{animationDelay:"80ms"}}>
-        {[["🗺️","١ · افهم المنهج","خريطة منهج ومحاضرات مترجمة بالعربي"],["⭐","٢ · راجع مع الدكتور","مراجعة الدكتور بس في المواد اللي نزلت مراجعتها، بتصحيح فوري"],["⏱️","٣ · اختبر نفسك","امتحان تدريبي بمؤقت وتقرير أخطاء"]].map(([i,h,d])=>(
-          <div key={h} className="step-card bg-card border border-border rounded-2xl px-4 py-4">
-            <p className="text-2xl" aria-hidden>{i}</p>
-            <p className="arabic-text font-bold text-foreground mt-1">{h}</p>
-            <p className="arabic-text text-sm text-muted-foreground mt-1">{d}</p>
-          </div>
-        ))}
-      </div>
-      <p className="arabic-text text-center text-sm font-bold mt-5"><span className="inline-block bg-red-600/15 text-red-500 dark:text-red-300 border border-red-500/30 rounded-full px-4 py-1.5">⏰ أقرب امتحان: Biochemistry وApplied Nutrition — الأحد 3 يناير</span></p>
-      <p className="arabic-text text-center text-sm font-semibold text-foreground mt-4">⏰ وقتك ضيق؟ ادخل مادتك ← مراجعة الدكتور ⭐ (لو نزلت) أو المراجعة النهائية ← امتحان بمؤقت</p>
-
-      <Link href="/subject/biochemistry" className="card-lift flex items-center gap-4 mt-5 bg-card border border-border rounded-2xl p-3 shadow-sm hover:border-primary transition-colors">
-        <img src="images/infographics/biochem-summary.webp" alt="Biochemistry high-yield exam summary infographic" loading="lazy" decoding="async" className="w-24 sm:w-32 h-auto rounded-xl bg-white shrink-0" />
-        <span className="min-w-0">
-          <span className="arabic-text block font-extrabold">🖼️ ملخصات Biochemistry البصرية (6 صور)</span>
-          <span className="arabic-text block text-sm text-muted-foreground mt-1">إنفوجرافيك لكل موضوع بترجمة عربي وصندوق «لازم تحفظ»</span>
-          <span className="arabic-text block text-sm font-bold text-primary mt-1">شوفها في مادة البايو ←</span>
-        </span>
-      </Link>
+      <p className="arabic-text text-center text-sm font-bold mt-6"><span className="inline-block bg-red-600/15 text-red-500 dark:text-red-300 border border-red-500/30 rounded-full px-4 py-1.5">⏰ أقرب امتحان: Biochemistry وApplied Nutrition — الأحد 3 يناير</span></p>
 
       {([1,2] as const).map(level => (
       <section key={level}>
@@ -85,11 +66,6 @@ export default function SubjectsPage() {
                 📅 الامتحان: {s.examDate} · {s.examTime}
               </p>
               <p className="arabic-text text-sm text-muted-foreground mt-1">{s.noteAr}</p>
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                {s.questionTypesAr.map(q => (
-                  <span key={q} className="arabic-text text-xs font-semibold bg-muted text-foreground/80 border border-border px-2 py-1 rounded-full">{q}</span>
-                ))}
-              </div>
               <p className="arabic-text text-sm font-bold text-primary mt-3 group-hover:underline">
                 {s.status === "ready" ? "ادخل المادة ←" : "شوف التفاصيل ←"}
               </p>
@@ -101,20 +77,12 @@ export default function SubjectsPage() {
       ))}
 
       
-      <div className="text-center mt-10 bg-card border border-border rounded-2xl px-5 py-6">
-        <p className="arabic-text font-bold text-foreground">📢 ملفات المراجعة والتحديثات على تيليجرام</p>
-        <p className="arabic-text text-sm text-muted-foreground mt-1">
-          كل مادة بتتجهز قبل امتحانها، والإعلان بينزل على القناة أول ما تخلص.
-        </p>
-        <a
-          href="https://t.me/ecu_nursing"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-block mt-4 px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors"
-        >
-          📢 Join ECU Nursing Telegram Channel
+      <p className="text-center mt-10">
+        <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+          className="arabic-text inline-block px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
+          📢 ملفات المراجعة والتحديثات على تيليجرام
         </a>
-      </div>
+      </p>
     </div>
   );
 }

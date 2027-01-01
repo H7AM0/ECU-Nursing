@@ -162,7 +162,7 @@ export default function HomePage() {
   const overallPercent = totalQuestions === 0 ? 0 : Math.round((answeredTotal / totalQuestions) * 100);
 
   return (
-    <div className="py-8 space-y-10">
+    <div className="py-6 space-y-8">
       {/* 1 — Hero + duas */}
       <section className="text-center">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-1">ECU Nursing</h1>
@@ -181,26 +181,6 @@ export default function HomePage() {
         </div>
 
         <SalahCard />
-      </section>
-
-      {/* 2 — Course map first: big picture before any revision */}
-      <section>
-        <Link href="/overview"
-          className="card-lift block rounded-2xl border border-primary/50 bg-card p-5 text-center overflow-hidden relative">
-          <span aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-1.5"
-            style={{ background: "linear-gradient(90deg,#f59e0b,#22c55e,#3b82f6,#a855f7,#eab308)" }} />
-          <p className="arabic-text font-extrabold text-lg text-foreground">
-            🗺️ أول مرة؟ خد فكرة عن المنهج الأول
-          </p>
-          <p className="arabic-text text-sm text-muted-foreground mt-1.5 leading-relaxed">
-            مش هتفهم المراجعة وانت مش عارف المنهج بيتكلم عن إيه — شوف خريطة الـ 11 محاضرة
-            بألوانها وقصتها في 5 دقائق، وبعدين راجع واختبر نفسك.
-          </p>
-          <p className="arabic-text text-sm font-bold text-primary mt-3">
-            افهم الخريطة ← راجع مع الدكتور ← اختبر نفسك
-          </p>
-        </Link>
       </section>
 
       {/* 3 — Fast path */}
@@ -289,27 +269,6 @@ export default function HomePage() {
             );
           })}
         </div>
-      </section>
-
-      {/* Matching game showcase */}
-      <section>
-        <Link href="/lecture/1"
-          className="card-lift block bg-card border border-border hover:border-primary rounded-2xl p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="arabic-text font-extrabold text-foreground">🔗 لعبة التوصيل Matching</p>
-              <p className="arabic-text text-sm text-muted-foreground mt-1">
-                اضغط على المصطلح وبعدين تعريفه — موجودة جوه كل محاضرة وفي الامتحان النهائي،
-                الصح بيقفل أخضر والغلط بيتهز 😄
-              </p>
-            </div>
-            <div aria-hidden="true" className="flex items-center gap-2 text-xs font-bold">
-              <span className="match-chip px-2.5 py-1.5 rounded-lg border border-amber-400 bg-amber-50 dark:bg-amber-950 text-amber-800 dark:text-amber-300">Glucose</span>
-              <span className="text-primary">⇄</span>
-              <span className="match-chip px-2.5 py-1.5 rounded-lg border border-green-400 bg-green-50 dark:bg-green-950 text-green-800 dark:text-green-300">Monosaccharide ✅</span>
-            </div>
-          </div>
-        </Link>
       </section>
 
       {/* 4 — Study tools */}

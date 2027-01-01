@@ -16,13 +16,13 @@ const loaders: Record<string, () => Promise<SubjectContent>> = {
 
 type Tab = "overview" | "topics" | "visual" | "doctor" | "revision" | "flashcards" | "exam";
 const TABS: { key: Tab; label: string; icon: string }[] = [
-  { key: "overview", label: "خريطة المنهج", icon: "🗺️" },
-  { key: "visual", label: "ملخصات بصرية", icon: "🖼️" },
-  { key: "topics", label: "الموضوعات والأسئلة", icon: "📚" },
+  { key: "overview", label: "المنهج", icon: "🗺️" },
+  { key: "visual", label: "صور", icon: "🖼️" },
+  { key: "topics", label: "موضوعات", icon: "📚" },
   { key: "doctor", label: "مراجعة الدكتور", icon: "⭐" },
-  { key: "revision", label: "المراجعة النهائية", icon: "🔁" },
+  { key: "revision", label: "مراجعة نهائية", icon: "🔁" },
   { key: "flashcards", label: "فلاش كاردز", icon: "🃏" },
-  { key: "exam", label: "امتحان متوقع بمؤقت", icon: "⏱️" },
+  { key: "exam", label: "امتحان تدريبي", icon: "⏱️" },
 ];
 
 export default function SubjectPage() {
@@ -55,10 +55,10 @@ export default function SubjectPage() {
         <p className="arabic-text text-white/85 mt-1">{subject.nameAr} · {subject.code} · الامتحان {subject.examDate} ({subject.examTime})</p>
       </div>
 
-      <div className="bg-card border border-border rounded-2xl px-5 py-4 mt-4 text-center">
-        <p className="arabic-text font-bold leading-relaxed">اللهم علمنا ما ينفعنا وانفعنا بما علمتنا وزدنا علماً واجعل هذا العلم حجة لنا لا علينا ووفقنا لما تحب وترضى 🤲</p>
-        <p className="arabic-text text-sm text-primary font-bold mt-2">اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين</p>
-      </div>
+      <p className="arabic-text text-center text-sm font-bold leading-relaxed mt-4 px-2">
+        اللهم علمنا ما ينفعنا وانفعنا بما علمتنا وزدنا علماً ووفقنا لما تحب وترضى 🤲
+        <span className="block text-primary mt-1">اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين</span>
+      </p>
 
       {!content ? (
         <p className="arabic-text text-center text-muted-foreground py-16">⏳ جاري التحميل…</p>
@@ -75,12 +75,14 @@ export default function SubjectPage() {
 
           {tab === "overview" && (
             <div className="mt-5 space-y-3">
-              <p className="arabic-text leading-relaxed bg-card border border-border rounded-2xl px-5 py-4">{content.overviewAr}</p>
+              <details className="bg-card border border-border rounded-2xl px-5 py-3">
+                <summary className="arabic-text font-bold cursor-pointer">ℹ️ عن المادة وطريقة المذاكرة</summary>
+                <p className="arabic-text leading-relaxed text-sm text-muted-foreground mt-2">{content.overviewAr}</p>
+              </details>
               {content.visualSummaries?.length ? (
                 <button onClick={() => setTab("visual")}
                   className="w-full text-center bg-gradient-to-l from-teal-600 to-sky-600 text-white rounded-2xl px-5 py-4 font-bold shadow-sm hover:opacity-95 transition-opacity">
-                  <span className="arabic-text block">🖼️ ملخصات بصرية للامتحان ({content.visualSummaries.length} صور)</span>
-                  <span className="arabic-text block text-sm font-medium text-white/85 mt-1">إنفوجرافيك لكل موضوع بترجمة عربي وصندوق «لازم تحفظ» — دوس عشان تشوفها وتكبرها</span>
+                  <span className="arabic-text block">🖼️ ملخصات بصرية ({content.visualSummaries.length} صور) — دوس تشوفها</span>
                 </button>
               ) : null}
               {content.topics.map(t => (
