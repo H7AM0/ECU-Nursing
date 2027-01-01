@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 import { revisionQuestions, mustKnowNumbers, examTips, type RevisionQuestion } from "../data/revisionQuestions";
 import StarButton from "../components/StarButton";
 
@@ -88,6 +89,7 @@ export default function DoctorRevisionPage() {
 
   return (
     <div className="py-6">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="مراجعة الدكتور" />
       <div className="text-center mb-6">
         <div className="text-4xl mb-2">📄</div>
         <h1 className="text-2xl font-extrabold text-primary mb-1">Doctor's Revision</h1>

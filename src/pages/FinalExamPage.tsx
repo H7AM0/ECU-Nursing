@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from "react";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 import StarButton from "../components/StarButton";
 import MatchingGame from "../components/MatchingGame";
 import ExamProgress from "../components/ExamProgress";
@@ -329,14 +330,16 @@ export default function FinalExamPage() {
 
   return (
     <div className="pb-8">
-      <div className="py-6 text-center">
+      <div className="py-6">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="الامتحان التدريبي" />
+      <div className="text-center">
         <div className="text-4xl mb-2">📝</div>
         <h1 className="text-2xl font-extrabold text-primary mb-1">Final Exam</h1>
         <p className="arabic-text text-muted-foreground text-sm">الامتحان النهائي — Applied Nutrition</p>
         <p className="text-sm text-muted-foreground mt-2">
           {finalExamMCQs.length} MCQ • {finalExamFills.length} Fill-in-Blank • {finalExamMatching.length} Matching Sets
         </p>
-        <p className="text-xs text-muted-foreground mt-1">Covers all 11 lectures • Instant feedback on every answer</p>
+        <p className="text-xs text-muted-foreground mt-1">Covers the numbered lectures and supplementary materials • Instant feedback on every answer</p>
       </div>
 
       <div className="flex gap-1 my-4 bg-muted p-1 rounded-xl max-w-md mx-auto">
@@ -353,11 +356,11 @@ export default function FinalExamPage() {
       {mode === "timed" ? <div key="timed" className="tab-panel"><TimedExam /></div> : (<div key="practice" className="tab-panel">
       <ScoreBanner correct={totalCorrect} total={totalPossible} answered={totalAnswered} />
 
-      <div className="flex gap-1 my-4 bg-muted p-1 rounded-xl overflow-x-auto">
+      <div className="grid grid-cols-3 gap-1 my-4 bg-muted p-1 rounded-xl" role="tablist" aria-label="أقسام الامتحان التدريبي">
         {tabs.map(t => (
           <button key={t.key}
             onClick={() => setTab(t.key)}
-            className={`flex-1 min-w-fit py-2.5 px-3 rounded-lg text-xs font-medium transition-colors whitespace-nowrap ${
+            className={`min-h-11 py-2.5 px-2 rounded-lg text-xs font-medium transition-colors ${
               tab === t.key ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -397,6 +400,7 @@ export default function FinalExamPage() {
           className="inline-flex items-center gap-2 px-6 py-3 bg-[#0077b5] text-white rounded-xl font-semibold hover:bg-[#00669c] transition-colors">
           Join → t.me/ecu_nursing
         </a>
+      </div>
       </div>
     </div>
   );

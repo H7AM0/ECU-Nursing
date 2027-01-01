@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 import { Link } from "wouter";
 import { getStarred, removeStarred, type StarredQuestion } from "../lib/starred";
 
@@ -70,6 +71,7 @@ export default function StarredPage() {
 
   return (
     <div className="py-6">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="الأسئلة الصعبة" />
       <div className="text-center mb-6">
         <div className="text-4xl mb-2">⭐</div>
         <h1 className="text-2xl font-extrabold text-primary mb-1">Hard Questions</h1>

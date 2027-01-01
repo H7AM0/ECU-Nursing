@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 import { revisionSections } from "../data/revisionData";
 
 const colorBg: Record<string, string> = {
@@ -41,6 +42,7 @@ export default function FinalRevisionPage() {
 
   return (
     <div className="py-6">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="المراجعة النهائية" />
       <div className="text-center mb-6">
         <div className="text-4xl mb-2">📋</div>
         <h1 className="text-2xl font-extrabold text-primary mb-1">Final Revision Summary</h1>

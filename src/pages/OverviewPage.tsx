@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link } from "wouter";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 
 /*
  * Course Map (خريطة المنهج) — the big picture before any revision.
@@ -141,7 +142,7 @@ function LectureCard({ lec, index }: { lec: OverviewLecture; index: number }) {
         </span>
         <div className="min-w-0">
           <p className="text-[11px] font-extrabold tracking-wide" style={{ color: lec.color }}>
-            LECTURE {lec.id}
+            {lec.id <= 4 ? `LECTURE ${lec.id}` : "مادة مساعدة منفصلة"}
           </p>
           <h4 className="font-bold text-foreground leading-tight">{lec.title}</h4>
           <p className="arabic-text text-xs text-muted-foreground">{lec.arabicTitle}</p>
@@ -170,7 +171,7 @@ function LectureCard({ lec, index }: { lec: OverviewLecture; index: number }) {
         <Link href={`/lecture/${lec.id}`}
           className="flex-shrink-0 text-xs font-bold text-white px-3 py-1.5 rounded-lg transition-transform hover:-translate-y-0.5"
           style={{ background: lec.color }}>
-          ادخل المحاضرة
+          {lec.id <= 4 ? "ادخل المحاضرة" : "ادخل المادة المساعدة"}
         </Link>
       </div>
     </article>
@@ -201,6 +202,7 @@ export default function OverviewPage() {
 
   return (
     <div ref={ref} className="py-8 space-y-10">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="خريطة المنهج" />
       {/* Hero */}
       <section className="text-center">
         <p className="text-4xl mb-2" aria-hidden="true">🗺️</p>
@@ -226,13 +228,13 @@ export default function OverviewPage() {
           className="overview-line absolute top-2 bottom-2 start-0 w-[3px] rounded-full" />
         <GroupSection
           title="الأساسيات — العناصر الغذائية"
-          subtitle="المحاضرات ١–٤: إيه اللي بناكله وإزاي الجسم بيستخدمه"
+          subtitle="المحاضرات المرقمة ١–٤: إيه اللي بناكله وإزاي الجسم بيستخدمه"
           color="#22c55e"
           lectures={basics}
         />
         <GroupSection
-          title="أمراض وعلاج غذائي"
-          subtitle="المحاضرات ٥–١١: لما الأكل يبقى جزء من المرض وجزء من العلاج"
+          title="مواد مساعدة منفصلة — أمراض وعلاج غذائي"
+          subtitle="لما الأكل يبقى جزء من المرض وجزء من العلاج"
           color="#3b82f6"
           lectures={diseases}
         />

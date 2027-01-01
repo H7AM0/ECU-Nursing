@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 import { revisionQuestions, mustKnowNumbers } from "../data/revisionQuestions";
 import { storage } from "../lib/storage";
 
@@ -86,6 +87,7 @@ export default function FlashcardsPage() {
 
   return (
     <div className="py-6 max-w-2xl mx-auto">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="فلاش كاردز" />
       <div className="text-center mb-6">
         <div className="text-4xl mb-2">🃏</div>
         <h1 className="text-2xl font-extrabold text-primary mb-1">Flashcards</h1>

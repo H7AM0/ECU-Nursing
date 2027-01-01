@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { Fragment, useState, useEffect } from "react";
 import { Link } from "wouter";
 import { lectureMeta } from "../data/lectureData";
 import { lectureAnsweredCount, lecturePercent } from "../lib/progress";
 import { storage } from "../lib/storage";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 
 /*
  * Home page = one clear story for a student before the exam:
@@ -128,7 +129,7 @@ function ShareButtons() {
 }
 
 const fastPath = [
-  { to: "/overview", title: "🗺️ خريطة المنهج", desc: "خد فكرة عن الـ 11 محاضرة الأول — 5 دقائق بس" },
+  { to: "/overview", title: "🗺️ خريطة المنهج", desc: "خد فكرة عن المحاضرات المرقمة والمواد المساعدة الأول — 5 دقائق بس" },
   { to: "/doctor-revision", title: "مراجعة الدكتور", desc: "حل الأسئلة التفاعلية وابدأ باللي عليها نجمة ★" },
   { to: "/revision", title: "Final Revision Summary", desc: "أهم نقاط كل محاضرة في كروت سريعة" },
   { to: "/exam", title: "Final Exam", desc: "اختبر نفسك في 50 سؤال — تدريب أو بمؤقت" },
@@ -163,12 +164,13 @@ export default function HomePage() {
 
   return (
     <div className="py-6 space-y-8">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="قائمة المادة" />
       {/* 1 — Hero + duas */}
       <section className="text-center">
         <h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-1">ECU Nursing</h1>
         <h2 className="text-xl font-semibold text-foreground mb-2">Applied Nutrition 🥗</h2>
         <p className="arabic-text text-muted-foreground text-sm max-w-lg mx-auto">
-          دليل المذاكرة التفاعلي الكامل — 11 محاضرة، خرائط ذهنية مترجمة، أسئلة بتصحيح فوري،
+          دليل المذاكرة التفاعلي — 4 محاضرات مرقمة ومواد مساعدة منفصلة، خرائط ذهنية مترجمة، أسئلة بتصحيح فوري،
           مراجعة الدكتور، وامتحان نهائي
         </p>
 
@@ -206,7 +208,7 @@ export default function HomePage() {
 
       {/* 3 — Lectures + progress */}
       <section>
-        <SectionHeading title="📚 المحاضرات الـ 11" hint="اضغط على أي محاضرة تبدأ" />
+        <SectionHeading title="📚 المحاضرات والمواد المساعدة" hint="اختار قسم واحد وابدأ" />
 
         <div className="mb-4 bg-card border border-border rounded-2xl p-4 flex items-center gap-4">
           <svg className="progress-ring" width="52" height="52" viewBox="0 0 52 52" role="img" aria-label={`تقدمك ${overallPercent}%`}>
@@ -223,7 +225,7 @@ export default function HomePage() {
             <p className="arabic-text text-xs text-muted-foreground mt-0.5">
               {doneCount === lectureMeta.length
                 ? "🎉 ذاكرت كل المحاضرات! جاهز للامتحان"
-                : `خلصت MCQ ${doneCount} من ${lectureMeta.length} محاضرة — جوه كل محاضرة: خريطة ذهنية، نقاط إرباك، 20 MCQ، Matching وFill`}
+                : `خلصت MCQ ${doneCount} من ${lectureMeta.length} موضوع — جوه كل موضوع: خريطة ذهنية، نقاط إرباك، 20 MCQ، Matching وFill`}
             </p>
             <div className="h-2 bg-muted rounded-full overflow-hidden mt-2">
               <div className="progress-fill h-full w-full bg-primary rounded-full"
@@ -232,12 +234,17 @@ export default function HomePage() {
           </div>
         </div>
 
+        <h4 className="arabic-text font-extrabold text-lg mb-3">المحاضرات المرقمة</h4>
         <div className="grid sm:grid-cols-2 gap-3">
           {lectureMeta.map((lec, lecIndex) => {
             const isDone = doneLectures.has(lec.id);
             const score = mcqScores.get(lec.id);
             const percent = lecturePercent(lec.id, lec.mcqCount);
             return (
+              <Fragment key={lec.id}>
+              {lec.id === 5 && (
+                <h4 className="arabic-text font-extrabold text-lg mt-5 mb-1 sm:col-span-2">مواد مساعدة منفصلة</h4>
+              )}
               <Link key={lec.id} href={`/lecture/${lec.id}`}
                 style={{ animationDelay: `${Math.min(lecIndex, 3) * 40}ms` }}
                 className="lecture-card card-enter flex items-start gap-3 p-4 rounded-2xl border border-border bg-card hover:border-primary"
@@ -250,7 +257,7 @@ export default function HomePage() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-primary">Lecture {lec.id}</span>
+                    <span className="text-xs font-bold text-primary">{lec.id <= 4 ? `Lecture ${lec.id}` : "مادة مساعدة"}</span>
                     {isDone && score && (
                       <span className="text-xs font-bold text-green-700 dark:text-green-400">✅ {score}</span>
                     )}
@@ -266,6 +273,7 @@ export default function HomePage() {
                 </div>
                 <span className="flex-shrink-0 text-xs font-bold text-muted-foreground">{percent}%</span>
               </Link>
+              </Fragment>
             );
           })}
         </div>

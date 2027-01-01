@@ -6,6 +6,7 @@ import { lectureMeta, loadLecture, type Lecture } from "../data/lectureData";
 import MindMapSection from "../components/MindMapSection";
 import ConfusionSection from "../components/ConfusionSection";
 import QuizSection from "../components/QuizSection";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 
 const colorText: Record<string, string> = {
   blue: "text-blue-700 dark:text-blue-400", green: "text-green-700 dark:text-green-400",
@@ -96,8 +97,8 @@ export default function LecturePage() {
   const [lecture, setLecture] = useState<Lecture | null>(null);
   const [notFound, setNotFound] = useState(false);
   // Section lives in the URL: Back steps through sections first.
-  const [, navigate] = useLocation();
-  const rawSection = new URLSearchParams(useSearch()).get("section");
+  const [location, navigate] = useLocation();
+  const rawSection = new URLSearchParams(location.split("?")[1] ?? useSearch()).get("section");
   const section: Section = SECTIONS.includes(rawSection as Section) ? (rawSection as Section) : "map";
   const setSection = (s: Section) => navigate(`/lecture/${id}?section=${s}`);
 
@@ -148,6 +149,7 @@ export default function LecturePage() {
 
   return (
     <div className="py-6">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current={`${lecture.id <= 4 ? `Lecture ${lecture.id}` : "مادة مساعدة"} · ${lecture.arabicTitle} · ${SECTION_META[section].arabic}`} />
       <button onClick={() => goBack("/applied-nutrition", navigate)}
         className="arabic-text inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline mb-4">
         → رجوع للنقطة اللي قبلها
@@ -157,7 +159,7 @@ export default function LecturePage() {
       <div className={`flex items-start gap-4 mb-5 p-4 bg-gradient-to-r from-primary/5 to-primary/10 rounded-2xl border-2 ${colorBorder[lecture.color]}/30`}>
         <span className="text-4xl">{lecture.icon}</span>
         <div className="flex-1 min-w-0">
-          <div className="text-xs font-semibold text-muted-foreground mb-0.5">Lecture {lecture.id} of 11 — Applied Nutrition</div>
+          <div className="text-xs font-semibold text-muted-foreground mb-0.5">{lecture.id <= 4 ? `Lecture ${lecture.id} — Applied Nutrition` : "مادة مساعدة منفصلة — Applied Nutrition"}</div>
           <h1 className={`text-xl font-extrabold ${colorText[lecture.color]}`}>{lecture.title}</h1>
           <p className="arabic-text text-sm text-muted-foreground mt-0.5">{lecture.arabicTitle}</p>
           <div className="flex flex-wrap gap-1.5 mt-2">
@@ -170,15 +172,15 @@ export default function LecturePage() {
 
       {/* Section Progress Bar */}
       <div className="mb-5">
-        <div className="flex gap-1 overflow-x-auto pb-1">
+        <div className="grid grid-cols-2 sm:flex gap-1" role="tablist" aria-label="أقسام المحاضرة أو المادة المساعدة">
           {SECTIONS.map((s, i) => {
             const meta = SECTION_META[s];
             const isActive = section === s;
             const isPast = SECTIONS.indexOf(section) > i;
             return (
               <button key={s}
-                onClick={() => goSection(s)}
-                className={`flex-1 min-w-fit flex flex-col items-center py-2 px-2 rounded-xl text-xs font-medium card-lift whitespace-nowrap border-2 ${
+                onClick={() => goSection(s)} role="tab" aria-selected={isActive} aria-current={isActive ? "page" : undefined}
+                className={`flex-1 flex flex-col items-center py-2 px-2 rounded-xl text-xs font-medium card-lift border-2 ${
                   isActive
                     ? `${colorBg[lecture.color]} text-white border-transparent shadow-md scale-105`
                     : isPast
@@ -187,8 +189,8 @@ export default function LecturePage() {
                 }`}
               >
                 <span className="text-base">{isPast && !isActive ? "✅" : meta.icon}</span>
-                <span className="hidden sm:block mt-0.5">{meta.label}</span>
-                <span className="arabic-text text-xs opacity-80">{meta.arabic}</span>
+                <span className="mt-0.5">{meta.label}</span>
+                <span className="arabic-text text-xs opacity-80">{meta.arabic}{isActive ? " · أنت هنا" : ""}</span>
               </button>
             );
           })}
@@ -279,7 +281,7 @@ export default function LecturePage() {
                 onClick={() => setTimeout(scrollTop, 50)}
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white ${colorBg[lecture.color]} hover:opacity-90 card-lift`}
               >
-                Next Lecture → {nextLec.title.split(" ").slice(0,3).join(" ")}…
+                {nextLec.id <= 4 ? "المحاضرة اللي بعدها" : "المادة المساعدة اللي بعدها"} ← {nextLec.title.split(" ").slice(0,3).join(" ")}…
               </Link>
             )}
           </div>
@@ -295,7 +297,7 @@ export default function LecturePage() {
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors group">
             <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
             <div>
-              <div className="text-xs text-muted-foreground">Previous Lecture</div>
+              <div className="arabic-text text-xs text-muted-foreground">{prevLec.id <= 4 ? "المحاضرة اللي قبلها" : "المادة المساعدة اللي قبلها"}</div>
               <div className="font-medium">{prevLec.title}</div>
             </div>
           </Link>
@@ -306,7 +308,7 @@ export default function LecturePage() {
             onClick={() => setTimeout(scrollTop, 50)}
             className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors text-right group">
             <div>
-              <div className="text-xs text-muted-foreground">Next Lecture</div>
+              <div className="arabic-text text-xs text-muted-foreground">{nextLec.id <= 4 ? "المحاضرة اللي بعدها" : "المادة المساعدة اللي بعدها"}</div>
               <div className="font-medium">{nextLec.title}</div>
             </div>
             <span className="group-hover:translate-x-0.5 transition-transform">→</span>

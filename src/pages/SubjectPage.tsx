@@ -8,6 +8,8 @@ import QuizSection from "../components/QuizSection";
 import ExamProgress from "../components/ExamProgress";
 import { celebrateSmall, prefersReducedMotion } from "../lib/motion";
 import { shuffledAll } from "../lib/shuffleOptions";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
+import { groupedTopics, topicNavigation } from "../lib/subjectNavigation";
 
 const loaders: Record<string, () => Promise<SubjectContent>> = {
   chinese: () => import("../data/chinese").then(m => m.chineseContent),
@@ -18,9 +20,9 @@ const loaders: Record<string, () => Promise<SubjectContent>> = {
 
 type Tab = "overview" | "topics" | "visual" | "doctor" | "revision" | "flashcards" | "exam";
 const TABS: { key: Tab; label: string; icon: string }[] = [
-  { key: "overview", label: "المنهج", icon: "🗺️" },
-  { key: "visual", label: "صور", icon: "🖼️" },
-  { key: "topics", label: "موضوعات", icon: "📚" },
+  { key: "overview", label: "قائمة المادة", icon: "🗺️" },
+  { key: "visual", label: "ملخصات بصرية", icon: "🖼️" },
+  { key: "topics", label: "المحاضرات والموضوعات", icon: "📚" },
   { key: "doctor", label: "مراجعة الدكتور", icon: "⭐" },
   { key: "revision", label: "مراجعة نهائية", icon: "🔁" },
   { key: "flashcards", label: "فلاش كاردز", icon: "🃏" },
@@ -28,9 +30,9 @@ const TABS: { key: Tab; label: string; icon: string }[] = [
 ];
 
 const TAB_HINTS: Record<Tab, string> = {
-  overview: "دي خريطة المادة: كل الموضوعات قدامك، دوس على أي موضوع تبدأ بيه.",
+  overview: "دي قائمة المادة مرتبة زي المصدر. اختار قسم واحد وابدأ منه.",
   visual: "صور ملخصة للامتحان — دوس على الصورة تكبرها وتحفظها على موبايلك.",
-  topics: "كل موضوع فيه خريطة ذهنية ونقاط إرباك وأسئلة تدريب بتصحيح فوري.",
+  topics: "اختار محاضرة أو موضوع، وبعدها افتح الخريطة والشرح أو نقاط الإرباك أو الأسئلة — قسم واحد في كل مرة.",
   doctor: "أسئلة ونقاط الدكتور نفسه بس، من ملفاته وفيديو المراجعة — مفيش حاجة متوقعة هنا.",
   revision: "أهم نقاط المادة مركزة لليلة الامتحان — دوس على العنوان يفتح النقاط.",
   flashcards: "كروت سريعة للحفظ: شوف السؤال، فكّر، وبعدين دوس على الكارت تشوف الإجابة.",
@@ -38,24 +40,29 @@ const TAB_HINTS: Record<Tab, string> = {
 };
 
 export default function SubjectPage() {
-  const { id } = useParams<{ id: string }>();
+  const { id: rawId } = useParams<{ id: string }>();
+  const id = rawId?.split("?")[0] ?? "";
   const subject = subjects.find(s => s.id === id);
   const [content, setContent] = useState<SubjectContent | null>(null);
   // Tab + topic live in the URL, so Back returns to the exact
   // previous point (and links can point straight at a topic).
-  const [, navigate] = useLocation();
-  const params = new URLSearchParams(useSearch());
+  const [location, navigate] = useLocation();
+  const params = new URLSearchParams(location.split("?")[1] ?? useSearch());
   const rawTab = params.get("tab");
   const tab: Tab = TABS.some(x => x.key === rawTab) ? (rawTab as Tab) : "overview";
   const topicId = Number(params.get("topic")) || null;
-  const go = (nextTab: Tab, nextTopic: number | null = null) => {
+  const rawSection = params.get("section");
+  const topicSection = rawSection === "confusion" || rawSection === "questions" ? rawSection : "map";
+  const go = (nextTab: Tab, nextTopic: number | null = null, nextSection: string | null = null) => {
     const q = new URLSearchParams({ tab: nextTab });
     if (nextTopic) q.set("topic", String(nextTopic));
+    if (nextSection) q.set("section", nextSection);
     navigate(`/subject/${id}?${q.toString()}`);
     window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   };
   const setTab = (next: Tab) => go(next);
   const setTopicId = (next: number | null) => go("topics", next);
+  const setTopicSection = (next: string) => go("topics", topicId, next);
 
   useEffect(() => {
     setContent(null);
@@ -72,9 +79,16 @@ export default function SubjectPage() {
     ((content.doctorRevision?.some(sec => sec.questions.length > 0) ?? false) ||
      (content.doctorEmphasis?.some(sec => sec.points.length > 0) ?? false));
 
+  const topicNav = topic ? topicNavigation(subject.id, topic) : null;
+  const currentTabLabel = TABS.find(t => t.key === tab)?.label;
+  const breadcrumbCurrent = topic && tab === "topics"
+    ? `${currentTabLabel} · ${topicNav?.arabicTitle}`
+    : currentTabLabel;
+
   return (
     <div className="pt-6">
-      <div className={`bg-gradient-to-l ${subject.color} rounded-3xl px-6 py-7 text-center shadow-sm`}>
+      <SubjectBreadcrumb subjectName={subject.name} subjectHref={`/subject/${subject.id}`} current={breadcrumbCurrent} />
+      <div className={`bg-gradient-to-l ${subject.color} rounded-3xl px-5 sm:px-6 py-7 text-center shadow-sm`}>
         <p className="text-4xl" aria-hidden>{subject.icon}</p>
         <h1 className="font-extrabold text-2xl text-white mt-2">{subject.name}</h1>
         <p className="arabic-text text-white/85 mt-1">{subject.nameAr} · {subject.code} · الامتحان {subject.examDate} ({subject.examTime})</p>
@@ -89,11 +103,11 @@ export default function SubjectPage() {
         <p className="arabic-text text-center text-muted-foreground py-16">⏳ جاري التحميل…</p>
       ) : (
         <>
-          <div className="flex gap-1.5 mt-5 overflow-x-auto pb-1" role="tablist">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex gap-1.5 mt-5" role="tablist" aria-label="أقسام المادة">
             {TABS.filter(t => !(t.key === "doctor" && !hasDoctorRevision) && !(t.key === "visual" && !content.visualSummaries?.length)).map(t => (
-              <button key={t.key} onClick={() => setTab(t.key)}
-                className={`arabic-text shrink-0 px-3 py-2 rounded-xl text-sm font-bold transition-colors ${tab === t.key ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
-                {t.icon} {t.label}
+              <button key={t.key} onClick={() => setTab(t.key)} role="tab" aria-selected={tab === t.key} aria-current={tab === t.key ? "page" : undefined}
+                className={`arabic-text min-h-11 px-3 py-2 rounded-xl text-sm font-bold transition-colors ${tab === t.key ? "bg-primary text-primary-foreground ring-2 ring-primary/40" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
+                <span aria-hidden>{t.icon}</span> {t.label}{tab === t.key ? " · أنت هنا" : ""}
               </button>
             ))}
           </div>
@@ -114,14 +128,7 @@ export default function SubjectPage() {
                   <span className="arabic-text block">🖼️ ملخصات بصرية ({content.visualSummaries.length} صور) — دوس تشوفها</span>
                 </button>
               ) : null}
-              {content.topics.map(t => (
-                <button key={t.id} onClick={() => go("topics", t.id)}
-                  className="w-full text-left bg-card border border-border rounded-2xl px-5 py-4 hover:border-primary transition-colors">
-                  <span className="text-xl mr-2" aria-hidden>{t.icon}</span>
-                  <span className="font-bold">{t.id}. {t.title}</span>
-                  <span className="arabic-text block text-sm text-muted-foreground mt-1">{t.arabicTitle} · {t.mcqs.length} سؤال تدريب</span>
-                </button>
-              ))}
+<TopicList subjectId={subject.id} content={content} onOpen={id => go("topics", id)} showQuestionCount />
               <p className="arabic-text text-xs text-muted-foreground leading-relaxed">
                 {hasDoctorRevision
                   ? "ملحوظة: أسئلة الموضوعات والامتحان المتوقع تدريب من المحاضرات، وأسئلة «مراجعة الدكتور» لوحدها من ملفات مراجعة الدكتور وبنك الأسئلة فقط — مش مخلوطين ببعض."
@@ -158,27 +165,50 @@ export default function SubjectPage() {
           {tab === "topics" && (
             topic ? (
               <div className="mt-5">
-                <button onClick={() => setTopicId(null)} className="arabic-text font-bold text-primary hover:underline">→ كل الموضوعات</button>
-                <h2 className="font-extrabold text-xl mt-3">{topic.icon} {topic.title}</h2>
-                <p className="arabic-text text-muted-foreground">{topic.arabicTitle}</p>
-                <h3 className="arabic-text font-bold mt-6 mb-3">🗺️ الخريطة الذهنية</h3>
-                <MindMapSection nodes={topic.mindMap} />
-                <h3 className="arabic-text font-bold mt-8 mb-3">⚡ نقاط الإرباك</h3>
-                <ConfusionSection tables={topic.confusionTables} color={topic.color} />
-                <h3 className="arabic-text font-bold mt-8 mb-3">📝 أسئلة تدريب متوقعة</h3>
-                <QuizSection mcqs={topic.mcqs} matching={topic.matching} fills={topic.fillBlanks} />
+                <div className="arabic-text flex flex-wrap gap-x-4 gap-y-2 font-bold">
+                  <button onClick={() => setTopicId(null)} className="text-primary hover:underline">→ قائمة المحاضرات والموضوعات</button>
+                  <button onClick={() => setTab("overview")} className="text-primary hover:underline">قائمة المادة</button>
+                  <Link href="/" className="text-primary hover:underline">قائمة المواد</Link>
+                </div>
+                {topicNav?.sourceLabel && <p className="text-xs font-extrabold text-primary mt-4">{topicNav.sourceLabel} · {subject.name}</p>}
+                <h2 className="font-extrabold text-xl mt-2"><span aria-hidden>{topic.icon}</span> {topicNav?.title}</h2>
+                <p className="arabic-text text-muted-foreground">{topicNav?.arabicTitle}</p>
+                <div className="grid grid-cols-3 gap-1.5 mt-5" role="tablist" aria-label="أقسام المحاضرة أو الموضوع">
+                  {[
+                    { key: "map", label: "الخريطة والشرح" },
+                    { key: "confusion", label: "نقاط الإرباك" },
+                    { key: "questions", label: "الأسئلة" },
+                  ].map(section => (
+                    <button key={section.key} onClick={() => setTopicSection(section.key)} role="tab"
+                      aria-selected={topicSection === section.key} aria-current={topicSection === section.key ? "page" : undefined}
+                      className={`arabic-text min-h-11 px-2 py-2 rounded-xl text-sm font-bold ${topicSection === section.key ? "bg-primary text-primary-foreground ring-2 ring-primary/40" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
+                      {section.label}{topicSection === section.key ? " · أنت هنا" : ""}
+                    </button>
+                  ))}
+                </div>
+                <div key={topicSection} className="tab-panel mt-5">
+                  {topicSection === "map" && (
+                    <>
+                      <h3 className="arabic-text font-bold mb-3">🗺️ الخريطة الذهنية والشرح</h3>
+                      <MindMapSection nodes={topic.mindMap} />
+                    </>
+                  )}
+                  {topicSection === "confusion" && (
+                    <>
+                      <h3 className="arabic-text font-bold mb-3">⚡ نقاط الإرباك</h3>
+                      <ConfusionSection tables={topic.confusionTables} color={topic.color} />
+                    </>
+                  )}
+                  {topicSection === "questions" && (
+                    <>
+                      <h3 className="arabic-text font-bold mb-3">📝 أسئلة تدريب</h3>
+                      <QuizSection mcqs={topic.mcqs} matching={topic.matching} fills={topic.fillBlanks} />
+                    </>
+                  )}
+                </div>
               </div>
             ) : (
-              <div className="mt-5 space-y-3">
-                {content.topics.map(t => (
-                  <button key={t.id} onClick={() => setTopicId(t.id)}
-                    className="w-full text-left bg-card border border-border rounded-2xl px-5 py-4 hover:border-primary transition-colors">
-                    <span className="text-xl mr-2" aria-hidden>{t.icon}</span>
-                    <span className="font-bold">{t.id}. {t.title}</span>
-                    <span className="arabic-text block text-sm text-muted-foreground mt-1">{t.arabicTitle}</span>
-                  </button>
-                ))}
-              </div>
+<div className="mt-5"><TopicList subjectId={subject.id} content={content} onOpen={setTopicId} /></div>
             )
           )}
 
@@ -210,7 +240,40 @@ export default function SubjectPage() {
         </>
       )}
 
-      <Link href="/" className="arabic-text inline-block mt-8 font-bold text-primary hover:underline">← ارجع لكل المواد</Link>
+      <div className="arabic-text flex flex-wrap gap-x-5 gap-y-2 mt-8 font-bold">
+        <button onClick={() => setTab("overview")} className="text-primary hover:underline">قائمة المادة</button>
+        <Link href="/" className="text-primary hover:underline">قائمة المواد</Link>
+      </div>
+    </div>
+  );
+}
+
+function TopicList({ subjectId, content, onOpen, showQuestionCount = false }: {
+  subjectId: string;
+  content: SubjectContent;
+  onOpen: (id: number) => void;
+  showQuestionCount?: boolean;
+}) {
+  return (
+    <div className="space-y-6">
+      {groupedTopics(subjectId, content.topics).map(group => (
+        <section key={group.name} aria-label={group.name}>
+          <h3 className="arabic-text font-extrabold text-lg mb-3">{group.name}</h3>
+          <div className="space-y-3">
+            {group.topics.map(({ topic: t, nav }) => (
+              <button key={t.id} onClick={() => onOpen(t.id)}
+                className="w-full text-left bg-card border border-border rounded-2xl px-5 py-4 hover:border-primary transition-colors">
+                {nav.sourceLabel && <span className="block text-xs font-extrabold text-primary mb-1">{nav.sourceLabel}</span>}
+                <span className="text-xl mr-2" aria-hidden>{t.icon}</span>
+                <span className="font-bold">{nav.title}</span>
+                <span className="arabic-text block text-sm text-muted-foreground mt-1">
+                  {nav.arabicTitle}{showQuestionCount ? ` · ${t.mcqs.length} سؤال تدريب` : ""}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   );
 }

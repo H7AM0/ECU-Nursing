@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
 import { Link } from "wouter";
 import { loadAllLectures, type Lecture, type MindMapNode } from "../data/lectureData";
 import { revisionQuestions } from "../data/revisionQuestions";
@@ -92,6 +93,7 @@ export default function SearchPage() {
 
   return (
     <div className="py-6">
+      <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="بحث سريع" />
       <div className="text-center mb-6">
         <div className="text-4xl mb-2">🔍</div>
         <h1 className="text-2xl font-extrabold text-primary mb-1">Quick Search</h1>

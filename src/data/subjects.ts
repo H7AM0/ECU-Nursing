@@ -34,7 +34,7 @@ export const subjects: Subject[] = [
     examTime: "1 – 3 ظهرًا",
     status: "ready",
     href: "/applied-nutrition",
-    noteAr: "11 محاضرة + مراجعة الدكتور + امتحان بمؤقت — جاهزة بالكامل",
+    noteAr: "4 محاضرات مرقمة + مواد مساعدة منفصلة + مراجعة الدكتور + امتحان بمؤقت",
     questionTypesAr: ["MCQ من مراجعة الدكتور ⭐","Matching 5 قصاد 6","امتحان تدريبي بمؤقت"],
   },
   {
@@ -94,7 +94,7 @@ export const subjects: Subject[] = [
     examTime: "1 – 3 ظهرًا",
     status: "ready",
     href: "/subject/pathophysiology",
-    noteAr: "13 محاضرة من الـ LMS + نقاط تأكيد الدكتور من تسجيل المراجعة — جاهزة",
+    noteAr: "11 محاضرة مرقمة + مواد مساعدة منفصلة + نقاط تأكيد الدكتور من تسجيل المراجعة",
     questionTypesAr: ["MCQ","Matching","Short Essay: Define / List / Enumerate"],
   },
 ];

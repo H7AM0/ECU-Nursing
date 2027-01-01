@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { goBack } from "../lib/nav";
 import Logo from "./Logo";
+import { subjects } from "../data/subjects";
 
 interface Props {
   dark: boolean;
@@ -37,6 +38,11 @@ export default function Navigation({ dark, onToggleDark }: Props) {
   // Declutter: Applied-Nutrition links only inside that subject.
   // On the subjects home / other subjects the bar is just المواد + Telegram.
   const inApplied = location === "/applied-nutrition" || subjectRoutes.some(r => location.startsWith(r));
+  const currentSubject = location.startsWith("/subject/")
+    ? subjects.find(subject => location === `/subject/${subject.id}` || location.startsWith(`/subject/${subject.id}?`))
+    : location === "/applied-nutrition" || subjectRoutes.some(r => location.startsWith(r))
+      ? subjects.find(subject => subject.id === "applied-nutrition")
+      : undefined;
   const visibleLinks = inApplied ? mainLinks : mainLinks.slice(0, 1);
   const isActive = (to: string) =>
     to === "/"
@@ -55,7 +61,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
   const darkToggle = (
     <button
       onClick={onToggleDark}
-      className="px-2.5 py-1.5 rounded-lg text-sm bg-muted text-foreground hover:bg-border transition-colors"
+      className="px-2 py-1.5 rounded-lg text-xs sm:text-sm bg-muted text-foreground hover:bg-border transition-colors whitespace-nowrap"
       title={dark ? "الوضع النهاري" : "الوضع الليلي"}
       aria-label="Toggle dark mode — الوضع الليلي"
     >
@@ -65,17 +71,17 @@ export default function Navigation({ dark, onToggleDark }: Props) {
 
   return (
     <nav className="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
-      <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div className="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-2">
         <div className="flex items-center gap-2 min-w-0">
           {location !== "/" && (
             <button onClick={() => goBack("/", navigate)}
-              className="arabic-text shrink-0 px-3 py-1.5 rounded-lg text-sm font-bold bg-muted text-foreground hover:bg-border transition-colors"
+              className="arabic-text hidden sm:inline-flex shrink-0 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-muted text-foreground hover:bg-border transition-colors whitespace-nowrap"
               aria-label="ارجع للنقطة اللي قبلها">
               → رجوع
             </button>
           )}
-          <Link href="/" className="flex items-center gap-2 font-bold text-primary text-base sm:text-lg whitespace-nowrap">
-            <Logo /> ECU Nursing
+          <Link href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-2 font-bold text-primary text-sm sm:text-lg whitespace-nowrap" aria-label="ECU Nursing — قائمة المواد">
+            <Logo /> <span>ECU Nursing</span>
           </Link>
         </div>
 
@@ -99,25 +105,27 @@ export default function Navigation({ dark, onToggleDark }: Props) {
         </div>
 
         {/* Mobile */}
-        <div className="lg:hidden flex items-center gap-2">
+        <div className="lg:hidden flex items-center gap-1.5">
+          <Link href="/" className={`arabic-text px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap ${location === "/" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground"}`}>
+            قائمة المواد
+          </Link>
           {darkToggle}
-          {!inApplied && (
-            <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0077b5] text-white">
-              Telegram
-            </a>
-          )}
           {inApplied && (
           <button
-            className="p-2 rounded-lg hover:bg-muted"
+            className="px-2 py-1.5 rounded-lg hover:bg-muted whitespace-nowrap"
             onClick={() => setMobileOpen(o => !o)}
             aria-label="افتح قائمة أقسام المادة"
             aria-expanded={mobileOpen}
           >
-            <span className="arabic-text text-sm font-bold">☰ الأقسام</span>
+            <span className="arabic-text text-xs font-bold">☰ الأقسام</span>
           </button>
           )}
         </div>
+        {currentSubject && location !== "/" && (
+          <p className="arabic-text basis-full text-xs font-bold text-muted-foreground lg:hidden">
+            أنت في: <span className="text-foreground">{currentSubject.name}</span>
+          </p>
+        )}
       </div>
 
       {/* Mobile menu */}
