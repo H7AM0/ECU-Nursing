@@ -6,6 +6,7 @@ import MindMapSection from "../components/MindMapSection";
 import ConfusionSection from "../components/ConfusionSection";
 import QuizSection from "../components/QuizSection";
 import ExamProgress from "../components/ExamProgress";
+import HealthAssessmentTimedExam from "../components/HealthAssessmentTimedExam";
 import { celebrateSmall, prefersReducedMotion } from "../lib/motion";
 import { shuffledAll } from "../lib/shuffleOptions";
 import SubjectBreadcrumb from "../components/SubjectBreadcrumb";
@@ -80,7 +81,7 @@ export default function SubjectPage() {
      (content.doctorEmphasis?.some(sec => sec.points.length > 0) ?? false));
 
   const topicNav = topic ? topicNavigation(subject.id, topic) : null;
-  const currentTabLabel = TABS.find(t => t.key === tab)?.label;
+  const currentTabLabel = subject.id === "health-assessment" && tab === "exam" ? "تدريب وامتحان" : TABS.find(t => t.key === tab)?.label;
   const breadcrumbCurrent = topic && tab === "topics"
     ? `${currentTabLabel} · ${topicNav?.arabicTitle}`
     : currentTabLabel;
@@ -107,12 +108,12 @@ export default function SubjectPage() {
             {TABS.filter(t => !(t.key === "doctor" && !hasDoctorRevision) && !(t.key === "visual" && !content.visualSummaries?.length)).map(t => (
               <button key={t.key} onClick={() => setTab(t.key)} role="tab" aria-selected={tab === t.key} aria-current={tab === t.key ? "page" : undefined}
                 className={`arabic-text min-h-11 px-3 py-2 rounded-xl text-sm font-bold transition-colors ${tab === t.key ? "bg-primary text-primary-foreground ring-2 ring-primary/40" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
-                <span aria-hidden>{t.icon}</span> {t.label}{tab === t.key ? " · أنت هنا" : ""}
+                <span aria-hidden>{t.icon}</span> {subject.id === "health-assessment" && t.key === "exam" ? "تدريب وامتحان" : t.label}{tab === t.key ? " · أنت هنا" : ""}
               </button>
             ))}
           </div>
           <p className="arabic-text text-sm text-muted-foreground bg-muted/60 border border-border rounded-xl px-4 py-2.5 mt-3 leading-relaxed">
-            👉 {TAB_HINTS[tab]}
+            👉 {subject.id === "health-assessment" && tab === "exam" ? "اختار تدريب من غير وقت وتصحيح فوري، أو امتحان بوقت تختاره بنفسك؛ أول 3 محاولات امتحان بنماذج مختلفة من غير تداخل." : TAB_HINTS[tab]}
           </p>
 
           <div key={`${tab}-${topicId ?? "all"}`} className="tab-panel">
@@ -130,7 +131,9 @@ export default function SubjectPage() {
               ) : null}
 <TopicList subjectId={subject.id} content={content} onOpen={id => go("topics", id)} showQuestionCount />
               <p className="arabic-text text-xs text-muted-foreground leading-relaxed">
-                {hasDoctorRevision
+                {subject.id === "health-assessment"
+                  ? "ملحوظة: أسئلة الموضوعات تدريب من المحاضرات، أما التدريب والامتحان فأسئلتهما من سجلات MCQ المتحققة في مراجعة الدكتور وبنك الأسئلة بس؛ الامتحان 3 نماذج مختلفة من غير تداخل."
+                  : hasDoctorRevision
                   ? "ملحوظة: أسئلة الموضوعات والامتحان المتوقع تدريب من المحاضرات، وأسئلة «مراجعة الدكتور» لوحدها من ملفات مراجعة الدكتور وبنك الأسئلة فقط — مش مخلوطين ببعض."
                   : "ملحوظة: أسئلة الموضوعات والامتحان المتوقع تدريب من المحاضرات. المادة دي مفيهاش مراجعة دكتور، فمفيش قسم باسمها — هيتضاف بس لو نزلت مراجعة حقيقية."}
               </p>
@@ -235,7 +238,7 @@ export default function SubjectPage() {
           )}
 
           {tab === "flashcards" && <Flashcards content={content} />}
-          {tab === "exam" && <TimedExam content={content} />}
+          {tab === "exam" && (subject.id === "health-assessment" ? <HealthAssessmentTimedExam /> : <TimedExam content={content} />)}
           </div>
         </>
       )}
