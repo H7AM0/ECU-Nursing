@@ -33,7 +33,7 @@ const TABS: { key: Tab; label: string; icon: string }[] = [
 const TAB_HINTS: Record<Tab, string> = {
   overview: "دي قائمة المادة مرتبة زي المصدر. اختار قسم واحد وابدأ منه.",
   visual: "صور ملخصة للامتحان — دوس على الصورة تكبرها وتحفظها على موبايلك.",
-  topics: "اختار محاضرة أو موضوع، وبعدها افتح الخريطة والشرح أو نقاط الإرباك أو الأسئلة — قسم واحد في كل مرة.",
+  topics: "اختار محاضرة أو موضوع، وبعدها افتح الخريطة والشرح أو حاجات بتلغبط كتير أو الأسئلة — قسم واحد في كل مرة.",
   doctor: "أسئلة ونقاط الدكتور نفسه بس، من ملفاته وفيديو المراجعة — مفيش حاجة متوقعة هنا.",
   revision: "أهم نقاط المادة مركزة لليلة الامتحان — دوس على العنوان يفتح النقاط.",
   flashcards: "كروت سريعة للحفظ: شوف السؤال، فكّر، وبعدين دوس على الكارت تشوف الإجابة.",
@@ -179,7 +179,7 @@ export default function SubjectPage() {
                 <div className="grid grid-cols-3 gap-1.5 mt-5" role="tablist" aria-label="أقسام المحاضرة أو الموضوع">
                   {[
                     { key: "map", label: "الخريطة والشرح" },
-                    { key: "confusion", label: "نقاط الإرباك" },
+                    { key: "confusion", label: "حاجات بتلغبط كتير" },
                     { key: "questions", label: "الأسئلة" },
                   ].map(section => (
                     <button key={section.key} onClick={() => setTopicSection(section.key)} role="tab"
@@ -198,7 +198,7 @@ export default function SubjectPage() {
                   )}
                   {topicSection === "confusion" && (
                     <>
-                      <h3 className="arabic-text font-bold mb-3">⚡ نقاط الإرباك</h3>
+                      <h3 className="arabic-text font-bold mb-3">⚡ حاجات بتلغبط كتير</h3>
                       <ConfusionSection tables={topic.confusionTables} color={topic.color} />
                     </>
                   )}

@@ -58,7 +58,7 @@ export default function SearchPage() {
       for (const t of lec.confusionTables) {
         if (hit(t.termA, t.termB, t.arabicA, t.arabicB) ||
             t.rows.some(r => hit(r.aspect, r.termA, r.termB, r.arabicAspect, r.arabicTermA, r.arabicTermB))) {
-          out.push({ group: "⚡ نقاط الإرباك", title: `${t.termA} vs ${t.termB}`, subtitle: `${t.arabicA} / ${t.arabicB} — Lecture ${lec.id}`, href: `/lecture/${lec.id}` });
+          out.push({ group: "⚡ حاجات بتلغبط كتير", title: `${t.termA} vs ${t.termB}`, subtitle: `${t.arabicA} / ${t.arabicB} — Lecture ${lec.id}`, href: `/lecture/${lec.id}` });
         }
       }
       for (const mcq of lec.mcqs) {
@@ -98,7 +98,7 @@ export default function SearchPage() {
         <div className="text-4xl mb-2">🔍</div>
         <h1 className="text-2xl font-extrabold text-primary mb-1">Quick Search</h1>
         <p className="arabic-text text-muted-foreground text-sm">
-          ابحث في كل المحاضرات والخرائط الذهنية ونقاط الإرباك والأسئلة — بالعربي أو الإنجليزي
+          ابحث في كل المحاضرات والخرائط الذهنية وحاجات بتلغبط كتير والأسئلة — بالعربي أو الإنجليزي
         </p>
       </div>
 

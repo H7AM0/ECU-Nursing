@@ -32,7 +32,7 @@ type Section = "map" | "confusion" | "mcq" | "match" | "fill";
 const SECTIONS: Section[] = ["map", "confusion", "mcq", "match", "fill"];
 const SECTION_META: Record<Section, { label: string; arabic: string; icon: string }> = {
   map:      { label: "Mind Map",       arabic: "الخريطة الذهنية", icon: "🗺️" },
-  confusion:{ label: "Confusion Points",arabic: "نقاط الإرباك",    icon: "⚡" },
+  confusion:{ label: "Confusion Points",arabic: "حاجات بتلغبط كتير",    icon: "⚡" },
   mcq:      { label: "MCQ",           arabic: "أسئلة متعددة",      icon: "📝" },
   match:    { label: "Matching",      arabic: "التوصيل",           icon: "🔗" },
   fill:     { label: "Fill-in-Blank", arabic: "اكمل الجملة",       icon: "✏️" },

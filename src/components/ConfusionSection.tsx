@@ -27,12 +27,36 @@ export default function ConfusionSection({
       <div className="bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-700 rounded-xl p-3 text-sm text-amber-800 dark:text-amber-300 font-medium">
         ⚡ Common Confusion Points — Study these carefully to avoid mistakes on exams!
         <span className="arabic-text block text-xs mt-1 text-amber-700 dark:text-amber-400">
-          نقاط الإرباك الشائعة — ادرسها جيداً لتجنب الأخطاء في الامتحانات!
+          حاجات بتلغبط كتير — ركّز فيها عشان ما تقعش في الغلط في الامتحان!
         </span>
       </div>
 
       {tables.map((table, ti) => (
-        <div key={ti} className="border border-border rounded-2xl overflow-hidden shadow-md dark:shadow-black/30">
+        <div key={ti}>
+          <div className="sm:hidden space-y-3">
+            {table.rows.map((row, ri) => (
+              <div key={ri} className="border border-border rounded-2xl overflow-hidden shadow-sm bg-card">
+                <div className="px-4 py-3 bg-zinc-100 dark:bg-zinc-800/60 border-b border-border">
+                  <p className={`font-bold text-sm ${acText}`}>{row.aspect}</p>
+                  {row.arabicAspect && <p className="arabic-text text-xs text-muted-foreground mt-0.5">{row.arabicAspect}</p>}
+                </div>
+                <div className="px-4 py-3 border-b border-border">
+                  <p className="font-bold text-sm text-blue-700 dark:text-blue-300">{table.termA}</p>
+                  <p className="arabic-text text-xs text-muted-foreground mt-0.5">{table.arabicA}</p>
+                  <p className="text-sm leading-snug mt-2">{row.termA}</p>
+                  {row.arabicTermA && <p className="arabic-text text-xs text-muted-foreground mt-1 leading-relaxed">{row.arabicTermA}</p>}
+                </div>
+                <div className="px-4 py-3">
+                  <p className="font-bold text-sm text-indigo-700 dark:text-indigo-300">{table.termB}</p>
+                  <p className="arabic-text text-xs text-muted-foreground mt-0.5">{table.arabicB}</p>
+                  <p className="text-sm leading-snug mt-2">{row.termB}</p>
+                  {row.arabicTermB && <p className="arabic-text text-xs text-muted-foreground mt-1 leading-relaxed">{row.arabicTermB}</p>}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden sm:block border border-border rounded-2xl overflow-hidden shadow-md dark:shadow-black/30">
 
           {/* Table header row: Aspect | TermA | TermB */}
           <div className="grid grid-cols-[130px_1fr_1fr] sm:grid-cols-[160px_1fr_1fr]">
@@ -89,6 +113,7 @@ export default function ConfusionSection({
               </div>
             </div>
           ))}
+          </div>
         </div>
       ))}
     </div>
