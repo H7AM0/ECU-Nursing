@@ -12,5 +12,5 @@ export default defineConfig({
     alias: { "@": path.resolve(import.meta.dirname, "src") },
     dedupe: ["react", "react-dom"],
   },
-  build: { outDir: "dist", emptyOutDir: true },
+  build: { outDir: "dist", emptyOutDir: true, target: "safari14", cssTarget: "safari14" },
 });
