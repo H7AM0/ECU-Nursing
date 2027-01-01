@@ -436,3 +436,207 @@ details[open ] > summary { margin-bottom: .25rem; }
   button:active { transform: none; }
   .subject-card::after, .lecture-card::after { display: none; }
 }
+
+/* Round 2 motion system (ECU Nursing only): light, transform/opacity
+   based, and never allowed to delay or move readable content. */
+:root {
+  --motion-fast: 160ms;
+  --motion-medium: 240ms;
+  --motion-reveal: 380ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button,
+a {
+  transition:
+    transform var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    filter var(--motion-fast) ease,
+    opacity var(--motion-fast) ease;
+}
+button:not(:disabled):active { transform: scale(0.985); }
+button:disabled { cursor: not-allowed; }
+
+.motion-card,
+.card-lift,
+.subject-card,
+.lecture-card,
+.overview-card,
+.step-card {
+  transition:
+    transform var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) ease,
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    opacity var(--motion-reveal) ease-out;
+}
+.motion-card:active { transform: scale(0.995); }
+
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):hover { filter: brightness(1.04); }
+  .motion-card:hover,
+  .card-lift:hover,
+  .subject-card:hover,
+  .lecture-card:hover,
+  .step-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px -16px rgba(2, 132, 199, 0.45);
+  }
+  .overview-card.revealed:hover { transform: translateY(-3px); }
+}
+
+/* Page and tab changes are short fades with a tiny settle. The new
+   content is present immediately; animation never gates reading. */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-fade-in { animation: pageFadeIn 220ms ease-out both; }
+
+@keyframes tabPanelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tab-panel { animation: tabPanelIn 220ms ease-out both; }
+
+/* Scroll reveal is progressive enhancement: App.tsx adds the hidden
+   state only to below-the-fold blocks when IntersectionObserver is
+   available and reduced motion is off. Without JS, content is visible. */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--motion-reveal) ease-out,
+    transform var(--motion-reveal) var(--motion-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Exam completion progress: scaleX only, with a fixed-height track so
+   answering questions cannot shift the page. */
+.exam-progress-track {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(var(--muted));
+}
+.exam-progress-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  transition: transform 350ms var(--motion-ease);
+}
+
+@keyframes celebrationPop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.celebration-pop { animation: celebrationPop 320ms var(--motion-ease) both; }
+
+/* Keep phones fast and calm: shorter motion, no decorative infinite
+   shine/float, and no hover-only behaviour. */
+@media (max-width: 640px) {
+  :root {
+    --motion-medium: 200ms;
+    --motion-reveal: 300ms;
+  }
+  .page-fade-in,
+  .tab-panel { animation-duration: 180ms; }
+  .rise-in { animation-duration: 380ms; }
+  .card-enter { animation-duration: 280ms; }
+  .salah-card { animation: salahBorderSpin 18s linear infinite; }
+  .salah-card-inner::after,
+  .match-chip { animation: none; }
+  .subject-card:hover,
+  .lecture-card:hover,
+  .motion-card:hover,
+  .card-lift:hover,
+  .step-card:hover { transform: none; }
+}
+
+@media print {
+  .reveal-on-scroll,
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Final reduced-motion guard: this intentionally wins over every
+   earlier animation/transition rule in the file. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .page-fade-in,
+  .tab-panel,
+  .rise-in,
+  .card-enter,
+  .celebration-pop,
+  .reveal-on-scroll,
+  .reveal,
+  .overview-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  button:not(:disabled):hover,
+  button:not(:disabled):active,
+  .motion-card:hover,
+  .motion-card:active,
+  .card-lift:hover,
+  .card-lift:active,
+  .subject-card:hover,
+  .lecture-card:hover,
+  .overview-card.revealed:hover,
+  .step-card:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+  .subject-card::after,
+  .lecture-card::after { display: none !important; }
+}
+
+/* Existing card-like controls get the same gentle treatment without
+   rewriting every page's markup. Plain reading cards stay still. */
+main button.bg-card,
+main a.bg-card,
+main details.bg-card,
+main figure.bg-card {
+  transition:
+    transform var(--motion-medium) var(--motion-ease),
+    box-shadow var(--motion-medium) ease,
+    border-color var(--motion-fast) ease,
+    background-color var(--motion-fast) ease,
+    opacity var(--motion-reveal) ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  main button.bg-card:hover,
+  main a.bg-card:hover,
+  main details.bg-card:hover,
+  main figure.bg-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px -16px rgba(2, 132, 199, 0.45);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main button.bg-card:hover,
+  main a.bg-card:hover,
+  main details.bg-card:hover,
+  main figure.bg-card:hover { transform: none !important; }
+}

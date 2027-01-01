@@ -239,7 +239,7 @@ export default function HomePage() {
             const percent = lecturePercent(lec.id, lec.mcqCount);
             return (
               <Link key={lec.id} href={`/lecture/${lec.id}`}
-                style={{ animationDelay: `${Math.min(lecIndex, 8) * 45}ms` }}
+                style={{ animationDelay: `${Math.min(lecIndex, 3) * 40}ms` }}
                 className="lecture-card card-enter flex items-start gap-3 p-4 rounded-2xl border border-border bg-card hover:border-primary"
               >
                 <span className="relative flex-shrink-0 text-2xl" aria-hidden="true">

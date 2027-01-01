@@ -153,11 +153,17 @@ function MCQSet({ mcqs: rawMcqs, lectureId }: { mcqs: MCQuestion[]; lectureId?: 
   );
 }
 
-function FillBlock({ q, idx }: { q: FillQuestion; idx: number }) {
+function FillBlock({ q, idx, onAnswer }: { q: FillQuestion; idx: number; onAnswer?: (isCorrect: boolean) => void }) {
   const [val, setVal] = useState("");
   const [checked, setChecked] = useState(false);
   const isCorrect = val.trim().toLowerCase() === q.answer.toLowerCase();
   const parts = q.sentence.split("________");
+
+  function check() {
+    if (checked || !val.trim()) return;
+    setChecked(true);
+    onAnswer?.(isCorrect);
+  }
 
   return (
     <div className="border border-border rounded-xl p-4 bg-card">
@@ -176,12 +182,12 @@ function FillBlock({ q, idx }: { q: FillQuestion; idx: number }) {
                 : "border-red-500 text-red-700 dark:text-red-400"
               : "border-primary text-foreground"
           }`}
-          onKeyDown={e => e.key === "Enter" && val.trim() && setChecked(true)}
+          onKeyDown={e => e.key === "Enter" && check()}
         />
         {parts[1]}
       </p>
       {!checked && val.trim() && (
-        <button onClick={() => setChecked(true)}
+        <button onClick={check}
           className="px-3 py-1.5 bg-primary text-primary-foreground rounded-lg text-xs font-semibold hover:bg-primary/90 transition-colors">
           Check
         </button>
@@ -198,7 +204,7 @@ function FillBlock({ q, idx }: { q: FillQuestion; idx: number }) {
 }
 
 export default function QuizSection({
-  mcqs, matching, fills, lectureId, defaultTab, onMcqComplete,
+  mcqs, matching, fills, lectureId, defaultTab, onMcqComplete, onFillComplete,
 }: {
   mcqs: MCQuestion[];
   matching: MatchQuestion[];
@@ -206,8 +212,17 @@ export default function QuizSection({
   lectureId?: number;
   defaultTab?: "mcq" | "match" | "fill";
   onMcqComplete?: () => void;
+  onFillComplete?: () => void;
 }) {
   const [tab, setTab] = useState<"mcq" | "match" | "fill">(defaultTab ?? "mcq");
+  const [checkedFills, setCheckedFills] = useState<Set<string>>(new Set());
+
+  function handleFillAnswer(qid: string) {
+    if (checkedFills.has(qid)) return;
+    const next = new Set(checkedFills).add(qid);
+    setCheckedFills(next);
+    if (fills.length > 0 && next.size >= fills.length) onFillComplete?.();
+  }
 
   useEffect(() => {
     if (defaultTab) setTab(defaultTab);
@@ -237,9 +252,11 @@ export default function QuizSection({
           ))}
         </div>
       )}
-      {tab === "mcq" && mcqs.length > 0 && <MCQSet mcqs={mcqs} lectureId={lectureId} />}
-      {tab === "match" && <div className="space-y-4">{matching.map(q => <MatchingGame key={q.id} q={q} title="Matching — وصّل كل مصطلح بتعريفه" />)}</div>}
-      {tab === "fill" && <div className="space-y-4">{fills.map((q, i) => <FillBlock key={q.id} q={q} idx={i} />)}</div>}
+      <div key={tab} className="tab-panel">
+        {tab === "mcq" && mcqs.length > 0 && <MCQSet mcqs={mcqs} lectureId={lectureId} />}
+        {tab === "match" && <div className="space-y-4">{matching.map(q => <MatchingGame key={q.id} q={q} title="Matching — وصّل كل مصطلح بتعريفه" />)}</div>}
+        {tab === "fill" && <div className="space-y-4">{fills.map((q, i) => <FillBlock key={q.id} q={q} idx={i} onAnswer={() => handleFillAnswer(q.id)} />)}</div>}
+      </div>
     </div>
   );
 }

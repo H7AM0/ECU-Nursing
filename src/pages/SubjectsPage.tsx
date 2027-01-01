@@ -49,7 +49,7 @@ export default function SubjectsPage() {
             key={s.id}
             href={s.href}
             className="subject-card rise-in group block bg-card border border-border rounded-2xl overflow-hidden shadow-sm"
-            style={{animationDelay:`${120+idx*90}ms`}}
+            style={{animationDelay:`${Math.min(idx, 3) * 40}ms`}}
           >
             <div className={`bg-gradient-to-l ${s.color} px-5 py-4 flex items-center gap-3`}>
               <span className="subject-icon text-3xl" aria-hidden>{s.icon}</span>

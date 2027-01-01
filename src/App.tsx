@@ -108,6 +108,69 @@ function PageSwitch() {
     };
   }, []);
 
+  // Gentle reveal for below-the-fold sections and lists. This is
+  // progressive enhancement only: visible content is never hidden,
+  // reduced-motion users get no hidden state, and dynamic tab content
+  // is registered as it appears.
+  useEffect(() => {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) return;
+
+    const root = document.querySelector("main");
+    if (!root) return;
+
+    const selector =
+      "section, article, details, figure, ul, ol, [data-reveal], .space-y-3 > *, .space-y-4 > *";
+    let frame = 0;
+
+    const io = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0, rootMargin: "0px 0px -6% 0px" },
+    );
+
+    const register = () => {
+      frame = 0;
+      let batch = 0;
+      root.querySelectorAll<HTMLElement>(selector).forEach(el => {
+        if (el.dataset.revealRegistered || el.classList.contains("reveal")) return;
+        el.dataset.revealRegistered = "1";
+
+        // Animate the outermost block only, so a list inside a section
+        // does not fade twice or compete with its parent.
+        if (el.parentElement?.closest(selector)) return;
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.94) return;
+
+        el.style.setProperty("--reveal-delay", `${Math.min(batch++, 3) * 35}ms`);
+        el.classList.add("reveal-on-scroll");
+        io.observe(el);
+      });
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(register);
+    };
+
+    schedule();
+    const mo = new MutationObserver(schedule);
+    mo.observe(root, { childList: true, subtree: true });
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      mo.disconnect();
+      io.disconnect();
+    };
+  }, [location]);
+
   useEffect(() => {
     if (prev.current === location) return;
     const back = cameBack.current;

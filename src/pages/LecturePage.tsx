@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useParams, useLocation, useSearch } from "wouter";
 import { goBack } from "../lib/nav";
-import confetti from "canvas-confetti";
+import { celebrateSmall, prefersReducedMotion } from "../lib/motion";
 import { lectureMeta, loadLecture, type Lecture } from "../data/lectureData";
 import MindMapSection from "../components/MindMapSection";
 import ConfusionSection from "../components/ConfusionSection";
@@ -87,7 +87,7 @@ function LectureFigures({ lectureId }: { lectureId: number }) {
 }
 
 function scrollTop() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
 }
 
 export default function LecturePage() {
@@ -113,20 +113,13 @@ export default function LecturePage() {
     return () => { alive = false; };
   }, [id]);
 
-  useEffect(() => {
-    if (section === "fill") {
-      setTimeout(() => {
-        confetti({
-          particleCount: 140,
-          spread: 80,
-          origin: { y: 0.55 },
-          colors: ["#4f46e5", "#7c3aed", "#2563eb", "#f59e0b", "#10b981", "#ef4444"],
-          gravity: 0.9,
-          scalar: 1.1,
-        });
-      }, 350);
-    }
-  }, [section]);
+  const celebratedLectureRef = useRef<number | null>(null);
+
+  function handleLectureComplete() {
+    if (celebratedLectureRef.current === id) return;
+    celebratedLectureRef.current = id;
+    celebrateSmall();
+  }
 
   if (!lecture) {
     return (
@@ -213,7 +206,7 @@ export default function LecturePage() {
       </div>
 
       {/* Content */}
-      <div className="min-h-[300px]">
+      <div key={section} className="tab-panel min-h-[300px]">
         {section === "map" && (<><LectureFigures lectureId={lecture.id} /><MindMapSection nodes={lecture.mindMap} /></>)}
         {section === "confusion" && <ConfusionSection tables={lecture.confusionTables} color={lecture.color} />}
         {section === "mcq" && (
@@ -244,6 +237,7 @@ export default function LecturePage() {
             lectureId={lecture.id}
             defaultTab="fill"
             onMcqComplete={() => {}}
+            onFillComplete={handleLectureComplete}
           />
         )}
       </div>
@@ -276,7 +270,7 @@ export default function LecturePage() {
           </button>
         ) : isLastSection ? (
           <div className="flex flex-col items-end gap-1">
-            <div className="text-sm font-bold text-green-700 dark:text-green-400 flex items-center gap-1">
+            <div className="celebration-pop text-sm font-bold text-green-700 dark:text-green-400 flex items-center gap-1">
               🎉 Lecture Complete!
             </div>
             {nextLec && (

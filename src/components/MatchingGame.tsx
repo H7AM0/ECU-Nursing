@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-import confetti from "canvas-confetti";
+import { celebrateSmall } from "../lib/motion";
 import type { MatchQuestion } from "../data/lectureData";
 
 /*
@@ -114,9 +114,7 @@ export default function MatchingGame({ q, title, onComplete }: {
       setSelected(null);
       setWrong(null);
       if (next.size === total) {
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          confetti({ particleCount: 70, spread: 65, origin: { y: 0.7 }, scalar: 0.85 });
-        }
+        celebrateSmall();
         if (!reportedRef.current) {
           reportedRef.current = true;
           onComplete?.(score, total);

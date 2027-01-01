@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import StarButton from "../components/StarButton";
 import MatchingGame from "../components/MatchingGame";
+import ExamProgress from "../components/ExamProgress";
+import { celebrateSmall } from "../lib/motion";
 import { finalExamMCQs as rawFinalExamMCQs, finalExamFills, finalExamMatching } from "../data/finalExamData";
 import { shuffledAll } from "../lib/shuffleOptions";
 const finalExamMCQs = shuffledAll(rawFinalExamMCQs);
@@ -99,7 +101,7 @@ function ExamFill({ q, idx, onAnswer }: { q: FillQuestion; idx: number; onAnswer
   );
 }
 
-function ScoreBanner({ correct, total }: { correct: number; total: number }) {
+function ScoreBanner({ correct, total, answered }: { correct: number; total: number; answered: number }) {
   const pct = total === 0 ? 0 : Math.round((correct / total) * 100);
   const grade = pct >= 90 ? "🏆 Excellent!" : pct >= 75 ? "✅ Good!" : pct >= 60 ? "📚 Pass — keep studying" : "❌ Needs more revision";
   const color = pct >= 90 ? "bg-green-500" : pct >= 75 ? "bg-blue-500" : pct >= 60 ? "bg-amber-500" : "bg-red-500";
@@ -108,12 +110,10 @@ function ScoreBanner({ correct, total }: { correct: number; total: number }) {
       <div className="max-w-5xl mx-auto px-4 py-2 flex items-center gap-3">
         <div className="flex-1">
           <div className="flex items-center justify-between text-xs text-muted-foreground mb-1">
-            <span>Score: {correct}/{total} questions answered</span>
+            <span>Score: {correct}/{total} correct</span>
             <span className="font-bold text-foreground">{pct}% {grade}</span>
           </div>
-          <div className="h-2 bg-muted rounded-full overflow-hidden">
-            <div className={`progress-fill h-full w-full ${color} rounded-full`} style={{ transform: `scaleX(${pct / 100})` }} />
-          </div>
+          <ExamProgress answered={answered} total={total} label="تقدمك في التدريب" fillClassName={color} />
         </div>
       </div>
     </div>
@@ -128,11 +128,13 @@ function TimedExam() {
   const [answers, setAnswers] = useState<(number | null)[]>(Array(finalExamMCQs.length).fill(null));
   const [secondsLeft, setSecondsLeft] = useState(0);
   const submittedRef = useRef(false);
+  const celebratedRef = useRef(false);
 
   function start() {
     setAnswers(Array(finalExamMCQs.length).fill(null));
     setSecondsLeft(durationMin * 60);
     submittedRef.current = false;
+    celebratedRef.current = false;
     setPhase("running");
     window.scrollTo(0, 0);
   }
@@ -148,6 +150,12 @@ function TimedExam() {
     if (phase !== "running") return;
     const t = setInterval(() => setSecondsLeft(s => Math.max(0, s - 1)), 1000);
     return () => clearInterval(t);
+  }, [phase]);
+
+  useEffect(() => {
+    if (phase !== "done" || celebratedRef.current) return;
+    celebratedRef.current = true;
+    celebrateSmall();
   }, [phase]);
 
   useEffect(() => {
@@ -193,7 +201,7 @@ function TimedExam() {
     const pct = Math.round((correctCount / finalExamMCQs.length) * 100);
     return (
       <div>
-        <div className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-6 text-center mb-6">
+        <div className="celebration-pop border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10 rounded-2xl p-6 text-center mb-6">
           <div className="text-5xl mb-2">{pct >= 85 ? "🏆" : pct >= 65 ? "💪" : "📚"}</div>
           <div className="text-3xl font-extrabold text-primary">{correctCount}/{finalExamMCQs.length} — {pct}%</div>
           <p className="arabic-text text-sm text-muted-foreground mt-1">
@@ -243,15 +251,18 @@ function TimedExam() {
 
   return (
     <div>
-      <div className={`sticky top-16 z-30 rounded-2xl border-2 px-4 py-3 mb-4 flex items-center justify-between shadow-sm ${lowTime ? "bg-red-50 dark:bg-red-950 border-red-400" : "bg-card border-border"}`}>
-        <span className={`text-2xl font-extrabold tabular-nums ${lowTime ? "text-red-600 dark:text-red-400" : "text-primary"}`}>
-          ⏱️ {mm}:{ss}
-        </span>
-        <span className="text-sm text-muted-foreground">جاوبت {answeredCount}/{finalExamMCQs.length}</span>
-        <button onClick={submit}
-          className="px-5 py-2 bg-rose-600 text-white rounded-xl font-bold text-sm hover:bg-rose-500 transition-colors">
-          سلّم الامتحان
-        </button>
+      <div className={`sticky top-16 z-30 rounded-2xl border-2 px-4 py-3 mb-4 shadow-sm ${lowTime ? "bg-red-50 dark:bg-red-950 border-red-400" : "bg-card border-border"}`}>
+        <div className="flex items-center justify-between gap-3">
+          <span className={`text-2xl font-extrabold tabular-nums ${lowTime ? "text-red-600 dark:text-red-400" : "text-primary"}`}>
+            ⏱️ {mm}:{ss}
+          </span>
+          <span className="text-sm text-muted-foreground">جاوبت {answeredCount}/{finalExamMCQs.length}</span>
+          <button onClick={submit}
+            className="px-5 py-2 bg-rose-600 text-white rounded-xl font-bold text-sm hover:bg-rose-500 transition-colors">
+            سلّم الامتحان
+          </button>
+        </div>
+        <ExamProgress answered={answeredCount} total={finalExamMCQs.length} label="تقدمك في الامتحان" className="mt-2" />
       </div>
       <div className="space-y-4">
         {finalExamMCQs.map((q, i) => (
@@ -285,6 +296,7 @@ export default function FinalExamPage() {
   const [matchScores, setMatchScores] = useState<{ correct: number; total: number }[]>(
     finalExamMatching.map(m => ({ correct: 0, total: m.pairs.length }))
   );
+  const [matchAnswered, setMatchAnswered] = useState<number[]>(finalExamMatching.map(() => 0));
   const [tab, setTab] = useState<"mcq" | "fill" | "match">("mcq");
   const [mode, setMode] = useState<"practice" | "timed">("practice");
 
@@ -296,6 +308,7 @@ export default function FinalExamPage() {
   }
   function answerMatch(idx: number, correct: number, total: number) {
     setMatchScores(s => { const n = [...s]; n[idx] = { correct, total }; return n; });
+    setMatchAnswered(s => { const n = [...s]; n[idx] = total; return n; });
   }
 
   const mcqCorrect = mcqScores.filter(s => s === true).length;
@@ -305,6 +318,7 @@ export default function FinalExamPage() {
   const matchCorrect = matchScores.reduce((sum, m) => sum + m.correct, 0);
   const matchTotal = matchScores.reduce((sum, m) => sum + m.total, 0);
   const totalCorrect = mcqCorrect + fillCorrect + matchCorrect;
+  const totalAnswered = mcqAnswered + fillAnswered + matchAnswered.reduce((sum, n) => sum + n, 0);
   const totalPossible = finalExamMCQs.length + finalExamFills.length + matchTotal;
 
   const tabs = [
@@ -336,8 +350,8 @@ export default function FinalExamPage() {
         </button>
       </div>
 
-      {mode === "timed" ? <TimedExam /> : (<>
-      <ScoreBanner correct={totalCorrect} total={totalPossible} />
+      {mode === "timed" ? <div key="timed" className="tab-panel"><TimedExam /></div> : (<div key="practice" className="tab-panel">
+      <ScoreBanner correct={totalCorrect} total={totalPossible} answered={totalAnswered} />
 
       <div className="flex gap-1 my-4 bg-muted p-1 rounded-xl overflow-x-auto">
         {tabs.map(t => (
@@ -354,28 +368,28 @@ export default function FinalExamPage() {
       </div>
 
       {tab === "mcq" && (
-        <div className="space-y-4">
+        <div key="mcq" className="tab-panel space-y-4">
           {finalExamMCQs.map((q, i) => (
             <ExamMCQ key={q.id} q={q} idx={i} onAnswer={correct => answerMCQ(i, correct)} />
           ))}
         </div>
       )}
       {tab === "fill" && (
-        <div className="space-y-4">
+        <div key="fill" className="tab-panel space-y-4">
           {finalExamFills.map((q, i) => (
             <ExamFill key={q.id} q={q} idx={i} onAnswer={correct => answerFill(i, correct)} />
           ))}
         </div>
       )}
       {tab === "match" && (
-        <div className="space-y-4">
+        <div key="match" className="tab-panel space-y-4">
           {finalExamMatching.map((q, i) => (
             <MatchingGame key={q.id} q={q} title={`Matching Set ${i + 1} — وصّل كل مصطلح بتعريفه`} onComplete={(correct, total) => answerMatch(i, correct, total)} />
           ))}
         </div>
       )}
 
-      </>)}
+      </div>)}
 
       <div className="mt-8 text-center bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-6">
         <p className="font-bold text-foreground mb-1">📱 Prepared by ECU Nursing</p>

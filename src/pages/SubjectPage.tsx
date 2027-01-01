@@ -5,6 +5,8 @@ import type { SubjectContent } from "../data/subjectContent";
 import MindMapSection from "../components/MindMapSection";
 import ConfusionSection from "../components/ConfusionSection";
 import QuizSection from "../components/QuizSection";
+import ExamProgress from "../components/ExamProgress";
+import { celebrateSmall, prefersReducedMotion } from "../lib/motion";
 import { shuffledAll } from "../lib/shuffleOptions";
 
 const loaders: Record<string, () => Promise<SubjectContent>> = {
@@ -50,7 +52,7 @@ export default function SubjectPage() {
     const q = new URLSearchParams({ tab: nextTab });
     if (nextTopic) q.set("topic", String(nextTopic));
     navigate(`/subject/${id}?${q.toString()}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
   };
   const setTab = (next: Tab) => go(next);
   const setTopicId = (next: number | null) => go("topics", next);
@@ -99,6 +101,7 @@ export default function SubjectPage() {
             👉 {TAB_HINTS[tab]}
           </p>
 
+          <div key={`${tab}-${topicId ?? "all"}`} className="tab-panel">
           {tab === "overview" && (
             <div className="mt-5 space-y-3">
               <div className="bg-card border border-border rounded-2xl px-5 py-4">
@@ -203,6 +206,7 @@ export default function SubjectPage() {
 
           {tab === "flashcards" && <Flashcards content={content} />}
           {tab === "exam" && <TimedExam content={content} />}
+          </div>
         </>
       )}
 
@@ -360,6 +364,7 @@ function TimedExam({ content: rawContent }: { content: SubjectContent }) {
   const [submitted, setSubmitted] = useState(false);
   const [left, setLeft] = useState(content.examMinutes * 60);
   const timer = useRef<number | null>(null);
+  const celebratedRef = useRef(false);
 
   useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
   const score = useMemo(
@@ -368,6 +373,7 @@ function TimedExam({ content: rawContent }: { content: SubjectContent }) {
   );
 
   function start() {
+    celebratedRef.current = false;
     setStarted(true); setSubmitted(false); setAnswers({}); setLeft(content.examMinutes * 60);
     if (timer.current) window.clearInterval(timer.current);
     timer.current = window.setInterval(() => setLeft(s => {
@@ -380,6 +386,12 @@ function TimedExam({ content: rawContent }: { content: SubjectContent }) {
     setSubmitted(true);
   }
 
+  useEffect(() => {
+    if (!submitted || celebratedRef.current) return;
+    celebratedRef.current = true;
+    celebrateSmall();
+  }, [submitted]);
+
   if (!started) return (
     <div className="mt-5 bg-card border border-border rounded-2xl px-5 py-6 text-center">
       <p className="arabic-text font-bold text-lg">⏱️ امتحان متوقع: {content.expectedExam.length} سؤال في {content.examMinutes} دقيقة</p>
@@ -390,11 +402,19 @@ function TimedExam({ content: rawContent }: { content: SubjectContent }) {
 
   return (
     <div className="mt-5">
-      <p className={`sticky top-2 z-10 text-center font-extrabold rounded-xl py-2 ${left < 300 ? "bg-red-600 text-white" : "bg-muted"}`}>
-        ⏱️ {String(Math.floor(left / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}
-      </p>
+      <div className={`sticky top-2 z-10 rounded-xl px-4 py-2.5 shadow-sm ${left < 300 ? "bg-red-600 text-white" : "bg-muted"}`}>
+        <p className="text-center font-extrabold">
+          ⏱️ {String(Math.floor(left / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}
+        </p>
+        <ExamProgress
+          answered={Object.keys(answers).length}
+          total={content.expectedExam.length}
+          label="جاوبت"
+          className="mt-1.5"
+        />
+      </div>
       {submitted && (
-        <p className="arabic-text text-center font-extrabold text-xl mt-4">
+        <p className="celebration-pop arabic-text text-center font-extrabold text-xl mt-4">
           نتيجتك: {score} / {content.expectedExam.length} {score >= content.expectedExam.length * 0.85 ? "🌟 ممتاز" : score >= content.expectedExam.length * 0.6 ? "👍 كويس، راجع الغلط" : "💪 راجع الغلط وحاول تاني"}
         </p>
       )}
