@@ -89,6 +89,19 @@ export default function SubjectsPage() {
       </section>
       ))}
 
+      
+      <section className="mt-12">
+        <h2 className="arabic-text font-bold text-lg text-foreground mb-1">🖼️ ملخصات بصرية للامتحان</h2>
+        <p className="arabic-text text-sm text-muted-foreground mb-4">إنفوجرافيك سريع لأهم البصمجة — دوس على الصورة تكبر.</p>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[["images/infographics/biochem-enzymes.webp","Biochemistry — Enzymes"],["images/infographics/nutrition-hormones.webp","Applied Nutrition — Obesity Hormones"],["images/infographics/chinese-radicals.webp","Chinese — Radicals بصمجة"],["images/infographics/health-vitals.webp","Health Assessment — Vital Signs"]].map(([src,alt])=>(
+            <a key={src} href={src} target="_blank" rel="noreferrer" className="subject-card block bg-card border border-border rounded-2xl overflow-hidden">
+              <img src={src} alt={alt} loading="lazy" className="w-full h-auto" />
+              <p className="arabic-text text-sm font-bold text-foreground px-4 py-3">{alt}</p>
+            </a>
+          ))}
+        </div>
+      </section>
       <div className="text-center mt-10 bg-card border border-border rounded-2xl px-5 py-6">
         <p className="arabic-text font-bold text-foreground">📢 ملفات المراجعة والتحديثات على تيليجرام</p>
         <p className="arabic-text text-sm text-muted-foreground mt-1">
