@@ -1,0 +1,96 @@
+import type { ConfusionTable } from "../data/lectureData";
+
+const aspectColor: Record<string, string> = {
+  blue:    "text-blue-600 dark:text-blue-400",
+  teal:    "text-teal-600 dark:text-teal-400",
+  purple:  "text-purple-600 dark:text-purple-400",
+  red:     "text-red-600 dark:text-red-400",
+  green:   "text-green-700 dark:text-green-400",
+  orange:  "text-orange-600 dark:text-orange-400",
+  indigo:  "text-indigo-600 dark:text-indigo-400",
+  emerald: "text-emerald-600 dark:text-emerald-400",
+  rose:    "text-rose-600 dark:text-rose-400",
+  amber:   "text-amber-700 dark:text-amber-400",
+};
+
+export default function ConfusionSection({
+  tables,
+  color = "blue",
+}: {
+  tables: ConfusionTable[];
+  color?: string;
+}) {
+  const acText = aspectColor[color] ?? aspectColor.blue;
+
+  return (
+    <div className="space-y-8">
+      <div className="bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-700 rounded-xl p-3 text-sm text-amber-800 dark:text-amber-300 font-medium">
+        ⚡ Common Confusion Points — Study these carefully to avoid mistakes on exams!
+        <span className="arabic-text block text-xs mt-1 text-amber-700 dark:text-amber-400">
+          نقاط الإرباك الشائعة — ادرسها جيداً لتجنب الأخطاء في الامتحانات!
+        </span>
+      </div>
+
+      {tables.map((table, ti) => (
+        <div key={ti} className="border border-border rounded-2xl overflow-hidden shadow-md dark:shadow-black/30">
+
+          {/* Table header row: Aspect | TermA | TermB */}
+          <div className="grid grid-cols-[130px_1fr_1fr] sm:grid-cols-[160px_1fr_1fr]">
+            {/* Aspect header */}
+            <div className="bg-zinc-800 dark:bg-zinc-900 px-3 py-3 flex items-center">
+              <span className="text-xs font-bold text-amber-400 tracking-wide uppercase">Aspect</span>
+            </div>
+            {/* TermA header */}
+            <div className="bg-blue-700 dark:bg-blue-800 text-white px-4 py-3 border-l border-blue-600">
+              <div className="font-bold text-sm">{table.termA}</div>
+              <div className="arabic-text text-xs opacity-95 mt-0.5">{table.arabicA}</div>
+            </div>
+            {/* TermB header */}
+            <div className="bg-indigo-700 dark:bg-indigo-800 text-white px-4 py-3 border-l border-indigo-600">
+              <div className="font-bold text-sm">{table.termB}</div>
+              <div className="arabic-text text-xs opacity-95 mt-0.5">{table.arabicB}</div>
+            </div>
+          </div>
+
+          {/* Rows */}
+          {table.rows.map((row, ri) => (
+            <div
+              key={ri}
+              className={`grid grid-cols-[130px_1fr_1fr] sm:grid-cols-[160px_1fr_1fr] border-t border-border ${
+                ri % 2 === 0 ? "bg-card" : "bg-muted/20 dark:bg-muted/10"
+              }`}
+            >
+              {/* Aspect label */}
+              <div className="px-3 py-3 flex flex-col justify-center border-r border-border bg-zinc-100 dark:bg-zinc-800/60">
+                <span className={`font-bold text-xs ${acText}`}>{row.aspect}</span>
+                {row.arabicAspect && (
+                  <span className="arabic-text text-xs text-muted-foreground mt-0.5">{row.arabicAspect}</span>
+                )}
+              </div>
+
+              {/* TermA cell */}
+              <div className="px-3 py-3 border-r border-border">
+                <p className="text-sm text-foreground leading-snug">{row.termA}</p>
+                {row.arabicTermA && (
+                  <p className="arabic-text text-xs text-muted-foreground mt-1 leading-relaxed border-t border-border/50 pt-1">
+                    {row.arabicTermA}
+                  </p>
+                )}
+              </div>
+
+              {/* TermB cell */}
+              <div className="px-3 py-3">
+                <p className="text-sm text-foreground leading-snug">{row.termB}</p>
+                {row.arabicTermB && (
+                  <p className="arabic-text text-xs text-muted-foreground mt-1 leading-relaxed border-t border-border/50 pt-1">
+                    {row.arabicTermB}
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}

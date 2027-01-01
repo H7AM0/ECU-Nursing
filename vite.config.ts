@@ -1,0 +1,16 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import path from "path";
+
+export default defineConfig({
+  // Relative base: the built site works from any subpath, which is how
+  // GitHub Pages serves project sites (username.github.io/repo-name/).
+  base: "./",
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: { "@": path.resolve(import.meta.dirname, "src") },
+    dedupe: ["react", "react-dom"],
+  },
+  build: { outDir: "dist", emptyOutDir: true },
+});

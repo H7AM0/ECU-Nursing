@@ -1,0 +1,80 @@
+export interface Subject {
+  id: string;
+  name: string;
+  nameAr: string;
+  code: string;
+  icon: string;
+  color: string; // tailwind gradient classes
+  examDate: string; // Arabic display
+  examTime: string;
+  status: "ready" | "soon";
+  href: string;
+  noteAr: string;
+  questionTypesAr: string[];
+}
+
+/*
+ * Level-2 finals (ECU Faculty of Nursing, first semester 2026/2027),
+ * from the official schedule Mohamed shared on 2027-01-01.
+ * Applied Nutrition is fully built; the rest are placeholders until
+ * their lectures/revision are added (reminder 2 days before each exam).
+ * Informatics NUR204 confirmed NOT his subject (LMS check 2027-01-01).
+ */
+export const subjects: Subject[] = [
+  {
+    id: "applied-nutrition",
+    name: "Applied Nutrition",
+    nameAr: "التغذية التطبيقية",
+    code: "MED201",
+    icon: "🥗",
+    color: "from-emerald-500 to-teal-600",
+    examDate: "الأحد 3 يناير 2027",
+    examTime: "1 – 3 ظهرًا",
+    status: "ready",
+    href: "/applied-nutrition",
+    noteAr: "11 محاضرة + مراجعة الدكتور + امتحان بمؤقت — جاهزة بالكامل",
+    questionTypesAr: ["MCQ من مراجعة الدكتور ⭐","Matching 5 قصاد 6","امتحان متوقع بمؤقت"],
+  },
+  {
+    id: "chinese",
+    name: "Chinese Language",
+    nameAr: "اللغة الصينية",
+    code: "PU201",
+    icon: "🈶",
+    color: "from-rose-500 to-red-600",
+    examDate: "الثلاثاء 5 يناير 2027",
+    examTime: "1 – 3 ظهرًا",
+    status: "soon",
+    href: "/subject/chinese",
+    noteAr: "قريبًا — هنجهزها قبل الامتحان بيومين",
+    questionTypesAr: ["🖼️ Matching بالصور","اختيار الحرف الصيني الصح","Pinyin ومعاني الكلمات"],
+  },
+  {
+    id: "health-assessment",
+    name: "Health Assessment",
+    nameAr: "التقييم الصحي",
+    code: "NUR202",
+    icon: "🩺",
+    color: "from-violet-500 to-purple-600",
+    examDate: "الأحد 10 يناير 2027",
+    examTime: "1 – 3 ظهرًا",
+    status: "soon",
+    href: "/subject/health-assessment",
+    noteAr: "قريبًا — هنجهزها قبل الامتحان بيومين",
+    questionTypesAr: ["أسئلة حالات Case","طبيعي ولا غير طبيعي؟","تقنيات الفحص الأربع"],
+  },
+  {
+    id: "pathophysiology",
+    name: "Pathophysiology",
+    nameAr: "علم وظائف الأعضاء المرضي",
+    code: "MED202",
+    icon: "🧬",
+    color: "from-amber-500 to-orange-600",
+    examDate: "الأربعاء 13 يناير 2027",
+    examTime: "1 – 3 ظهرًا",
+    status: "soon",
+    href: "/subject/pathophysiology",
+    noteAr: "قريبًا — هنجهزها قبل الامتحان بيومين",
+    questionTypesAr: ["MCQ آلية المرض","Matching مرض ↔ سبب","حالات Case قصيرة"],
+  },
+];
