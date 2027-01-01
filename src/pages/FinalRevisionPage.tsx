@@ -46,7 +46,7 @@ export default function FinalRevisionPage() {
         <h1 className="text-2xl font-extrabold text-primary mb-1">Final Revision Summary</h1>
         <p className="arabic-text text-muted-foreground text-sm">ملخص المراجعة النهائي — Applied Nutrition</p>
         <p className="text-sm text-muted-foreground mt-2">Key points for all 11 lectures — perfect for last-minute review</p>
-        <a href="images/infographics/nutrition-diabetes.webp" target="_blank" rel="noreferrer" className="block max-w-3xl mx-auto mt-5 text-start">
+        <a href="images/infographics/nutrition-diabetes.webp" target="_blank" rel="noopener noreferrer" className="block max-w-3xl mx-auto mt-5 text-start">
           <img src="images/infographics/nutrition-diabetes.webp" alt="Applied Nutrition and Diabetes infographic" loading="lazy" className="w-full rounded-2xl border border-border" />
           <span className="arabic-text block text-sm text-muted-foreground mt-2">🖼️ ملخص بصري: Applied Nutrition والسكري — دوس على الصورة تكبر وتتحفظ.</span>
         </a>
@@ -104,7 +104,7 @@ export default function FinalRevisionPage() {
       <div className="mt-8 text-center bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-6">
         <p className="font-bold text-foreground mb-1">📱 Prepared and organized by ECU Nursing Telegram Channel</p>
         <p className="text-sm text-muted-foreground mb-3">https://t.me/ecu_nursing</p>
-        <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+        <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0077b5] text-white rounded-xl text-sm font-semibold hover:bg-[#00669c] transition-colors">
           📢 Join ECU Nursing Telegram Channel
         </a>

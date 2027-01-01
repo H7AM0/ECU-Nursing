@@ -32,6 +32,10 @@ export default function SubjectsPage() {
         </div>
       </header>
 
+      <p className="arabic-text text-center text-sm font-bold text-muted-foreground mt-6 leading-relaxed">
+        الطريقة: <span className="text-foreground">١ اختار مادتك</span> ← <span className="text-foreground">٢ ذاكر الموضوعات والصور</span> ← <span className="text-foreground">٣ حل أسئلة وامتحان تدريبي</span>
+      </p>
+
       <p className="arabic-text text-center text-sm font-bold mt-6"><span className="inline-block bg-red-600/15 text-red-500 dark:text-red-300 border border-red-500/30 rounded-full px-4 py-1.5">⏰ أقرب امتحان: Biochemistry وApplied Nutrition — الأحد 3 يناير</span></p>
 
       {([1,2] as const).map(level => (
@@ -78,7 +82,7 @@ export default function SubjectsPage() {
 
       
       <p className="text-center mt-10">
-        <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+        <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
           className="arabic-text inline-block px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
           📢 ملفات المراجعة والتحديثات على تيليجرام
         </a>

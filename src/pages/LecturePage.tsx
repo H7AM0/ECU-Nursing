@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Link, useParams } from "wouter";
+import { Link, useParams, useLocation, useSearch } from "wouter";
+import { goBack } from "../lib/nav";
 import confetti from "canvas-confetti";
 import { lectureMeta, loadLecture, type Lecture } from "../data/lectureData";
 import MindMapSection from "../components/MindMapSection";
@@ -94,7 +95,11 @@ export default function LecturePage() {
   const id = parseInt(params.id ?? "1");
   const [lecture, setLecture] = useState<Lecture | null>(null);
   const [notFound, setNotFound] = useState(false);
-  const [section, setSection] = useState<Section>("map");
+  // Section lives in the URL: Back steps through sections first.
+  const [, navigate] = useLocation();
+  const rawSection = new URLSearchParams(useSearch()).get("section");
+  const section: Section = SECTIONS.includes(rawSection as Section) ? (rawSection as Section) : "map";
+  const setSection = (s: Section) => navigate(`/lecture/${id}?section=${s}`);
 
   // Lecture content is its own chunk, loaded on demand.
   useEffect(() => {
@@ -106,11 +111,6 @@ export default function LecturePage() {
       if (l) setLecture(l); else setNotFound(true);
     });
     return () => { alive = false; };
-  }, [id]);
-
-  useEffect(() => {
-    setSection("map");
-    window.scrollTo({ top: 0, behavior: "instant" });
   }, [id]);
 
   useEffect(() => {
@@ -134,7 +134,7 @@ export default function LecturePage() {
         <p className="arabic-text text-muted-foreground mb-4">
           {notFound ? "المحاضرة مش موجودة." : "⏳ جاري تحميل المحاضرة…"}
         </p>
-        {notFound && <Link href="/" className="text-primary underline">← Back to Home</Link>}
+        {notFound && <Link href="/applied-nutrition" className="arabic-text text-primary underline font-bold">→ ارجع لمحاضرات Applied Nutrition</Link>}
       </div>
     );
   }
@@ -155,10 +155,10 @@ export default function LecturePage() {
 
   return (
     <div className="py-6">
-      <Link href="/"
-        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary mb-4 transition-colors">
-        ← Back to Lectures
-      </Link>
+      <button onClick={() => goBack("/applied-nutrition", navigate)}
+        className="arabic-text inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline mb-4">
+        → رجوع للنقطة اللي قبلها
+      </button>
 
       {/* Header */}
       <div className={`flex items-start gap-4 mb-5 p-4 bg-gradient-to-r from-primary/5 to-primary/10 rounded-2xl border-2 ${colorBorder[lecture.color]}/30`}>
@@ -322,7 +322,7 @@ export default function LecturePage() {
 
       <div className="mt-6 text-center border-t border-border pt-6">
         <p className="text-sm text-muted-foreground mb-2">📱 Prepared by ECU Nursing</p>
-        <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+        <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0077b5] text-white rounded-xl text-sm font-semibold hover:bg-[#00669c] transition-colors">
           Join Telegram Channel → t.me/ecu_nursing
         </a>

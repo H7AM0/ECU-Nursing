@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useParams } from "wouter";
+import { Link, useParams, useLocation, useSearch } from "wouter";
 import { subjects } from "../data/subjects";
 import type { SubjectContent } from "../data/subjectContent";
 import MindMapSection from "../components/MindMapSection";
@@ -25,15 +25,38 @@ const TABS: { key: Tab; label: string; icon: string }[] = [
   { key: "exam", label: "امتحان تدريبي", icon: "⏱️" },
 ];
 
+const TAB_HINTS: Record<Tab, string> = {
+  overview: "دي خريطة المادة: كل الموضوعات قدامك، دوس على أي موضوع تبدأ بيه.",
+  visual: "صور ملخصة للامتحان — دوس على الصورة تكبرها وتحفظها على موبايلك.",
+  topics: "كل موضوع فيه خريطة ذهنية ونقاط إرباك وأسئلة تدريب بتصحيح فوري.",
+  doctor: "أسئلة ونقاط الدكتور نفسه بس، من ملفاته وفيديو المراجعة — مفيش حاجة متوقعة هنا.",
+  revision: "أهم نقاط المادة مركزة لليلة الامتحان — دوس على العنوان يفتح النقاط.",
+  flashcards: "كروت سريعة للحفظ: شوف السؤال، فكّر، وبعدين دوس على الكارت تشوف الإجابة.",
+  exam: "امتحان تدريبي بمؤقت زي الامتحان الحقيقي، والنتيجة والشرح بعد التسليم.",
+};
+
 export default function SubjectPage() {
   const { id } = useParams<{ id: string }>();
   const subject = subjects.find(s => s.id === id);
   const [content, setContent] = useState<SubjectContent | null>(null);
-  const [tab, setTab] = useState<Tab>("overview");
-  const [topicId, setTopicId] = useState<number | null>(null);
+  // Tab + topic live in the URL, so Back returns to the exact
+  // previous point (and links can point straight at a topic).
+  const [, navigate] = useLocation();
+  const params = new URLSearchParams(useSearch());
+  const rawTab = params.get("tab");
+  const tab: Tab = TABS.some(x => x.key === rawTab) ? (rawTab as Tab) : "overview";
+  const topicId = Number(params.get("topic")) || null;
+  const go = (nextTab: Tab, nextTopic: number | null = null) => {
+    const q = new URLSearchParams({ tab: nextTab });
+    if (nextTopic) q.set("topic", String(nextTopic));
+    navigate(`/subject/${id}?${q.toString()}`);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const setTab = (next: Tab) => go(next);
+  const setTopicId = (next: number | null) => go("topics", next);
 
   useEffect(() => {
-    setContent(null); setTab("overview"); setTopicId(null);
+    setContent(null);
     loaders[id]?.().then(setContent).catch(() => setContent(null));
   }, [id]);
 
@@ -72,13 +95,16 @@ export default function SubjectPage() {
               </button>
             ))}
           </div>
+          <p className="arabic-text text-sm text-muted-foreground bg-muted/60 border border-border rounded-xl px-4 py-2.5 mt-3 leading-relaxed">
+            👉 {TAB_HINTS[tab]}
+          </p>
 
           {tab === "overview" && (
             <div className="mt-5 space-y-3">
-              <details className="bg-card border border-border rounded-2xl px-5 py-3">
-                <summary className="arabic-text font-bold cursor-pointer">ℹ️ عن المادة وطريقة المذاكرة</summary>
-                <p className="arabic-text leading-relaxed text-sm text-muted-foreground mt-2">{content.overviewAr}</p>
-              </details>
+              <div className="bg-card border border-border rounded-2xl px-5 py-4">
+                <p className="arabic-text font-bold">ℹ️ عن المادة وطريقة المذاكرة</p>
+                <p className="arabic-text leading-relaxed text-sm text-muted-foreground mt-1">{content.overviewAr}</p>
+              </div>
               {content.visualSummaries?.length ? (
                 <button onClick={() => setTab("visual")}
                   className="w-full text-center bg-gradient-to-l from-teal-600 to-sky-600 text-white rounded-2xl px-5 py-4 font-bold shadow-sm hover:opacity-95 transition-opacity">
@@ -86,7 +112,7 @@ export default function SubjectPage() {
                 </button>
               ) : null}
               {content.topics.map(t => (
-                <button key={t.id} onClick={() => { setTopicId(t.id); setTab("topics"); }}
+                <button key={t.id} onClick={() => go("topics", t.id)}
                   className="w-full text-left bg-card border border-border rounded-2xl px-5 py-4 hover:border-primary transition-colors">
                   <span className="text-xl mr-2" aria-hidden>{t.icon}</span>
                   <span className="font-bold">{t.id}. {t.title}</span>
@@ -112,14 +138,14 @@ export default function SubjectPage() {
               </div>
               {content.visualSummaries.map(v => (
                 <figure key={v.src} className="bg-card border border-border rounded-2xl p-3 shadow-sm">
-                  <a href={v.src} target="_blank" rel="noreferrer" aria-label={`تكبير صورة ${v.title}`}>
+                  <a href={v.src} target="_blank" rel="noopener noreferrer" aria-label={`تكبير صورة ${v.title}`}>
                     <img src={v.src} alt={v.title} loading="lazy" decoding="async"
                       className={`w-full h-auto rounded-xl bg-white ${v.orientation === "portrait" ? "max-w-xl mx-auto" : ""}`} />
                   </a>
                   <figcaption className="px-2 pt-3 pb-1">
                     <span className="font-bold block">{v.title}</span>
                     <span className="arabic-text block text-sm text-muted-foreground leading-relaxed mt-1">{v.captionAr}</span>
-                    <a href={v.src} target="_blank" rel="noreferrer" className="arabic-text inline-block mt-2 text-sm font-bold text-primary hover:underline">🔍 افتحها بحجمها الكامل</a>
+                    <a href={v.src} target="_blank" rel="noopener noreferrer" className="arabic-text inline-block mt-2 text-sm font-bold text-primary hover:underline">🔍 افتحها بحجمها الكامل</a>
                   </figcaption>
                 </figure>
               ))}
@@ -161,7 +187,7 @@ export default function SubjectPage() {
             <div className="mt-5 space-y-4">
               {content.finalRevision.map((s, i) => (
                 <details key={i} className="bg-card border border-border rounded-2xl px-5 py-4" open={i === 0}>
-                  <summary className="font-bold cursor-pointer">{s.title} <span className="arabic-text text-muted-foreground text-sm">· {s.titleAr}</span></summary>
+                  <summary className="font-bold cursor-pointer list-none">{s.title} <span className="arabic-text text-primary text-xs font-bold">· دوس يفتح ▾</span> <span className="arabic-text text-muted-foreground text-sm">· {s.titleAr}</span></summary>
                   <ul className="mt-3 space-y-2.5">
                     {s.points.map((p, j) => (
                       <li key={j}>
@@ -209,7 +235,7 @@ function DoctorRevision({ content }: { content: SubjectContent }) {
           <h3 className="arabic-text font-extrabold">🎯 النقاط اللي الدكتور أكّد عليها في المراجعة</h3>
           {content.doctorEmphasis.map((s, i) => (
             <details key={i} className="bg-card border border-border rounded-2xl px-5 py-4" open={i === 0}>
-              <summary className="font-bold cursor-pointer">{s.title} <span className="arabic-text text-muted-foreground text-sm">· {s.titleAr}</span></summary>
+              <summary className="font-bold cursor-pointer list-none">{s.title} <span className="arabic-text text-primary text-xs font-bold">· دوس يفتح ▾</span> <span className="arabic-text text-muted-foreground text-sm">· {s.titleAr}</span></summary>
               <ul className="mt-3 space-y-2.5">
                 {s.points.map((p, j) => (
                   <li key={j}>

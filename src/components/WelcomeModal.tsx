@@ -28,7 +28,7 @@ export default function WelcomeModal({ onClose }: Props) {
           <a
             href="https://t.me/ecu_nursing"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full py-3 bg-[#0077b5] text-white rounded-xl font-semibold hover:bg-[#00669c] transition-colors"
           >
             📢 Join ECU Nursing Telegram Channel

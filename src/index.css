@@ -403,3 +403,36 @@
 .match-chip { animation-duration: 4s; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Effects pass (Mohamed): gentle, eye-comfortable motion only.
+   Soft ambient glow, card shine on hover, button press feedback,
+   reading-progress bar. Transform/opacity only, reduced-motion safe. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(600px 320px at 15% -5%, rgba(56,189,248,.10), transparent 70%),
+    radial-gradient(520px 300px at 90% 0%, rgba(45,212,191,.08), transparent 70%);
+}
+.scroll-progress {
+  position: sticky; top: 0; height: 3px; z-index: 50;
+  background: linear-gradient(90deg, #0ea5e9, #2dd4bf);
+  transform: scaleX(0); transform-origin: left center;
+}
+button, a { -webkit-tap-highlight-color: transparent; }
+button:active { transform: scale(.98); }
+.subject-card, .lecture-card { position: relative; overflow: hidden; }
+.subject-card::after, .lecture-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.10) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .7s ease;
+}
+@media (hover: hover) {
+  .subject-card:hover::after, .lecture-card:hover::after { transform: translateX(120%); }
+}
+details > summary { transition: color .2s ease; }
+details > summary:hover { color: hsl(var(--primary)); }
+details[open ] > summary { margin-bottom: .25rem; }
+@media (prefers-reduced-motion: reduce) {
+  button:active { transform: none; }
+  .subject-card::after, .lecture-card::after { display: none; }
+}

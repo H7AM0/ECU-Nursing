@@ -99,7 +99,7 @@ export default function DoctorRevisionPage() {
 
       {/* PDF via Telegram only */}
       <div className="grid sm:grid-cols-2 gap-3 mb-6">
-        <a href="https://t.me/ecu_nursing/522" target="_blank" rel="noreferrer"
+        <a href="https://t.me/ecu_nursing/522" target="_blank" rel="noopener noreferrer"
           className="block border-2 border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 rounded-2xl p-4 hover:-translate-y-0.5 card-lift">
           <div className="text-2xl mb-1">📚</div>
           <div className="font-extrabold text-foreground text-sm">Revision Questions File — 22 pages</div>
@@ -108,7 +108,7 @@ export default function DoctorRevisionPage() {
           </p>
           <span className="inline-block mt-2 px-4 py-2 bg-[#0077b5] text-white rounded-xl text-sm font-semibold">📱 افتح على التيليجرام</span>
         </a>
-        <a href="https://t.me/ecu_nursing/523" target="_blank" rel="noreferrer"
+        <a href="https://t.me/ecu_nursing/523" target="_blank" rel="noopener noreferrer"
           className="block border-2 border-amber-300 dark:border-amber-700 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950 rounded-2xl p-4 hover:-translate-y-0.5 card-lift">
           <div className="text-2xl mb-1">📖</div>
           <div className="font-extrabold text-foreground text-sm">Explained Revision File — 59 pages</div>
@@ -165,7 +165,7 @@ export default function DoctorRevisionPage() {
       <div className="mt-8 text-center bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-6">
         <p className="font-bold text-foreground mb-1">📱 Prepared and organized by ECU Nursing Telegram Channel</p>
         <p className="text-sm text-muted-foreground mb-3">https://t.me/ecu_nursing</p>
-        <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+        <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0077b5] text-white rounded-xl text-sm font-semibold hover:bg-[#00669c] transition-colors">
           📢 Join ECU Nursing Telegram Channel
         </a>

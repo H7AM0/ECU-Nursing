@@ -110,12 +110,12 @@ function ShareButtons() {
   return (
     <div className="flex flex-wrap gap-2 justify-center">
       <a href={`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`}
-        target="_blank" rel="noreferrer"
+        target="_blank" rel="noopener noreferrer"
         className={`${btn} bg-[#128c4a] text-white hover:bg-[#0e7a3f]`}>
         WhatsApp
       </a>
       <a href={`https://t.me/share/url?url=&text=${encodeURIComponent(shareText)}`}
-        target="_blank" rel="noreferrer"
+        target="_blank" rel="noopener noreferrer"
         className={`${btn} bg-[#0077b5] text-white hover:bg-[#00669c]`}>
         Telegram
       </a>
@@ -293,7 +293,7 @@ export default function HomePage() {
           شارك الموقع مع زمايلك، وانضم لقناة ECU Nursing على تيليجرام لملفات المراجعة والتحديثات
         </p>
         <ShareButtons />
-        <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+        <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 mt-4 px-6 py-3 bg-[#0077b5] text-white rounded-xl font-semibold hover:bg-[#00669c] transition-colors">
           📢 Join ECU Nursing Telegram Channel
         </a>

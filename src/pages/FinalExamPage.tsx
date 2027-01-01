@@ -379,7 +379,7 @@ export default function FinalExamPage() {
 
       <div className="mt-8 text-center bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-2xl p-6">
         <p className="font-bold text-foreground mb-1">📱 Prepared by ECU Nursing</p>
-        <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+        <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-6 py-3 bg-[#0077b5] text-white rounded-xl font-semibold hover:bg-[#00669c] transition-colors">
           Join → t.me/ecu_nursing
         </a>

@@ -38,7 +38,7 @@ export default function SubjectSoonPage() {
         <a
           href="https://t.me/ecu_nursing"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-block mt-4 px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors"
         >
           📢 ECU Nursing على تيليجرام

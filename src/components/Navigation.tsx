@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import { goBack } from "../lib/nav";
 import Logo from "./Logo";
 
 interface Props {
@@ -29,9 +30,8 @@ const toolLinks = [
 ];
 
 export default function Navigation({ dark, onToggleDark }: Props) {
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [toolsOpen, setToolsOpen] = useState(false);
 
   const subjectRoutes = ["/lecture", "/overview", "/doctor-revision", "/revision", "/exam", "/search", "/flashcards", "/starred"];
   // Declutter: Applied-Nutrition links only inside that subject.
@@ -44,7 +44,6 @@ export default function Navigation({ dark, onToggleDark }: Props) {
       : to === "/applied-nutrition"
         ? location === to || subjectRoutes.some(r => location.startsWith(r))
         : location.startsWith(to);
-  const toolActive = toolLinks.some(l => isActive(l.to));
 
   const linkClass = (active: boolean) =>
     `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
@@ -60,16 +59,25 @@ export default function Navigation({ dark, onToggleDark }: Props) {
       title={dark ? "الوضع النهاري" : "الوضع الليلي"}
       aria-label="Toggle dark mode — الوضع الليلي"
     >
-      {dark ? "☀️" : "🌙"}
+      {dark ? "☀️ نهاري" : "🌙 ليلي"}
     </button>
   );
 
   return (
     <nav className="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
       <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-        <Link href="/" className="flex items-center gap-2 font-bold text-primary text-base sm:text-lg whitespace-nowrap">
-          <Logo /> ECU Nursing
-        </Link>
+        <div className="flex items-center gap-2 min-w-0">
+          {location !== "/" && (
+            <button onClick={() => goBack("/", navigate)}
+              className="arabic-text shrink-0 px-3 py-1.5 rounded-lg text-sm font-bold bg-muted text-foreground hover:bg-border transition-colors"
+              aria-label="ارجع للنقطة اللي قبلها">
+              → رجوع
+            </button>
+          )}
+          <Link href="/" className="flex items-center gap-2 font-bold text-primary text-base sm:text-lg whitespace-nowrap">
+            <Logo /> ECU Nursing
+          </Link>
+        </div>
 
         {/* Desktop */}
         <div className="hidden lg:flex items-center gap-1">
@@ -79,36 +87,11 @@ export default function Navigation({ dark, onToggleDark }: Props) {
             </Link>
           ))}
 
-          {inApplied && (
-          <div className="relative">
-            <button
-              onClick={() => setToolsOpen(o => !o)}
-              onBlur={() => setTimeout(() => setToolsOpen(false), 150)}
-              aria-haspopup="menu"
-              aria-expanded={toolsOpen}
-              className={linkClass(toolActive)}
-            >
-              أدوات ▾
-            </button>
-            {toolsOpen && (
-              <div role="menu"
-                className="absolute right-0 top-full mt-1 w-48 bg-card border border-border rounded-xl shadow-lg p-1.5 z-50">
-                {toolLinks.map(l => (
-                  <Link key={l.to} href={l.to} onClick={() => setToolsOpen(false)}
-                    className={`block px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      isActive(l.to)
-                        ? "bg-primary text-primary-foreground"
-                        : "text-foreground hover:bg-muted"
-                    }`}>
-                    {l.label}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-          )}
+          {inApplied && toolLinks.map(l => (
+            <Link key={l.to} href={l.to} className={linkClass(isActive(l.to))}>{l.label}</Link>
+          ))}
 
-          <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+          <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
             className="ml-1 px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
             Telegram
           </a>
@@ -119,7 +102,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
         <div className="lg:hidden flex items-center gap-2">
           {darkToggle}
           {!inApplied && (
-            <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+            <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
               className="px-3 py-1.5 rounded-lg text-sm font-medium bg-[#0077b5] text-white">
               Telegram
             </a>
@@ -128,12 +111,10 @@ export default function Navigation({ dark, onToggleDark }: Props) {
           <button
             className="p-2 rounded-lg hover:bg-muted"
             onClick={() => setMobileOpen(o => !o)}
-            aria-label="القائمة"
+            aria-label="افتح قائمة أقسام المادة"
             aria-expanded={mobileOpen}
           >
-            <div className="w-5 h-0.5 bg-foreground mb-1"></div>
-            <div className="w-5 h-0.5 bg-foreground mb-1"></div>
-            <div className="w-5 h-0.5 bg-foreground"></div>
+            <span className="arabic-text text-sm font-bold">☰ الأقسام</span>
           </button>
           )}
         </div>
@@ -165,7 +146,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
               {l.label}
             </Link>
           ))}
-          <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+          <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
             onClick={() => setMobileOpen(false)}
             className="block px-3 py-2 rounded-lg text-sm font-medium bg-[#0077b5] text-white">
             📢 Join Telegram Channel
