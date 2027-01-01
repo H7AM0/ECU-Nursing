@@ -70,7 +70,7 @@ export default function App() {
           <PageSwitch />
         </main>
         <footer className="text-center py-6 text-sm text-muted-foreground border-t border-border mt-8">
-          <p className="font-medium">ECU Nursing — Level 2</p>
+          <p className="font-medium">ECU Nursing</p>
           <p className="mt-1">Prepared and organized by ECU Nursing Telegram Channel</p>
           <a
             href="https://t.me/ecu_nursing"

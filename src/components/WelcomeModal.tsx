@@ -6,7 +6,7 @@ export default function WelcomeModal({ onClose }: Props) {
       <div className="bg-card rounded-2xl max-w-md w-full p-8 shadow-2xl text-center animate-in fade-in zoom-in duration-300">
         <div className="text-5xl mb-4">🥗</div>
         <h1 className="text-2xl font-bold text-primary mb-2">ECU Nursing</h1>
-        <h2 className="text-lg font-semibold text-foreground mb-1">Level 2 — كل موادك في مكان واحد</h2>
+        <h2 className="text-lg font-semibold text-foreground mb-1">كل موادك في مكان واحد</h2>
         <p className="text-muted-foreground text-sm mb-4">
           اختار المادة • خرائط ذهنية • أسئلة تفاعلية • مراجعة الدكتور • امتحان بمؤقت
         </p>

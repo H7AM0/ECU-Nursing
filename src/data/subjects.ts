@@ -8,6 +8,7 @@ export interface Subject {
   examDate: string; // Arabic display
   examTime: string;
   status: "ready" | "soon";
+  level: 1 | 2;
   href: string;
   noteAr: string;
   questionTypesAr: string[];
@@ -23,6 +24,7 @@ export interface Subject {
 export const subjects: Subject[] = [
   {
     id: "applied-nutrition",
+    level: 2,
     name: "Applied Nutrition",
     nameAr: "التغذية التطبيقية",
     code: "MED201",
@@ -36,7 +38,23 @@ export const subjects: Subject[] = [
     questionTypesAr: ["MCQ من مراجعة الدكتور ⭐","Matching 5 قصاد 6","امتحان متوقع بمؤقت"],
   },
   {
+    id: "biochemistry",
+    level: 1,
+    name: "Biochemistry",
+    nameAr: "الكيمياء الحيوية (مستوى أول)",
+    code: "MED103",
+    icon: "🧪",
+    color: "from-cyan-500 to-blue-600",
+    examDate: "الأحد 3 يناير 2027",
+    examTime: "10 صباحًا – 12 ظهرًا",
+    status: "ready",
+    href: "/subject/biochemistry",
+    noteAr: "7 موضوعات من ملفات المحاضرات + أسئلة دليل الدراسة وكويز المعادن — جاهزة",
+    questionTypesAr: ["MCQ بشرح عربي","Matching وإكمال","امتحان متوقع بمؤقت"],
+  },
+  {
     id: "chinese",
+    level: 2,
     name: "Chinese Language",
     nameAr: "اللغة الصينية",
     code: "PU201",
@@ -51,6 +69,7 @@ export const subjects: Subject[] = [
   },
   {
     id: "health-assessment",
+    level: 2,
     name: "Health Assessment",
     nameAr: "التقييم الصحي",
     code: "NUR202",
@@ -65,6 +84,7 @@ export const subjects: Subject[] = [
   },
   {
     id: "pathophysiology",
+    level: 2,
     name: "Pathophysiology",
     nameAr: "علم وظائف الأعضاء المرضي",
     code: "MED202",

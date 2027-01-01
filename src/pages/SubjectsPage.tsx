@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { subjects } from "../data/subjects";
 
 /*
- * Landing page of ECU-Nursing-level-2: pick your subject first,
+ * Landing page of ECU-Nursing: pick your subject first,
  * then the same study experience as the Applied Nutrition site
  * (course map → lectures → doctor revision → final revision → timed exam).
  */
@@ -12,11 +12,10 @@ export default function SubjectsPage() {
       <header className="text-center">
         <p className="text-4xl" aria-hidden>🎓</p>
         <h1 className="font-extrabold text-2xl sm:text-3xl text-foreground mt-2">
-          ECU Nursing — Level 2
+          ECU Nursing
         </h1>
         <p className="arabic-text text-muted-foreground mt-2 max-w-xl mx-auto leading-relaxed">
-          موقع مراجعة مواد مستوى تاني — اختار المادة وابدأ: خريطة منهج،
-          محاضرات مترجمة، مراجعة الدكتور، وأسئلة بتصحيح فوري وامتحان بمؤقت.
+          موقع مراجعة لطلبة تمريض ECU — اختار مستواك ومادتك وابدأ على طول.
         </p>
 
         <div className="salah-card block w-full max-w-lg mx-auto mt-5 text-center rounded-2xl">
@@ -32,11 +31,24 @@ export default function SubjectsPage() {
         </div>
       </header>
 
+      <div className="grid gap-3 sm:grid-cols-3 mt-8 text-center">
+        {[["🗺️","١ · افهم المنهج","خريطة منهج ومحاضرات مترجمة بالعربي"],["⭐","٢ · راجع مع الدكتور","أسئلة مراجعة الدكتور بس، بتصحيح فوري"],["⏱️","٣ · اختبر نفسك","امتحان متوقع بمؤقت وتقرير أخطاء"]].map(([i,h,d])=>(
+          <div key={h} className="bg-card border border-border rounded-2xl px-4 py-4">
+            <p className="text-2xl" aria-hidden>{i}</p>
+            <p className="arabic-text font-bold text-foreground mt-1">{h}</p>
+            <p className="arabic-text text-sm text-muted-foreground mt-1">{d}</p>
+          </div>
+        ))}
+      </div>
+      <p className="arabic-text text-center text-sm font-semibold text-foreground mt-4">⏰ وقتك ضيق؟ ادخل مادتك ← مراجعة الدكتور ⭐ ← امتحان بمؤقت</p>
+
+      {([1,2] as const).map(level => (
+      <section key={level}>
       <h2 className="arabic-text font-bold text-lg text-foreground mt-10 mb-3">
-        📚 اختار المادة
+        {level===1 ? "📚 مستوى أول" : "📚 مستوى تاني"}
       </h2>
       <div className="grid gap-4 sm:grid-cols-2">
-        {subjects.map(s => (
+        {subjects.filter(s=>s.level===level).map(s => (
           <Link
             key={s.id}
             href={s.href}
@@ -73,6 +85,8 @@ export default function SubjectsPage() {
           </Link>
         ))}
       </div>
+      </section>
+      ))}
 
       <div className="text-center mt-10 bg-card border border-border rounded-2xl px-5 py-6">
         <p className="arabic-text font-bold text-foreground">📢 ملفات المراجعة والتحديثات على تيليجرام</p>

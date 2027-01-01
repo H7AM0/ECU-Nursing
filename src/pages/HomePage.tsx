@@ -89,7 +89,7 @@ function SalahCard() {
 
 function ShareButtons() {
   const [copied, setCopied] = useState(false);
-  const url = "https://h7am0.github.io/ECU-Nursing-level-2/#/applied-nutrition";
+  const url = "https://h7am0.github.io/ECU-Nursing/#/applied-nutrition";
   const shareText = [
     "📚 موقع مراجعة Applied Nutrition لطلبة تمريض ECU 🥗",
     "مراجعة الدكتور تفاعليًا، مراجعة نهائية للفاينال، وأسئلة بتصحيح فوري وامتحان بمؤقت.",

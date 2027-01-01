@@ -1,4 +1,4 @@
-# 🎓 ECU Nursing Level 2 — Interactive Study Site
+# 🎓 ECU Nursing — Interactive Study Site
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
@@ -8,7 +8,7 @@
 
 Hi, I'm **Mohamed**, a level-2 nursing student at the **Faculty of Nursing, Egyptian
 Chinese University (ECU)**. Before our Applied Nutrition exam I built a revision site
-for my classmates — then I turned it into one home for all our level-2 subjects:
+for my classmates — then I turned it into one home for all our subjects:
 pick your subject, and you get the same study experience for each one.
 
 It brings the whole course together in one place: every lecture as a clear mind map with
@@ -16,7 +16,7 @@ Arabic explanations, questions you can solve with instant feedback, the doctor's
 session turned into interactive practice, and a final exam to test yourself before the
 real thing. No accounts, no downloads — just open the link and start studying.
 
-**▶️ Try it live:** https://h7am0.github.io/ECU-Nursing-level-2/ *(Applied Nutrition ready; other subjects are added before their exams)*
+**▶️ Try it live:** https://h7am0.github.io/ECU-Nursing/ *(Applied Nutrition ready; other subjects are added before their exams)*
 
 **📢 Community:** revision PDFs and updates are shared on the ECU Nursing Telegram channel —
 [https://t.me/ecu_nursing](https://t.me/ecu_nursing)

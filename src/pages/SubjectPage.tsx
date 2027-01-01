@@ -10,6 +10,7 @@ const loaders: Record<string, () => Promise<SubjectContent>> = {
   chinese: () => import("../data/chinese").then(m => m.chineseContent),
   "health-assessment": () => import("../data/healthAssessment").then(m => m.healthAssessmentContent),
   pathophysiology: () => import("../data/pathophysiology").then(m => m.pathophysiologyContent),
+  biochemistry: () => import("../data/biochemistry").then(m => m.biochemistryContent),
 };
 
 type Tab = "overview" | "topics" | "doctor" | "revision" | "flashcards" | "exam";

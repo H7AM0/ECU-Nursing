@@ -1,5 +1,5 @@
 {
-  "name": "ecu-nursing-level-2",
+  "name": "ecu-nursing",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -27,8 +27,8 @@
     "typescript": "^5.7.0",
     "vite": "^6.0.0"
   },
-  "description": "Interactive study site for ECU Nursing level-2 students: pick your subject, bilingual mind maps, instant-feedback questions, doctor revision, final revision and timed exam. Applied Nutrition fully included; other subjects added before their exams.",
+  "description": "Interactive study site for ECU Nursing students: pick your subject, bilingual mind maps, instant-feedback questions, doctor revision, final revision and timed exam. Applied Nutrition fully included; other subjects added before their exams.",
   "author": "Mohamed Ahmed Basyony",
   "license": "MIT",
-  "homepage": "https://h7am0.github.io/ECU-Nursing-level-2/"
+  "homepage": "https://h7am0.github.io/ECU-Nursing/"
 }
