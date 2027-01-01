@@ -1,0 +1,374 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useParams } from "wouter";
+import { subjects } from "../data/subjects";
+import type { SubjectContent } from "../data/subjectContent";
+import MindMapSection from "../components/MindMapSection";
+import ConfusionSection from "../components/ConfusionSection";
+import QuizSection from "../components/QuizSection";
+
+const loaders: Record<string, () => Promise<SubjectContent>> = {
+  chinese: () => import("../data/chinese").then(m => m.chineseContent),
+  "health-assessment": () => import("../data/healthAssessment").then(m => m.healthAssessmentContent),
+  pathophysiology: () => import("../data/pathophysiology").then(m => m.pathophysiologyContent),
+};
+
+type Tab = "overview" | "topics" | "doctor" | "revision" | "flashcards" | "exam";
+const TABS: { key: Tab; label: string; icon: string }[] = [
+  { key: "overview", label: "خريطة المنهج", icon: "🗺️" },
+  { key: "topics", label: "الموضوعات والأسئلة", icon: "📚" },
+  { key: "doctor", label: "مراجعة الدكتور", icon: "⭐" },
+  { key: "revision", label: "المراجعة النهائية", icon: "🔁" },
+  { key: "flashcards", label: "فلاش كاردز", icon: "🃏" },
+  { key: "exam", label: "امتحان متوقع بمؤقت", icon: "⏱️" },
+];
+
+export default function SubjectPage() {
+  const { id } = useParams<{ id: string }>();
+  const subject = subjects.find(s => s.id === id);
+  const [content, setContent] = useState<SubjectContent | null>(null);
+  const [tab, setTab] = useState<Tab>("overview");
+  const [topicId, setTopicId] = useState<number | null>(null);
+
+  useEffect(() => {
+    setContent(null); setTab("overview"); setTopicId(null);
+    loaders[id]?.().then(setContent).catch(() => setContent(null));
+  }, [id]);
+
+  if (!subject) return <p className="arabic-text text-center py-16">المادة دي مش موجودة.</p>;
+  const topic = content?.topics.find(t => t.id === topicId) ?? null;
+
+  return (
+    <div className="pt-6">
+      <div className={`bg-gradient-to-l ${subject.color} rounded-3xl px-6 py-7 text-center shadow-sm`}>
+        <p className="text-4xl" aria-hidden>{subject.icon}</p>
+        <h1 className="font-extrabold text-2xl text-white mt-2">{subject.name}</h1>
+        <p className="arabic-text text-white/85 mt-1">{subject.nameAr} · {subject.code} · الامتحان {subject.examDate} ({subject.examTime})</p>
+      </div>
+
+      <div className="bg-card border border-border rounded-2xl px-5 py-4 mt-4 text-center">
+        <p className="arabic-text font-bold leading-relaxed">اللهم علمنا ما ينفعنا وانفعنا بما علمتنا وزدنا علماً واجعل هذا العلم حجة لنا لا علينا ووفقنا لما تحب وترضى 🤲</p>
+        <p className="arabic-text text-sm text-primary font-bold mt-2">اللهم صلِّ وسلِّم وبارك على سيدنا محمد وعلى آله وصحبه أجمعين</p>
+      </div>
+
+      {!content ? (
+        <p className="arabic-text text-center text-muted-foreground py-16">⏳ جاري التحميل…</p>
+      ) : (
+        <>
+          <div className="flex gap-1.5 mt-5 overflow-x-auto pb-1" role="tablist">
+            {TABS.filter(t => !(t.key === "doctor" && content.hideDoctorRevision)).map(t => (
+              <button key={t.key} onClick={() => setTab(t.key)}
+                className={`arabic-text shrink-0 px-3 py-2 rounded-xl text-sm font-bold transition-colors ${tab === t.key ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
+                {t.icon} {t.label}
+              </button>
+            ))}
+          </div>
+
+          {tab === "overview" && (
+            <div className="mt-5 space-y-3">
+              <p className="arabic-text leading-relaxed bg-card border border-border rounded-2xl px-5 py-4">{content.overviewAr}</p>
+              {content.topics.map(t => (
+                <button key={t.id} onClick={() => { setTopicId(t.id); setTab("topics"); }}
+                  className="w-full text-left bg-card border border-border rounded-2xl px-5 py-4 hover:border-primary transition-colors">
+                  <span className="text-xl mr-2" aria-hidden>{t.icon}</span>
+                  <span className="font-bold">{t.id}. {t.title}</span>
+                  <span className="arabic-text block text-sm text-muted-foreground mt-1">{t.arabicTitle} · {t.mcqs.length} سؤال تدريب</span>
+                </button>
+              ))}
+              <p className="arabic-text text-xs text-muted-foreground leading-relaxed">
+                ملحوظة: أسئلة الموضوعات والامتحان المتوقع تدريب من المحاضرات، وأسئلة «مراجعة الدكتور» لوحدها من ملفات مراجعة الدكتور وبنك الأسئلة فقط — مش مخلوطين ببعض.
+              </p>
+            </div>
+          )}
+
+          {tab === "topics" && (
+            topic ? (
+              <div className="mt-5">
+                <button onClick={() => setTopicId(null)} className="arabic-text font-bold text-primary hover:underline">→ كل الموضوعات</button>
+                <h2 className="font-extrabold text-xl mt-3">{topic.icon} {topic.title}</h2>
+                <p className="arabic-text text-muted-foreground">{topic.arabicTitle}</p>
+                <h3 className="arabic-text font-bold mt-6 mb-3">🗺️ الخريطة الذهنية</h3>
+                <MindMapSection nodes={topic.mindMap} />
+                <h3 className="arabic-text font-bold mt-8 mb-3">⚡ نقاط الإرباك</h3>
+                <ConfusionSection tables={topic.confusionTables} color={topic.color} />
+                <h3 className="arabic-text font-bold mt-8 mb-3">📝 أسئلة تدريب متوقعة</h3>
+                <QuizSection mcqs={topic.mcqs} matching={topic.matching} fills={topic.fillBlanks} />
+              </div>
+            ) : (
+              <div className="mt-5 space-y-3">
+                {content.topics.map(t => (
+                  <button key={t.id} onClick={() => setTopicId(t.id)}
+                    className="w-full text-left bg-card border border-border rounded-2xl px-5 py-4 hover:border-primary transition-colors">
+                    <span className="text-xl mr-2" aria-hidden>{t.icon}</span>
+                    <span className="font-bold">{t.id}. {t.title}</span>
+                    <span className="arabic-text block text-sm text-muted-foreground mt-1">{t.arabicTitle}</span>
+                  </button>
+                ))}
+              </div>
+            )
+          )}
+
+          {tab === "doctor" && !content.hideDoctorRevision && (
+            content.doctorRevision?.length || content.doctorEmphasis?.length ? (
+              <DoctorRevision content={content} />
+            ) : (
+            <div className="mt-5 bg-card border border-border rounded-2xl px-5 py-6 text-center">
+              <p className="text-4xl" aria-hidden>⭐</p>
+              <p className="arabic-text font-bold text-lg mt-2">مراجعة الدكتور لسه ما نزلتش هنا</p>
+              <p className="arabic-text text-muted-foreground mt-2 leading-relaxed">
+                القسم ده مخصص لأسئلة الدكتور نفسه فقط من ملف أو فيديو المراجعة،
+                وهيتضاف أول ما المراجعة تنزل على الـ LMS. الأسئلة المتوقعة موجودة
+                في الموضوعات والامتحان المتوقع، ومش مخلوطة هنا.
+              </p>
+              <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
+                className="arabic-text inline-block mt-4 px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0077b5] text-white">
+                📢 تابع المراجعات على تيليجرام
+              </a>
+            </div>
+            )
+          )}
+
+          {tab === "revision" && (
+            <div className="mt-5 space-y-4">
+              {content.finalRevision.map((s, i) => (
+                <details key={i} className="bg-card border border-border rounded-2xl px-5 py-4" open={i === 0}>
+                  <summary className="font-bold cursor-pointer">{s.title} <span className="arabic-text text-muted-foreground text-sm">· {s.titleAr}</span></summary>
+                  <ul className="mt-3 space-y-2.5">
+                    {s.points.map((p, j) => (
+                      <li key={j}>
+                        <span className="font-medium">{p.en}</span>
+                        <span className="arabic-text block text-sm text-muted-foreground">{p.ar}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          )}
+
+          {tab === "flashcards" && <Flashcards content={content} />}
+          {tab === "exam" && <TimedExam content={content} />}
+        </>
+      )}
+
+      <Link href="/" className="arabic-text inline-block mt-8 font-bold text-primary hover:underline">← ارجع لكل المواد</Link>
+    </div>
+  );
+}
+
+function DoctorRevision({ content }: { content: SubjectContent }) {
+  const sections = content.doctorRevision ?? [];
+  const [filter, setFilter] = useState<string>("all");
+  const total = sections.reduce((n, s) => n + s.questions.length, 0);
+  const given = sections.reduce((n, s) => n + s.questions.filter(q => q.answerGiven).length, 0);
+  const shown = filter === "all" ? sections : sections.filter(s => s.title === filter);
+  return (
+    <div className="mt-5">
+      <div className="bg-card border border-border rounded-2xl px-5 py-4 text-center">
+        <p className="arabic-text font-bold">⭐ مراجعة الدكتور فقط{total > 0 ? `: ${total} سؤال تفاعلي` : ""}</p>
+        <p className="arabic-text text-sm text-muted-foreground mt-1 leading-relaxed">
+          {content.doctorEmphasisSourceAr
+            ? <>{content.doctorEmphasisSourceAr} من غير أي سؤال أو نقطة متوقعة مخلوطة فيها.</>
+            : <>الأسئلة دي من ملفات مراجعة الدكتور وبنك الأسئلة على الـ LMS بس، من غير أي سؤال متوقع مخلوط فيها.</>}
+          {given > 0 && <> الإجابات المكتوبة في الملف نفسه متعلمة «الإجابة من الملف» ({given})،</>}
+          {total > 0 && <> والباقي إجابته مستنتجة من المحاضرات ومتعلمة «إجابة مستنتجة» عشان تبقى عارف الفرق.
+          أسئلة الـ Matching اتحولت لاختيار من متعدد بنفس الاختيارات الأصلية.</>}
+        </p>
+      </div>
+      {content.doctorEmphasis?.length ? (
+        <div className="mt-5 space-y-4">
+          <h3 className="arabic-text font-extrabold">🎯 النقاط اللي الدكتور أكّد عليها في المراجعة</h3>
+          {content.doctorEmphasis.map((s, i) => (
+            <details key={i} className="bg-card border border-border rounded-2xl px-5 py-4" open={i === 0}>
+              <summary className="font-bold cursor-pointer">{s.title} <span className="arabic-text text-muted-foreground text-sm">· {s.titleAr}</span></summary>
+              <ul className="mt-3 space-y-2.5">
+                {s.points.map((p, j) => (
+                  <li key={j}>
+                    <span className="font-medium">{p.en}</span>
+                    <span className="arabic-text block text-sm text-muted-foreground">{p.ar}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      ) : null}
+      {total > 0 && (
+      <div className="flex flex-wrap gap-1.5 mt-4">
+        <button onClick={() => setFilter("all")}
+          className={`arabic-text px-3 py-1.5 rounded-full text-xs font-bold ${filter === "all" ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
+          الكل ({total})
+        </button>
+        {sections.map(s => (
+          <button key={s.title} onClick={() => setFilter(s.title)}
+            className={`arabic-text px-3 py-1.5 rounded-full text-xs font-bold ${filter === s.title ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>
+            {s.titleAr} ({s.questions.length})
+          </button>
+        ))}
+      </div>
+      )}
+      {shown.map(section => (
+        <div key={section.title} className="mt-6">
+          <h3 className="font-extrabold">{section.title}</h3>
+          <p className="arabic-text text-sm text-muted-foreground">{section.titleAr} · المصدر: {section.source} · {section.questions.length} سؤال</p>
+          <div className="space-y-4 mt-3">
+            {section.questions.map((q, i) => <DoctorQuestion key={q.id} q={q} idx={i} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DoctorQuestion({ q, idx }: { q: NonNullable<SubjectContent["doctorRevision"]>[number]["questions"][number]; idx: number }) {
+  const [selected, setSelected] = useState<number | null>(null);
+  const [revealed, setRevealed] = useState(false);
+  const isMcq = q.options.length > 0 && q.correct >= 0;
+  const answered = isMcq ? selected !== null : revealed;
+  return (
+    <div className="border border-border rounded-xl p-4 bg-card">
+      <div className="flex flex-wrap items-center gap-2 mb-2">
+        <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-primary/10 text-primary">{q.kind}</span>
+        <span className="arabic-text text-xs font-bold px-2 py-0.5 rounded-full bg-muted text-muted-foreground">{q.source}</span>
+        <span className={`arabic-text text-xs font-bold px-2 py-0.5 rounded-full ${q.answerGiven ? "bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300" : "bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300"}`}>
+          {q.answerGiven ? "الإجابة من الملف" : "إجابة مستنتجة من المحاضرة"}
+        </span>
+      </div>
+      <p className="font-medium text-sm mb-3"><span className="text-primary font-bold mr-2">Q{idx + 1}.</span>{q.question}</p>
+      {isMcq ? (
+        <div className="space-y-2">
+          {q.options.map((opt, oi) => {
+            let cls = "border rounded-lg px-4 py-2.5 text-sm cursor-pointer card-lift ";
+            if (!answered) cls += "border-border hover:border-primary hover:bg-primary/5";
+            else if (oi === q.correct) cls += "border-green-400 bg-green-50 dark:bg-green-950 dark:border-green-700 text-green-800 dark:text-green-300 font-medium";
+            else if (oi === selected) cls += "border-red-400 bg-red-50 dark:bg-red-950 dark:border-red-700 text-red-800 dark:text-red-300";
+            else cls += "border-border text-muted-foreground";
+            return (
+              <div key={oi} className={cls} onClick={() => { if (!answered) setSelected(oi); }}>
+                <span className="font-bold mr-2">{String.fromCharCode(65 + oi)}.</span>{opt}
+                {answered && oi === q.correct && <span className="ml-2">✅</span>}
+                {answered && oi === selected && oi !== q.correct && <span className="ml-2">❌</span>}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        !revealed && (
+          <button onClick={() => setRevealed(true)}
+            className="arabic-text px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors">
+            👁️ شوف الإجابة
+          </button>
+        )
+      )}
+      {answered && (
+        <div className={`mt-3 p-3 rounded-lg text-sm ${isMcq && selected !== q.correct
+          ? "bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-700 text-red-800 dark:text-red-300"
+          : "bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-700 text-green-800 dark:text-green-300"}`}>
+          {isMcq ? (selected === q.correct ? "✅ Correct! " : "❌ Wrong. ") : "✅ "}
+          <span className="font-bold">Correct Answer: {isMcq ? q.options[q.correct] : q.answerText}</span>
+          {q.explanation && <p className="mt-2">{q.explanation}</p>}
+          {q.explanationAr && <p className="arabic-text mt-2 leading-relaxed">{q.explanationAr}</p>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+function Flashcards({ content }: { content: SubjectContent }) {
+  const [i, setI] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+  const card = content.flashcards[i];
+  if (!card) return null;
+  return (
+    <div className="mt-5 max-w-md mx-auto text-center">
+      <p className="arabic-text text-sm text-muted-foreground">{i + 1} / {content.flashcards.length}</p>
+      <button onClick={() => setFlipped(f => !f)}
+        className="w-full min-h-56 bg-card border border-border rounded-3xl px-6 py-8 mt-3 shadow-sm">
+        {card.image && !flipped && <img src={card.image} alt="" className="mx-auto h-28 object-contain bg-white rounded-xl p-2" loading="lazy" />}
+        <span className="block text-2xl font-extrabold mt-2">{flipped ? card.back : card.front}</span>
+        <span className="arabic-text block text-muted-foreground mt-2">{flipped ? card.backAr : card.frontAr}</span>
+        <span className="arabic-text block text-xs text-muted-foreground mt-4">اضغط عشان تقلب الكارت</span>
+      </button>
+      <div className="flex justify-between mt-4">
+        <button className="arabic-text font-bold text-primary" onClick={() => { setI((i - 1 + content.flashcards.length) % content.flashcards.length); setFlipped(false); }}>→ اللي قبله</button>
+        <button className="arabic-text font-bold text-primary" onClick={() => { setI((i + 1) % content.flashcards.length); setFlipped(false); }}>اللي بعده ←</button>
+      </div>
+    </div>
+  );
+}
+
+function TimedExam({ content }: { content: SubjectContent }) {
+  const [started, setStarted] = useState(false);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [submitted, setSubmitted] = useState(false);
+  const [left, setLeft] = useState(content.examMinutes * 60);
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => () => { if (timer.current) window.clearInterval(timer.current); }, []);
+  const score = useMemo(
+    () => content.expectedExam.filter(q => answers[q.id] === q.correct).length,
+    [answers, content],
+  );
+
+  function start() {
+    setStarted(true); setSubmitted(false); setAnswers({}); setLeft(content.examMinutes * 60);
+    if (timer.current) window.clearInterval(timer.current);
+    timer.current = window.setInterval(() => setLeft(s => {
+      if (s <= 1) { if (timer.current) window.clearInterval(timer.current); setSubmitted(true); return 0; }
+      return s - 1;
+    }), 1000);
+  }
+  function submit() {
+    if (timer.current) window.clearInterval(timer.current);
+    setSubmitted(true);
+  }
+
+  if (!started) return (
+    <div className="mt-5 bg-card border border-border rounded-2xl px-5 py-6 text-center">
+      <p className="arabic-text font-bold text-lg">⏱️ امتحان متوقع: {content.expectedExam.length} سؤال في {content.examMinutes} دقيقة</p>
+      <p className="arabic-text text-muted-foreground mt-2">أسئلة تدريب متوقعة من المنهج، مش أسئلة الدكتور.</p>
+      <button onClick={start} className="arabic-text mt-4 px-6 py-2.5 rounded-xl font-bold bg-primary text-primary-foreground">ابدأ الامتحان</button>
+    </div>
+  );
+
+  return (
+    <div className="mt-5">
+      <p className={`sticky top-2 z-10 text-center font-extrabold rounded-xl py-2 ${left < 300 ? "bg-red-600 text-white" : "bg-muted"}`}>
+        ⏱️ {String(Math.floor(left / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}
+      </p>
+      {submitted && (
+        <p className="arabic-text text-center font-extrabold text-xl mt-4">
+          نتيجتك: {score} / {content.expectedExam.length} {score >= content.expectedExam.length * 0.85 ? "🌟 ممتاز" : score >= content.expectedExam.length * 0.6 ? "👍 كويس، راجع الغلط" : "💪 راجع الغلط وحاول تاني"}
+        </p>
+      )}
+      <div className="space-y-4 mt-4">
+        {content.expectedExam.map((q, qi) => (
+          <div key={q.id} className="bg-card border border-border rounded-2xl px-5 py-4">
+            <p className="font-bold">{qi + 1}. {q.question}</p>
+            <div className="grid gap-2 mt-3">
+              {q.options.map((op, oi) => {
+                const chosen = answers[q.id] === oi;
+                const cls = submitted
+                  ? oi === q.correct ? "border-green-500 bg-green-50 dark:bg-green-950" : chosen ? "border-red-500 bg-red-50 dark:bg-red-950" : "border-border"
+                  : chosen ? "border-primary bg-primary/10" : "border-border hover:border-primary";
+                return (
+                  <button key={oi} disabled={submitted} onClick={() => setAnswers(a => ({ ...a, [q.id]: oi }))}
+                    className={`text-left border rounded-xl px-4 py-2.5 transition-colors ${cls}`}>{op}</button>
+                );
+              })}
+            </div>
+            {submitted && (
+              <div className="mt-3 text-sm">
+                <p>{q.explanation}</p>
+                {q.explanationAr && <p className="arabic-text text-muted-foreground mt-1 leading-relaxed">{q.explanationAr}</p>}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      {!submitted
+        ? <button onClick={submit} className="arabic-text w-full mt-5 py-3 rounded-xl font-bold bg-primary text-primary-foreground">سلّم الامتحان</button>
+        : <button onClick={start} className="arabic-text w-full mt-5 py-3 rounded-xl font-bold bg-primary text-primary-foreground">حاول تاني</button>}
+    </div>
+  );
+}
