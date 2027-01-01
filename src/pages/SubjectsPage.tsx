@@ -26,7 +26,7 @@ export default function SubjectsPage() {
               واجعل هذا العلم حجةً لنا لا علينا، ووفّقنا لما تحب وترضى 🤲
             </span>
             <span className="block text-sm text-blue-700 dark:text-blue-400 mt-2 font-semibold">
-              ﷺ لا تنسوا الصلاة على النبي ﷺ
+              لا تنسوا الصلاة على النبي صلى الله عليه وسلم
             </span>
           </span>
         </div>
