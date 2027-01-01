@@ -39,6 +39,13 @@ export default function SubjectPage() {
 
   if (!subject) return <p className="arabic-text text-center py-16">المادة دي مش موجودة.</p>;
   const topic = content?.topics.find(t => t.id === topicId) ?? null;
+  // Credibility rule (Mohamed): the Doctor Revision tab exists ONLY
+  // when the subject has a real doctor revision (questions or
+  // emphasis points from the doctor's own revision file/video).
+  // No placeholder tab for subjects without one.
+  const hasDoctorRevision = !!content && !content.hideDoctorRevision &&
+    ((content.doctorRevision?.some(sec => sec.questions.length > 0) ?? false) ||
+     (content.doctorEmphasis?.some(sec => sec.points.length > 0) ?? false));
 
   return (
     <div className="pt-6">
@@ -58,7 +65,7 @@ export default function SubjectPage() {
       ) : (
         <>
           <div className="flex gap-1.5 mt-5 overflow-x-auto pb-1" role="tablist">
-            {TABS.filter(t => !(t.key === "doctor" && content.hideDoctorRevision) && !(t.key === "visual" && !content.visualSummaries?.length)).map(t => (
+            {TABS.filter(t => !(t.key === "doctor" && !hasDoctorRevision) && !(t.key === "visual" && !content.visualSummaries?.length)).map(t => (
               <button key={t.key} onClick={() => setTab(t.key)}
                 className={`arabic-text shrink-0 px-3 py-2 rounded-xl text-sm font-bold transition-colors ${tab === t.key ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground"}`}>
                 {t.icon} {t.label}
@@ -85,7 +92,9 @@ export default function SubjectPage() {
                 </button>
               ))}
               <p className="arabic-text text-xs text-muted-foreground leading-relaxed">
-                ملحوظة: أسئلة الموضوعات والامتحان المتوقع تدريب من المحاضرات، وأسئلة «مراجعة الدكتور» لوحدها من ملفات مراجعة الدكتور وبنك الأسئلة فقط — مش مخلوطين ببعض.
+                {hasDoctorRevision
+                  ? "ملحوظة: أسئلة الموضوعات والامتحان المتوقع تدريب من المحاضرات، وأسئلة «مراجعة الدكتور» لوحدها من ملفات مراجعة الدكتور وبنك الأسئلة فقط — مش مخلوطين ببعض."
+                  : "ملحوظة: أسئلة الموضوعات والامتحان المتوقع تدريب من المحاضرات. المادة دي مفيهاش مراجعة دكتور، فمفيش قسم باسمها — هيتضاف بس لو نزلت مراجعة حقيقية."}
               </p>
             </div>
           )}
@@ -142,24 +151,8 @@ export default function SubjectPage() {
             )
           )}
 
-          {tab === "doctor" && !content.hideDoctorRevision && (
-            content.doctorRevision?.length || content.doctorEmphasis?.length ? (
-              <DoctorRevision content={content} />
-            ) : (
-            <div className="mt-5 bg-card border border-border rounded-2xl px-5 py-6 text-center">
-              <p className="text-4xl" aria-hidden>⭐</p>
-              <p className="arabic-text font-bold text-lg mt-2">مراجعة الدكتور لسه ما نزلتش هنا</p>
-              <p className="arabic-text text-muted-foreground mt-2 leading-relaxed">
-                القسم ده مخصص لأسئلة الدكتور نفسه فقط من ملف أو فيديو المراجعة،
-                وهيتضاف أول ما المراجعة تنزل على الـ LMS. الأسئلة المتوقعة موجودة
-                في الموضوعات والامتحان المتوقع، ومش مخلوطة هنا.
-              </p>
-              <a href="https://t.me/ecu_nursing" target="_blank" rel="noreferrer"
-                className="arabic-text inline-block mt-4 px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0077b5] text-white">
-                📢 تابع المراجعات على تيليجرام
-              </a>
-            </div>
-            )
+          {tab === "doctor" && hasDoctorRevision && (
+            <DoctorRevision content={content} />
           )}
 
           {tab === "revision" && (

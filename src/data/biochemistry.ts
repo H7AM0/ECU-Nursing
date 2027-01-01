@@ -991,7 +991,7 @@ const expectedExam: MCQuestion[] = [
 ];
 
 /**
- * Doctor's Revision — ONLY the doctor's own questions found in the
+ * Lecture-file questions (NOT a doctor revision — kept unshown):
  * supplied files. Study guide (Lecture 3 Lipids) contains three
  * "Explain…" questions WITH their answers written in the file
  * (answerGiven: true). Minerals lecture contains a 2-question Lecture
@@ -1089,14 +1089,16 @@ const doctorRevision: DoctorRevisionSection[] = [
 export const biochemistryContent: SubjectContent = {
   id: "biochemistry",
   overviewAr:
-    "مادة Biochemistry (MED103) مستوى أول وامتحانها الأحد 3 يناير 2027 من 10 لـ 12، واتضافت بطلب زمايلكم. متظبطة على الملفات اللي وصلتنا: مقدمة الكيمياء الإكلينيكية (ماء وبلازما وسيرم)، أيض الكربوهيدرات وسكر الدم، الدهون من دليل المحاضرة 3، أيض البروتين والأحماض الأمينية، الإنزيمات، الأحماض النووية، والمعادن. كل موضوع فيه خريطة ذهنية إنجليزي وترجمة عربي ونقاط إرباك وأسئلة تدريب بشرح عربي (ليه صح، تعرفها إزاي، والفخ) وماتشنج وإكمال، وفيه مراجعة نهائية وفلاش كاردز وامتحان متوقع بمؤقت. قسم مراجعة الدكتور فيه بس أسئلة الدكتور نفسه من دليل الدراسة وكويز وحالة محاضرة المعادن، والأسئلة المتوقعة براه ومش مخلوطة بيه.",
+    "مادة Biochemistry (MED103) مستوى أول وامتحانها الأحد 3 يناير 2027 من 10 لـ 12، واتضافت بطلب زمايلكم. متظبطة على الملفات اللي وصلتنا: مقدمة الكيمياء الإكلينيكية (ماء وبلازما وسيرم)، أيض الكربوهيدرات وسكر الدم، الدهون من دليل المحاضرة 3، أيض البروتين والأحماض الأمينية، الإنزيمات، الأحماض النووية، والمعادن. كل موضوع فيه خريطة ذهنية إنجليزي وترجمة عربي ونقاط إرباك وأسئلة تدريب بشرح عربي (ليه صح، تعرفها إزاي، والفخ) وماتشنج وإكمال، وفيه مراجعة نهائية وفلاش كاردز وامتحان متوقع بمؤقت.",
   topics,
   finalRevision,
   flashcards,
   expectedExam,
-  doctorRevision,
-  doctorEmphasisSourceAr:
-    "الأسئلة دي من دليل دراسة المحاضرة 3 (الدهون) وكويز وحالة محاضرة المعادن للدكتورة مروة دهبي.",
+  // Credibility rule (Mohamed): no doctor revision file/video exists
+  // for Biochemistry, so NO Doctor Revision section is shown. The
+  // study-guide/lecture-quiz questions above are lecture material,
+  // not a doctor revision, and must not be labelled as one.
+  hideDoctorRevision: true,
   visualSummaries: [
     { src: "images/infographics/biochem-summary.webp", title: "Biochemistry — High-Yield Exam Summary", captionAr: "الملخص الشامل للمادة كلها في صورة واحدة: إنزيمات وكربوهيدرات وبروتين وأحماض نووية ومعادن، مع صندوق «لازم تحفظ». ابدأ بيها ليلة الامتحان.", orientation: "landscape" },
     { src: "images/infographics/biochem-enzymes.webp", title: "Enzymes", captionAr: "الإنزيمات: التركيب والتسمية والتصنيف والإنزيمات الإكلينيكية، بترجمة عربي تحت المصطلحات المهمة.", orientation: "portrait" },
@@ -1109,6 +1111,6 @@ export const biochemistryContent: SubjectContent = {
   gapsAr: [
     "محاضرة المقدمة (5 صفحات) أهدافها بتذكر سحب الدم والأنابيب والمنظّم (buffer) والمحاليل الوريدية، لكن الشرح الموجود في الملف بيقف عند البلازما والسيرم، فالموضوع اتبنى على اللي موجود فعلًا.",
     "ملفات الكربوهيدرات والبروتين والإنزيمات كانت صور ممسوحة من غير نص، فاتقرت صفحة صفحة بصريًا واتاخدت النقاط الأساسية منها.",
-    "مفيش ملف مراجعة نهائية أو بنك أسئلة منفصل للمادة؛ قسم مراجعة الدكتور فيه بس الأسئلة الموجودة جوه دليل الدراسة ومحاضرة المعادن.",
+    "مفيش ملف أو فيديو مراجعة دكتور للمادة، فمفيش قسم «مراجعة الدكتور» أصلًا عشان المصداقية — هيتضاف بس لو نزلت مراجعة حقيقية من الدكتور.",
   ],
 };
