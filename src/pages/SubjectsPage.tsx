@@ -31,9 +31,9 @@ export default function SubjectsPage() {
         </div>
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-3 mt-8 text-center">
+      <div className="grid gap-3 sm:grid-cols-3 mt-8 text-center rise-in" style={{animationDelay:"80ms"}}>
         {[["🗺️","١ · افهم المنهج","خريطة منهج ومحاضرات مترجمة بالعربي"],["⭐","٢ · راجع مع الدكتور","أسئلة مراجعة الدكتور بس، بتصحيح فوري"],["⏱️","٣ · اختبر نفسك","امتحان متوقع بمؤقت وتقرير أخطاء"]].map(([i,h,d])=>(
-          <div key={h} className="bg-card border border-border rounded-2xl px-4 py-4">
+          <div key={h} className="step-card bg-card border border-border rounded-2xl px-4 py-4">
             <p className="text-2xl" aria-hidden>{i}</p>
             <p className="arabic-text font-bold text-foreground mt-1">{h}</p>
             <p className="arabic-text text-sm text-muted-foreground mt-1">{d}</p>
@@ -48,14 +48,15 @@ export default function SubjectsPage() {
         {level===1 ? "📚 مستوى أول" : "📚 مستوى تاني"}
       </h2>
       <div className="grid gap-4 sm:grid-cols-2">
-        {subjects.filter(s=>s.level===level).map(s => (
+        {subjects.filter(s=>s.level===level).map((s,idx) => (
           <Link
             key={s.id}
             href={s.href}
-            className="group block bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-[transform,box-shadow]"
+            className="subject-card rise-in group block bg-card border border-border rounded-2xl overflow-hidden shadow-sm"
+            style={{animationDelay:`${120+idx*90}ms`}}
           >
             <div className={`bg-gradient-to-l ${s.color} px-5 py-4 flex items-center gap-3`}>
-              <span className="text-3xl" aria-hidden>{s.icon}</span>
+              <span className="subject-icon text-3xl" aria-hidden>{s.icon}</span>
               <span className="min-w-0">
                 <span className="block font-bold text-white leading-tight">{s.name}</span>
                 <span className="arabic-text block text-white/85 text-sm">{s.nameAr} · {s.code}</span>
