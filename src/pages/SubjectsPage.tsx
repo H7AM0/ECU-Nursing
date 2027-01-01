@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { subjects } from "../data/subjects";
+import Logo from "../components/Logo";
 
 /*
  * Landing page of ECU-Nursing: pick your subject first,
@@ -10,7 +11,7 @@ export default function SubjectsPage() {
   return (
     <div className="pt-8">
       <header className="text-center">
-        <p className="text-4xl" aria-hidden>🎓</p>
+        <div className="flex justify-center"><Logo size={72} /></div>
         <h1 className="font-extrabold text-2xl sm:text-3xl text-foreground mt-2">
           ECU Nursing
         </h1>
@@ -40,6 +41,7 @@ export default function SubjectsPage() {
           </div>
         ))}
       </div>
+      <p className="arabic-text text-center text-sm font-bold mt-5"><span className="inline-block bg-red-600/15 text-red-500 dark:text-red-300 border border-red-500/30 rounded-full px-4 py-1.5">⏰ أقرب امتحان: Biochemistry وApplied Nutrition — الأحد 3 يناير</span></p>
       <p className="arabic-text text-center text-sm font-semibold text-foreground mt-4">⏰ وقتك ضيق؟ ادخل مادتك ← مراجعة الدكتور ⭐ ← امتحان بمؤقت</p>
 
       <Link href="/subject/biochemistry" className="card-lift flex items-center gap-4 mt-5 bg-card border border-border rounded-2xl p-3 shadow-sm hover:border-primary transition-colors">

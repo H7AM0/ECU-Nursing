@@ -5,6 +5,7 @@ import type { SubjectContent } from "../data/subjectContent";
 import MindMapSection from "../components/MindMapSection";
 import ConfusionSection from "../components/ConfusionSection";
 import QuizSection from "../components/QuizSection";
+import { shuffledAll } from "../lib/shuffleOptions";
 
 const loaders: Record<string, () => Promise<SubjectContent>> = {
   chinese: () => import("../data/chinese").then(m => m.chineseContent),
@@ -331,7 +332,8 @@ function Flashcards({ content }: { content: SubjectContent }) {
   );
 }
 
-function TimedExam({ content }: { content: SubjectContent }) {
+function TimedExam({ content: rawContent }: { content: SubjectContent }) {
+  const content = { ...rawContent, expectedExam: shuffledAll(rawContent.expectedExam) };
   const [started, setStarted] = useState(false);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);

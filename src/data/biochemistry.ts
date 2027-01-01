@@ -776,7 +776,7 @@ const topics: Lecture[] = [
       q("bio7-q9", "Kayser–Fleischer ring and sunflower cataract are ocular signs of:", ["Iron deficiency", "Wilson disease", "Goiter", "Zinc deficiency"], 1,
         "Copper deposition in cornea gives the green/golden Kayser–Fleischer ring and in lens sunflower cataract.",
         "ليه صح: ترسيب النحاس في العين علامة ويلسون. تعرفها إزاي: حلقة ملونة حول القرنية. الفخ: تضخم الدرقية يود ودرقية."),
-      q("bio7-q10", "Low glutathione peroxidase activity with oxidative damage points to deficiency of:", ["Alkaline phosphatase", "Glutathione peroxidase", "Catalase", "Superoxide dismutase only"], 1,
+      q("bio7-q10", "Low glutathione peroxidase activity with oxidative damage points to deficiency of:", ["Zinc", "Selenium", "Copper", "Iodine"], 1,
         "Selenium is an antioxidant component of glutathione peroxidase (and selenocysteine).",
         "ليه صح: السيلينيوم جزء من جلوتاثيون بيروكسيداز. تعرفها إزاي: Se وبيروكسيداز. الفخ: الفوسفاتاز القلوي زنك والكتالاز حديد."),
       q("bio7-q11", "A child with poor growth, skin lesions, loss of appetite and slow wound healing most likely lacks:", ["Cobalt", "Zinc", "Magnesium", "Chromium"], 1,

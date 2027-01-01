@@ -755,9 +755,9 @@ const topics: Lecture[] = [
       ]),
     ],
     mcqs: [
-      q("patho8-q1", "What is the primary circulatory abnormality that defines shock?", ["Decreased tissue perfusion resulting from decreased cardiac output", "Acute hypertension rupturing vessels", "Excess blood volume overloading veins", "Increased resistance with elevated cardiac output"], 0,
-        "Shock is decreased tissue perfusion from decreased cardiac output, causing inadequate tissue oxygenation.",
-        "صح لأن الصدمة نقص تروية الأنسجة بسبب نقص النتاج القلبي. علامة التمييز: perfusion قليلة. الفخ: الضغط العالي مش صدمة."),
+      q("patho8-q1", "What is the primary circulatory abnormality that defines shock?", ["Decreased tissue perfusion and oxygenation (cardiac output may be low, normal or high by type)", "Acute hypertension rupturing vessels", "Excess blood volume overloading veins", "Increased resistance with elevated cardiac output"], 0,
+        "Shock is decreased tissue perfusion/oxygenation; cardiac output falls in hypovolemic/cardiogenic shock but may be normal/high in distributive shock.",
+        "بصمجة: صدمة = أنسجة عطشانة أكسجين (perfusion قليلة) مهما كان النتاج القلبي. الفخ: التوزيعية نتاجها طبيعي أو عالي."),
       q("patho8-q2", "Which type of shock is commonly referred to as 'cold shock'?", ["Anaphylactic shock", "Hypovolemic shock", "Distributive shock", "Septic shock"], 1,
         "Hypovolemic shock gives pale, cold, sweaty skin from vasoconstriction — hence cold shock.",
         "صح لأن صدمة نقص الحجم جلدها شاحب وبارد وعرقان. علامة التمييز: cold = hypovolemic. الفخ: الإنتانية بدري جلدها دافئ."),

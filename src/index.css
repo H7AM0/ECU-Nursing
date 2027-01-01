@@ -392,3 +392,14 @@
   .subject-card,.subject-card .subject-icon,.step-card { transition:none; }
   .subject-card:hover,.step-card:hover { transform:none; }
 }
+
+/* Eye-comfort pass: softer dark surfaces, calmer infinite motion,
+   visible keyboard focus, gentle selection. */
+.dark { --background: 222 40% 9%; --card: 222 38% 12.5%; --muted-foreground: 215 20% 66%; }
+::selection { background: rgba(56,189,248,.35); }
+:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 6px; }
+.salah-card { animation: salahBorderSpin 14s linear infinite, salahFloat 8s ease-in-out infinite; }
+.salah-card-inner::after { animation-duration: 9s; }
+.match-chip { animation-duration: 4s; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

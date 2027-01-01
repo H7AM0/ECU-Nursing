@@ -1,7 +1,9 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import StarButton from "../components/StarButton";
 import MatchingGame from "../components/MatchingGame";
-import { finalExamMCQs, finalExamFills, finalExamMatching } from "../data/finalExamData";
+import { finalExamMCQs as rawFinalExamMCQs, finalExamFills, finalExamMatching } from "../data/finalExamData";
+import { shuffledAll } from "../lib/shuffleOptions";
+const finalExamMCQs = shuffledAll(rawFinalExamMCQs);
 import type { MCQuestion, FillQuestion, MatchQuestion } from "../data/lectureData";
 
 function ExamMCQ({ q, idx, onAnswer }: { q: MCQuestion; idx: number; onAnswer: (correct: boolean) => void }) {

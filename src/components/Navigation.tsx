@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
+import Logo from "./Logo";
 
 interface Props {
   dark: boolean;
@@ -63,7 +64,7 @@ export default function Navigation({ dark, onToggleDark }: Props) {
     <nav className="sticky top-0 z-40 bg-card border-b border-border shadow-sm">
       <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
         <Link href="/" className="flex items-center gap-2 font-bold text-primary text-base sm:text-lg whitespace-nowrap">
-          🎓 ECU Nursing
+          <Logo /> ECU Nursing
         </Link>
 
         {/* Desktop */}

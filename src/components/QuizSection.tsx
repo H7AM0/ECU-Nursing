@@ -4,6 +4,7 @@ import { storage } from "../lib/storage";
 import StarButton from "./StarButton";
 import { recordAnswered } from "../lib/progress";
 import MatchingGame from "./MatchingGame";
+import { shuffledAll } from "../lib/shuffleOptions";
 
 function saveMcqProgress(lectureId: number, correct: number, total: number) {
   try {
@@ -82,7 +83,8 @@ function MCQBlock({
   );
 }
 
-function MCQSet({ mcqs, lectureId }: { mcqs: MCQuestion[]; lectureId?: number }) {
+function MCQSet({ mcqs: rawMcqs, lectureId }: { mcqs: MCQuestion[]; lectureId?: number }) {
+  const mcqs = shuffledAll(rawMcqs);
   const [answeredMap, setAnsweredMap] = useState<Map<string, boolean>>(new Map());
   const [completed, setCompleted] = useState(false);
 
