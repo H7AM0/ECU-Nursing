@@ -379,7 +379,9 @@
 
 /* ECU Nursing polish: calm modern motion */
 @keyframes riseIn { from { opacity:0; transform:translateY(14px);} to {opacity:1; transform:none;} }
-.rise-in { animation: riseIn .55s cubic-bezier(.22,1,.36,1) both; }
+/* Backwards fill covers the entrance delay without retaining the final
+   keyframe, so hover transforms work after the card has entered. */
+.rise-in { animation: riseIn .55s cubic-bezier(.22,1,.36,1) backwards; }
 .subject-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .subject-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -14px rgba(0,0,0,.35); }
 .subject-card:active { transform: translateY(-1px) scale(.995); }
