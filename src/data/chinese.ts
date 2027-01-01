@@ -32,7 +32,7 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "好 (hǎo) — Good / fine",
-              "arabic": "كويس / طيب"
+              "arabic": "كويس / طيب — بصمجة: ست 女 + طفل 子 = 好"
             },
             {
               "label": "你好吗？(nǐ hǎo ma?) — How are you?",
@@ -78,7 +78,7 @@ export const chineseContent: SubjectContent = {
         },
         {
           "label": "拼音 (pīnyīn) — Pinyin",
-          "arabic": "نظام كتابة النطق بالحروف اللاتينية",
+          "arabic": "نظام كتابة النطق بالحروف اللاتينية — وتحت كلمات صور من الدرس",
           "children": [
             {
               "label": "汉语 (Hànyǔ) — Chinese language",
@@ -86,11 +86,11 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "猫 (māo) — Cat",
-              "arabic": "قطة"
+              "arabic": "قطة — شمالها مكوّن الحيوان 犭 ويمينها 苗 (miáo) للصوت"
             },
             {
               "label": "鱼 (yú) — Fish",
-              "arabic": "سمكة"
+              "arabic": "سمكة — رسمة سمكة: راس فوق وديل تحت 灬"
             }
           ]
         }
@@ -135,11 +135,11 @@ export const chineseContent: SubjectContent = {
           "question": "What does 你好 (nǐ hǎo) mean?",
           "options": [
             "Goodbye",
-            "Hello",
             "Sorry",
+            "Hello",
             "Thank you"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "你 = you, 好 = good → 你好 = hello.",
           "explanationAr": "ليه صح؟ 你 يعني أنت و好 يعني كويس، فالتحية «مرحبًا». تعرفها إزاي؟ 好 = ست 女 + طفل 子. الفخ: 再见 هي مع السلامة."
         },
@@ -147,12 +147,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh1-2",
           "question": "Which word is the polite 'you' (for a teacher)?",
           "options": [
+            "您 (nín)",
             "你 (nǐ)",
             "我 (wǒ)",
-            "您 (nín)",
             "他 (tā)"
           ],
-          "correct": 2,
+          "correct": 0,
           "explanation": "您 (nín) is the polite form of 你.",
           "explanationAr": "ليه صح؟ 您 (nín) هي «حضرتك» للاحترام. تعرفها إزاي؟ تحتها قلب 心 — الاحترام من القلب. الفخ: 你 العادية للصحاب."
         },
@@ -161,11 +161,11 @@ export const chineseContent: SubjectContent = {
           "question": "A: 对不起！ B: … (the reply in the doctor's review)",
           "options": [
             "谢谢",
-            "没关系",
             "你好",
-            "再见"
+            "再见",
+            "没关系"
           ],
-          "correct": 1,
+          "correct": 3,
           "explanation": "没关系 (méi guānxi) = it's okay — the reply to an apology.",
           "explanationAr": "ليه صح؟ الرد على الاعتذار 对不起 هو 没关系 (مفيش مشكلة). تعرفها إزاي؟ 没 يعني مفيش. الفخ: 不客气 دي رد على الشكر، مش الاعتذار."
         },
@@ -188,10 +188,10 @@ export const chineseContent: SubjectContent = {
           "options": [
             "We",
             "They",
-            "You (plural)",
-            "I"
+            "I",
+            "You (plural)"
           ],
-          "correct": 2,
+          "correct": 3,
           "explanation": "你 + 们 (plural) = 你们, you plural.",
           "explanationAr": "ليه صح؟ 们 علامة جمع، فـ 你们 = «أنتم». تعرفها إزاي؟ 们 شمالها شخص 亻. الفخ: 我们 نحن، و他们 هم."
         },
@@ -200,11 +200,11 @@ export const chineseContent: SubjectContent = {
           "question": "Which character means 'cat'?",
           "options": [
             "鱼",
-            "猫",
             "马",
+            "猫",
             "姐"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "猫 (māo) = cat; 鱼 (yú) = fish, 马 (mǎ) = horse.",
           "explanationAr": "ليه صح؟ 猫 (māo) معناها قطة. تعرفها إزاي؟ شمالها مكوّن الحيوان 犭. الفخ: 鱼 سمكة، و马 حصان — كلهم من أمثلة الدرس الأول."
         },
@@ -225,12 +225,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh1-8",
           "question": "再见 (zàijiàn) means…",
           "options": [
+            "Goodbye",
             "Hello",
             "Sorry",
-            "Goodbye",
             "It's okay"
           ],
-          "correct": 2,
+          "correct": 0,
           "explanation": "再 again + 见 see = see you again = goodbye.",
           "explanationAr": "ليه صح؟ 再 يعني تاني و见 يعني يشوف، فالمعنى «نشوفك تاني» = مع السلامة. الفخ: 你好 تحية اللقاء، مش الوداع."
         }
@@ -335,37 +335,37 @@ export const chineseContent: SubjectContent = {
         },
         {
           "label": "口 (kǒu) — Mouth",
-          "arabic": "بُق / فم",
+          "arabic": "بُق / فم — مربع صغير = بُق مفتوح",
           "children": [
             {
               "label": "日 (rì) — Sun / day",
-              "arabic": "شمس / يوم"
+              "arabic": "شمس / يوم — مربع وجواه خط = شمس"
             },
             {
               "label": "山 (shān) — Mountain",
-              "arabic": "جبل"
+              "arabic": "جبل — تلات قمم طالعين من خط الأرض"
             },
             {
               "label": "小 (xiǎo) — Small",
-              "arabic": "صغير"
+              "arabic": "صغير — خطوط قصيرة حوالين خط في النص"
             }
           ]
         },
         {
           "label": "人 (rén) — Person",
-          "arabic": "شخص / إنسان",
+          "arabic": "شخص / إنسان — رجلين ماشيين",
           "children": [
             {
               "label": "大 (dà) — Big",
-              "arabic": "كبير"
+              "arabic": "كبير — شخص فاتح دراعاته على الآخر"
             },
             {
               "label": "出 (chū) — To go out",
-              "arabic": "يخرج"
+              "arabic": "يخرج — جبل فوق جبل وطالع لفوق"
             },
             {
               "label": "家 (jiā) — Home / family",
-              "arabic": "بيت / عيلة"
+              "arabic": "بيت / عيلة — سقف 宀 وتحته خنزير 豕 (ثروة البيت زمان)"
             }
           ]
         }
@@ -386,12 +386,12 @@ export const chineseContent: SubjectContent = {
               "arabicTermB": "العفو"
             },
             {
-              "aspect": "Reply to",
-              "termA": "谢谢 (thank you)",
-              "termB": "谢谢 (thank you)",
-              "arabicAspect": "رد على",
-              "arabicTermA": "谢谢 شكرًا",
-              "arabicTermB": "谢谢 شكرًا"
+              "aspect": "Literal meaning",
+              "termA": "不 + 谢 = 'don't thank (me)' — short, casual",
+              "termB": "不 + 客气 (stand on ceremony) = 'don't be so polite' — fuller, polite",
+              "arabicAspect": "المعنى الحرفي",
+              "arabicTermA": "不+谢 = «متشكرش» — قصيرة وعادية",
+              "arabicTermB": "不+客气 = «متتكلفش» — أطول وأرسم"
             },
             {
               "aspect": "Trap",
@@ -409,12 +409,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh2-1",
           "question": "What is the pinyin of 谢谢?",
           "options": [
-            "nǐ hǎo",
             "xièxie",
+            "nǐ hǎo",
             "zàijiàn",
             "duìbuqǐ"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "谢谢 = xièxie, thank you.",
           "explanationAr": "ليه صح؟ 谢谢 نطقها xièxie. تعرفها إزاي؟ الحرف متكرر مرتين وشماله مكوّن الكلام 讠. الفخ: duìbuqǐ دي 对不起 (آسف)."
         },
@@ -423,11 +423,11 @@ export const chineseContent: SubjectContent = {
           "question": "A: 谢谢！ B: … (as marked in the doctor's review)",
           "options": [
             "没关系",
-            "不谢",
             "你好",
-            "对不起"
+            "对不起",
+            "不谢"
           ],
-          "correct": 1,
+          "correct": 3,
           "explanation": "不谢 (búxiè) = don't mention it.",
           "explanationAr": "ليه صح؟ 不谢 معناها حرفيًا «متشكرش» = العفو. تعرفها إزاي؟ 不 (لا) + 谢 (شكر). الفخ: 没关系 رد الاعتذار، مش رد الشكر في المراجعة."
         },
@@ -436,11 +436,11 @@ export const chineseContent: SubjectContent = {
           "question": "不客气 (bú kèqi) means…",
           "options": [
             "Sorry",
-            "Goodbye",
             "You're welcome",
+            "Goodbye",
             "Hello"
           ],
-          "correct": 2,
+          "correct": 1,
           "explanation": "不客气 = you're welcome.",
           "explanationAr": "ليه صح؟ 不客气 معناها «العفو». تعرفها إزاي؟ بتبدأ بـ 不. الفخ: 对不起 هي آسف."
         },
@@ -450,10 +450,10 @@ export const chineseContent: SubjectContent = {
           "options": [
             "Sun",
             "Mountain",
-            "Mouth",
-            "Person"
+            "Person",
+            "Mouth"
           ],
-          "correct": 2,
+          "correct": 3,
           "explanation": "口 is a picture of an open mouth.",
           "explanationAr": "ليه صح؟ 口 رسمة بُق مفتوح (مربع صغير). تعرفها إزاي؟ موجودة في 叫 و吗 وكلمة عدّ العيلة 口. الفخ: 日 شمس وفيها خط في النص."
         },
@@ -462,11 +462,11 @@ export const chineseContent: SubjectContent = {
           "question": "Which character means 'small'?",
           "options": [
             "大",
-            "小",
             "山",
+            "小",
             "出"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "小 (xiǎo) = small; 大 (dà) = big.",
           "explanationAr": "ليه صح؟ 小 (xiǎo) صغير. تعرفها إزاي؟ خطوطها قصيرة وصغيرة. الفخ: 大 عكسها — شخص فاتح دراعاته = كبير."
         },
@@ -487,12 +487,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh2-7",
           "question": "日 (rì) means…",
           "options": [
-            "Moon",
             "Sun / day",
+            "Moon",
             "Mouth",
             "Mountain"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "日 = sun/day; 月 = moon/month.",
           "explanationAr": "ليه صح؟ 日 شمس/يوم. تعرفها إزاي؟ مربع وفيه خط أفقي. الفخ: 月 قمر/شهر وشكلها هلال بخطين."
         }
@@ -587,11 +587,11 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "老师 (lǎoshī) — Teacher",
-              "arabic": "مدرّس / أستاذ"
+              "arabic": "مدرّس / أستاذ — 老 كبير ومحترم + 师"
             },
             {
               "label": "学生 (xuésheng) — Student",
-              "arabic": "طالب"
+              "arabic": "طالب — 学 فوقها مكوّن التعلم وتحت 子 طفل"
             }
           ]
         },
@@ -601,7 +601,7 @@ export const chineseContent: SubjectContent = {
           "children": [
             {
               "label": "美国 (Měiguó) — America / USA",
-              "arabic": "أمريكا"
+              "arabic": "أمريكا — 美 جميل + 国 دولة"
             },
             {
               "label": "英国 (Yīngguó) — Britain / UK",
@@ -623,7 +623,7 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "国 (guó) — Country",
-              "arabic": "دولة / بلد"
+              "arabic": "دولة / بلد — كنز 玉 جوه حدود الدولة"
             },
             {
               "label": "中国人 (Zhōngguórén) — Chinese person",
@@ -658,10 +658,10 @@ export const chineseContent: SubjectContent = {
             {
               "aspect": "Trap",
               "termA": "Doctor's review Q7: 我是学生, not 我叫学生",
-              "termB": "Q13: 我叫李月, not 我是李月 in that question",
+              "termB": "Q13 expects 我叫李月 (叫 + name)",
               "arabicAspect": "الفخ",
               "arabicTermA": "سؤال 7: 我是学生 مش 我叫学生",
-              "arabicTermB": "سؤال 13: 我叫李月"
+              "arabicTermB": "سؤال 13 عايز 我叫李月 لأن 叫 بتيجي قبل الاسم"
             }
           ]
         }
@@ -672,11 +672,11 @@ export const chineseContent: SubjectContent = {
           "question": "你叫什么名字？ means…",
           "options": [
             "Where are you from?",
-            "What's your name?",
             "Are you a teacher?",
-            "How are you?"
+            "How are you?",
+            "What's your name?"
           ],
-          "correct": 1,
+          "correct": 3,
           "explanation": "叫 be called + 什么 what + 名字 name = what's your name?",
           "explanationAr": "ليه صح؟ 名字 يعني اسم و什么 يعني إيه. تعرفها إزاي؟ أي سؤال فيه 名字 يبقى عن الاسم. الفخ: 你是哪国人؟ دي سؤال الجنسية."
         },
@@ -699,10 +699,10 @@ export const chineseContent: SubjectContent = {
           "options": [
             "同学 (tóngxué)",
             "朋友 (péngyou)",
-            "学生 (xuésheng)",
-            "老师 (lǎoshī)"
+            "老师 (lǎoshī)",
+            "学生 (xuésheng)"
           ],
-          "correct": 2,
+          "correct": 3,
           "explanation": "学生 (xuésheng) = student. 同学 = classmate.",
           "explanationAr": "ليه صح؟ 学生 هي طالب (学 = يتعلم). تعرفها إزاي؟ 学 فيها مكوّن التعلم. الفخ: سؤال 3 في ملف المراجعة معلّم 同学، بس 同学 معناها زميل دراسة مش طالب — احفظ الصح: 学生."
         },
@@ -711,11 +711,11 @@ export const chineseContent: SubjectContent = {
           "question": "我是埃及人 (wǒ shì Āijírén) means…",
           "options": [
             "I am Chinese",
-            "I am Egyptian",
             "I am American",
+            "I am Egyptian",
             "I am a teacher"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "埃及 = Egypt, + 人 = Egyptian person.",
           "explanationAr": "ليه صح؟ 埃及 مصر و人 شخص، فالجملة «أنا مصري». تعرفها إزاي؟ دولة + 人 = جنسية. الفخ: 中国人 صيني و美国人 أمريكي."
         },
@@ -724,11 +724,11 @@ export const chineseContent: SubjectContent = {
           "question": "韩国 (Hánguó) means…",
           "options": [
             "China",
-            "America",
             "South Korea",
+            "America",
             "Singapore"
           ],
-          "correct": 2,
+          "correct": 1,
           "explanation": "韩国 = South Korea.",
           "explanationAr": "ليه صح؟ 韩国 كوريا الجنوبية. تعرفها إزاي؟ آخرها 国 (دولة) زي أغلب الدول. الفخ: 中国 الصين — أول حرف مختلف."
         },
@@ -750,11 +750,11 @@ export const chineseContent: SubjectContent = {
           "question": "李月是中国人 (Lǐyuè shì Zhōngguórén) means…",
           "options": [
             "Lǐyuè is called China",
-            "Lǐyuè is Chinese",
             "Lǐyuè is a teacher",
+            "Lǐyuè is Chinese",
             "Lǐyuè is Egyptian"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "是 + 中国人 = is a Chinese person.",
           "explanationAr": "ليه صح؟ 是 قبل الجنسية 中国人. تعرفها إزاي؟ دولة + 人. الفخ: 叫 بتيجي قبل الاسم بس."
         },
@@ -762,12 +762,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh3-8",
           "question": "Which word means 'name'?",
           "options": [
-            "什么 (shénme)",
             "名字 (míngzi)",
+            "什么 (shénme)",
             "老师 (lǎoshī)",
             "朋友 (péngyou)"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "名字 (míngzi) = name.",
           "explanationAr": "ليه صح؟ 名字 معناها اسم. تعرفها إزاي؟ 名 فوقها 夕 وتحتها 口. الفخ: 什么 معناها إيه/ماذا."
         }
@@ -854,7 +854,7 @@ export const chineseContent: SubjectContent = {
         },
         {
           "label": "⭐ 谁 (shuí) — Who",
-          "arabic": "مين؟",
+          "arabic": "مين؟ (بتتنطق shuí، وساعات shéi في الكلام اليومي)",
           "children": [
             {
               "label": "她是谁？(tā shì shuí?) — Who is she?",
@@ -915,12 +915,12 @@ export const chineseContent: SubjectContent = {
           "arabicB": "هي",
           "rows": [
             {
-              "aspect": "Pinyin",
-              "termA": "tā — same sound",
-              "termB": "tā — same sound",
-              "arabicAspect": "النطق",
-              "arabicTermA": "tā — نفس النطق",
-              "arabicTermB": "tā — نفس النطق"
+              "aspect": "Pinyin + example",
+              "termA": "tā — same sound: 他是老师 (he is a teacher)",
+              "termB": "tā — same sound: 她是老师 (she is a teacher)",
+              "arabicAspect": "النطق + مثال",
+              "arabicTermA": "tā نفس النطق: 他是老师 هو مدرّس",
+              "arabicTermB": "tā نفس النطق: 她是老师 هي مدرّسة"
             },
             {
               "aspect": "Left side",
@@ -968,11 +968,11 @@ export const chineseContent: SubjectContent = {
           "question": "她是谁？(tā shì shuí?) means…",
           "options": [
             "Where is she from?",
-            "Who is she?",
             "What's her name?",
-            "Is she a teacher?"
+            "Is she a teacher?",
+            "Who is she?"
           ],
-          "correct": 1,
+          "correct": 3,
           "explanation": "谁 = who.",
           "explanationAr": "ليه صح؟ 谁 معناها مين. تعرفها إزاي؟ شمالها كلام 讠 ويمينها 隹. الفخ: 哪 معناها أنهي، مش مين."
         },
@@ -993,12 +993,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh4-4",
           "question": "我的汉语老师 means…",
           "options": [
-            "My Chinese teacher",
             "My Chinese friend",
+            "My Chinese teacher",
             "I teach Chinese",
             "My classmate"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "我 + 的 (possessive) + 汉语老师 = my Chinese teacher.",
           "explanationAr": "ليه صح؟ 的 بتربط المالك بالحاجة: 我的 = بتاعي. تعرفها إزاي؟ 的 بين الضمير والاسم. الفخ: 同学 زميل، مش مدرّس."
         },
@@ -1006,12 +1006,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh4-5",
           "question": "How do you say 'classmate'?",
           "options": [
+            "同学 (tóngxué)",
             "朋友 (péngyou)",
             "老师 (lǎoshī)",
-            "同学 (tóngxué)",
             "学生 (xuésheng)"
           ],
-          "correct": 2,
+          "correct": 0,
           "explanation": "同学 (tóngxué) = classmate.",
           "explanationAr": "ليه صح؟ 同学 زميل دراسة (同 = نفس/مع بعض + 学 = تعلم). تعرفها إزاي؟ اللي بيتعلم معاك. الفخ: 学生 طالب عمومًا، و朋友 صديق."
         },
@@ -1020,11 +1020,11 @@ export const chineseContent: SubjectContent = {
           "question": "我是埃及人。你呢？ — 你呢？ means…",
           "options": [
             "Who are you?",
-            "And you?",
             "Are you Egyptian?",
+            "And you?",
             "What's your name?"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "呢 asks the same question back: and you?",
           "explanationAr": "ليه صح؟ 呢 بترجع نفس السؤال: وأنت؟ تعرفها إزاي؟ بتيجي بعد اسم/ضمير في آخر الجملة. الفخ: 吗 سؤال أيوه/لا جديد، مش متابعة."
         },
@@ -1032,12 +1032,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh4-7",
           "question": "他们是埃及人 means…",
           "options": [
-            "They (women) are Egyptian",
             "They are Egyptian",
+            "They (women) are Egyptian",
             "We are Egyptian",
             "She is Egyptian"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "他们 = they; 埃及人 = Egyptian.",
           "explanationAr": "ليه صح؟ 他们 هم (جمع). تعرفها إزاي؟ 们 علامة الجمع. الفخ: 她们 هنّ للستات بس."
         },
@@ -1047,10 +1047,10 @@ export const chineseContent: SubjectContent = {
           "options": [
             "Arabic",
             "English",
-            "Chinese (language)",
-            "China (country)"
+            "China (country)",
+            "Chinese (language)"
           ],
-          "correct": 2,
+          "correct": 3,
           "explanation": "汉语 = the Chinese language; 中国 = China.",
           "explanationAr": "ليه صح؟ 汉语 اللغة الصينية. تعرفها إزاي؟ 语 شمالها كلام 讠 = لغة. الفخ: 中国 هي الدولة، مش اللغة."
         }
@@ -1131,7 +1131,7 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "说 (shuō) — To speak / say",
-              "arabic": "يتكلم / يقول"
+              "arabic": "يتكلم / يقول — شمالها كلام 讠"
             }
           ]
         },
@@ -1141,11 +1141,11 @@ export const chineseContent: SubjectContent = {
           "children": [
             {
               "label": "菜 (cài) — Dish / cuisine",
-              "arabic": "أكلة / أكل"
+              "arabic": "أكلة / أكل — فوقها نبات 艹 (خضار)"
             },
             {
               "label": "好吃 (hǎochī) — Delicious",
-              "arabic": "لذيذ / طعمه حلو"
+              "arabic": "لذيذ / طعمه حلو — 好 كويس + 吃 ياكل (شمالها بُق 口)"
             },
             {
               "label": "做 (zuò) — To make / do",
@@ -1155,7 +1155,7 @@ export const chineseContent: SubjectContent = {
         },
         {
           "label": "⭐ 汉字 (Hànzì) — Chinese characters",
-          "arabic": "الحروف الصينية",
+          "arabic": "الحروف الصينية — 字 طفل 子 تحت سقف 宀",
           "children": [
             {
               "label": "写 (xiě) — To write",
@@ -1215,10 +1215,10 @@ export const chineseContent: SubjectContent = {
             },
             {
               "aspect": "Trap",
-              "termA": "我会汉语 is wrong — need a verb: 我会说汉语",
+              "termA": "Exam pattern: 会 + verb — 我会说汉语",
               "termB": "我是说汉语 is wrong",
               "arabicAspect": "الفخ",
-              "arabicTermA": "لازم فعل بعد 会: 我会说汉语",
+              "arabicTermA": "في الامتحان اكتب 会 + فعل: 我会说汉语 (说 = يتكلم)",
               "arabicTermB": "是 مش بتيجي قبل فعل كده"
             }
           ]
@@ -1230,11 +1230,11 @@ export const chineseContent: SubjectContent = {
           "question": "我会说汉语 means…",
           "options": [
             "I am Chinese",
-            "I can speak Chinese",
             "I teach Chinese",
-            "I write Chinese characters"
+            "I write Chinese characters",
+            "I can speak Chinese"
           ],
-          "correct": 1,
+          "correct": 3,
           "explanation": "会 can + 说 speak + 汉语 Chinese.",
           "explanationAr": "ليه صح؟ 会 يعني يعرف (مهارة) و说 يتكلم. تعرفها إزاي؟ 会 + فعل. الفخ: 写汉字 يكتب حروف، مش يتكلم."
         },
@@ -1242,12 +1242,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh5-2",
           "question": "她不会说。(tā bú huì shuō) means…",
           "options": [
-            "She cannot speak (it)",
             "She is not a teacher",
             "She doesn't want to speak",
+            "She cannot speak (it)",
             "She speaks very well"
           ],
-          "correct": 0,
+          "correct": 2,
           "explanation": "不会 = cannot (no learned ability).",
           "explanationAr": "ليه صح؟ 不会 نفي 会 = مش بتعرف. تعرفها إزاي؟ 不 قبل 会. الفخ: 不是 نفي 是 (يكون)، مش نفي المهارة."
         },
@@ -1268,12 +1268,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh5-4",
           "question": "你会做中国菜吗？ means…",
           "options": [
-            "Do you like Chinese food?",
             "Can you cook Chinese food?",
+            "Do you like Chinese food?",
             "Is Chinese food delicious?",
             "What Chinese food do you make?"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "会做 = can make/cook.",
           "explanationAr": "ليه صح؟ 做 يعني يعمل/يطبخ و会 قبلها = بتعرف تطبخ؟ تعرفها إزاي؟ آخرها 吗 سؤال أيوه/لا. الفخ: 好吃 سؤال عن الطعم، مش الطبخ."
         },
@@ -1282,11 +1282,11 @@ export const chineseContent: SubjectContent = {
           "question": "汉字 (Hànzì) means…",
           "options": [
             "Chinese language",
-            "Chinese characters",
             "Chinese food",
+            "Chinese characters",
             "Chinese person"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "汉字 = Chinese characters; 汉语 = the language.",
           "explanationAr": "ليه صح؟ 汉字 الحروف الصينية. تعرفها إزاي؟ 字 يعني حرف. الفخ: 汉语 اللغة نفسها — فرق حرف واحد."
         },
@@ -1294,12 +1294,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh5-6",
           "question": "这个字怎么读？ means…",
           "options": [
-            "How do you write this character?",
             "How do you read this character?",
+            "How do you write this character?",
             "What is this character?",
             "Can you write characters?"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "怎么 how + 读 read aloud.",
           "explanationAr": "ليه صح؟ 读 يعني يقرأ بصوت، فالسؤال عن النطق. تعرفها إزاي؟ 读 شمالها كلام 讠. الفخ: 怎么写؟ سؤال الكتابة."
         },
@@ -1309,10 +1309,10 @@ export const chineseContent: SubjectContent = {
           "options": [
             "读 (dú)",
             "说 (shuō)",
-            "写 (xiě)",
-            "做 (zuò)"
+            "做 (zuò)",
+            "写 (xiě)"
           ],
-          "correct": 2,
+          "correct": 3,
           "explanation": "写 (xiě) = to write.",
           "explanationAr": "ليه صح؟ 写 معناها يكتب. تعرفها إزاي؟ فوقها سقف 宀 زي 字. الفخ: 读 يقرأ و说 يتكلم — التلاتة أفعال لغة."
         },
@@ -1398,7 +1398,7 @@ export const chineseContent: SubjectContent = {
           "children": [
             {
               "label": "家 (jiā) — Home / family",
-              "arabic": "بيت / عيلة"
+              "arabic": "بيت / عيلة — سقف 宀 وتحته خنزير 豕 (ثروة البيت زمان)"
             },
             {
               "label": "有 (yǒu) — To have",
@@ -1460,7 +1460,7 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "二十岁 (èrshí suì) — 20 years old",
-              "arabic": "عشرين سنة"
+              "arabic": "عشرين سنة — 岁 فوقها جبل 山 وتحت 夕"
             }
           ]
         }
@@ -1505,11 +1505,11 @@ export const chineseContent: SubjectContent = {
           "question": "你家有几口人？ means…",
           "options": [
             "How old is your family?",
-            "How many people are in your family?",
             "Where is your home?",
+            "How many people are in your family?",
             "Who is in your family?"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "几 how many + 口 (measure for family members) + 人.",
           "explanationAr": "ليه صح؟ 几 يعني كام و口 كلمة عدّ أفراد العيلة. تعرفها إزاي؟ الرد: 我家有三口人. الفخ: 多大 سؤال السن، مش العدد."
         },
@@ -1530,12 +1530,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh6-3",
           "question": "爷爷 (yéye) means…",
           "options": [
+            "Grandfather",
             "Grandmother",
             "Father",
-            "Grandfather",
             "Older brother"
           ],
-          "correct": 2,
+          "correct": 0,
           "explanation": "爷爷 = grandfather (father's side).",
           "explanationAr": "ليه صح؟ 爷爷 جدّو. تعرفها إزاي؟ فوقها 父 (أب). الفخ: 奶奶 تيتة و爸爸 بابا."
         },
@@ -1556,12 +1556,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh6-5",
           "question": "我没有姐姐。(wǒ méiyǒu jiějie) means…",
           "options": [
-            "I have an older sister",
             "I don't have an older sister",
+            "I have an older sister",
             "My sister is not here",
             "I am an older sister"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "没有 = don't have; 姐姐 = older sister.",
           "explanationAr": "ليه صح؟ 没有 نفي 有 = معنديش. تعرفها إزاي؟ 没 قبل 有. الفخ: 妹妹 أخت أصغر، مش أكبر."
         },
@@ -1569,12 +1569,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh6-6",
           "question": "她女儿今年二十岁 means…",
           "options": [
-            "Her daughter is 20 this year",
             "Her son is 20 this year",
             "She is 20 this year",
-            "Her daughter is 12 this year"
+            "Her daughter is 12 this year",
+            "Her daughter is 20 this year"
           ],
-          "correct": 0,
+          "correct": 3,
           "explanation": "女儿 daughter + 今年 this year + 二十岁 20 years old.",
           "explanationAr": "ليه صح؟ 女儿 بنت و岁 سنة عمر. تعرفها إزاي؟ 二十 = عشرين (اتنين × عشرة). الفخ: 儿子 ابن — أول حرف مختلف."
         },
@@ -1596,11 +1596,11 @@ export const chineseContent: SubjectContent = {
           "question": "外婆 (wàipó) is…",
           "options": [
             "Grandmother (dad's side)",
-            "Grandmother (mom's side)",
             "Mother",
-            "Aunt"
+            "Aunt",
+            "Grandmother (mom's side)"
           ],
-          "correct": 1,
+          "correct": 3,
           "explanation": "外 = outside → mother's side grandparents: 外公/外婆.",
           "explanationAr": "ليه صح؟ 外 يعني برّه — أهل الأم من برّه اسم العيلة تقليديًا. تعرفها إزاي؟ 外公 جدّو من ناحية الأم. الفخ: 奶奶 تيتة من ناحية الأب."
         }
@@ -1677,11 +1677,11 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "号 (hào) — Date / day of month",
-              "arabic": "يوم في الشهر"
+              "arabic": "يوم في الشهر — فوقها بُق 口 وتحت خطاف 号"
             },
             {
               "label": "月 (yuè) — Month / moon",
-              "arabic": "شهر / قمر"
+              "arabic": "شهر / قمر — رسمة هلال بخطين"
             }
           ]
         },
@@ -1731,7 +1731,7 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "问 (wèn) — To ask",
-              "arabic": "يسأل"
+              "arabic": "يسأل — بُق 口 عند الباب 门"
             },
             {
               "label": "去学校看书 (qù xuéxiào kàn shū)",
@@ -1748,12 +1748,12 @@ export const chineseContent: SubjectContent = {
           "arabicB": "الشهر",
           "rows": [
             {
-              "aspect": "Order",
-              "termA": "Month first, then day: 9月1号",
-              "termB": "Month comes before 号",
-              "arabicAspect": "الترتيب",
-              "arabicTermA": "الشهر الأول وبعدين اليوم: 9月1号",
-              "arabicTermB": "月 قبل 号 دايمًا"
+              "aspect": "Order + example",
+              "termA": "Day comes second: 9月1号 (September 1)",
+              "termB": "Month comes first: 一月 January · 九月 September",
+              "arabicAspect": "الترتيب + مثال",
+              "arabicTermA": "اليوم تاني: 9月1号 = 1 سبتمبر",
+              "arabicTermB": "الشهر الأول: 一月 يناير · 九月 سبتمبر"
             },
             {
               "aspect": "Question",
@@ -1792,12 +1792,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh7-2",
           "question": "今天星期几？ asks…",
           "options": [
+            "The day of the week",
             "The date",
             "The month",
-            "The day of the week",
             "The year"
           ],
-          "correct": 2,
+          "correct": 0,
           "explanation": "星期几 = which weekday.",
           "explanationAr": "ليه صح؟ 星期 أسبوع و几 كام. تعرفها إزاي؟ الرد 星期三 مثلًا. الفخ: 几号 للتاريخ، و星期几 لليوم."
         },
@@ -1806,11 +1806,11 @@ export const chineseContent: SubjectContent = {
           "question": "星期三 (xīngqīsān) is…",
           "options": [
             "Tuesday",
-            "Wednesday",
             "Thursday",
+            "Wednesday",
             "Sunday"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "星期 + 三 (3) = Wednesday (week starts Monday).",
           "explanationAr": "ليه صح؟ الأسبوع بيبدأ الاتنين 星期一، فـ 三 = الأربع. تعرفها إزاي؟ عدّ من الاتنين. الفخ: الأحد مالوش رقم."
         },
@@ -1818,12 +1818,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh7-4",
           "question": "How do you write September 1?",
           "options": [
-            "1号9月",
             "9月1号",
+            "1号9月",
             "星期91",
             "9号1月"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "Big to small: month + day = 9月1号.",
           "explanationAr": "ليه صح؟ الصيني من الكبير للصغير: شهر وبعدين يوم. تعرفها إزاي؟ 月 قبل 号. الفخ: ترتيب الإنجليزي/العربي معكوس."
         },
@@ -1833,10 +1833,10 @@ export const chineseContent: SubjectContent = {
           "options": [
             "Yesterday",
             "Today",
-            "Tomorrow",
-            "This year"
+            "This year",
+            "Tomorrow"
           ],
-          "correct": 2,
+          "correct": 3,
           "explanation": "明 bright (sun+moon) + 天 day = tomorrow.",
           "explanationAr": "ليه صح؟ 明天 بكره. تعرفها إزاي؟ 明 = شمس 日 + قمر 月 = نور. الفخ: 昨天 امبارح و今天 النهارده."
         },
@@ -1857,12 +1857,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh7-7",
           "question": "我去学校看书 means…",
           "options": [
-            "I go to school to read",
             "I read at home",
             "I go to China to study",
-            "I look at the school"
+            "I look at the school",
+            "I go to school to read"
           ],
-          "correct": 0,
+          "correct": 3,
           "explanation": "去 go + 学校 school + 看书 read a book.",
           "explanationAr": "ليه صح؟ 去 + مكان + فعل: أروح المدرسة أقرأ. تعرفها إزاي؟ 看书 = يقرأ كتاب. الفخ: 看 لوحدها يشوف/يتفرج."
         },
@@ -1871,11 +1871,11 @@ export const chineseContent: SubjectContent = {
           "question": "Which word means 'school'?",
           "options": [
             "书 (shū)",
-            "学校 (xuéxiào)",
             "银行 (yínháng)",
+            "学校 (xuéxiào)",
             "超市 (chāoshì)"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "学校 (xuéxiào) = school.",
           "explanationAr": "ليه صح؟ 学校 مدرسة. تعرفها إزاي؟ 学 تعلم + 校. الفخ: 书 كتاب و银行 بنك."
         }
@@ -1992,7 +1992,7 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "母 (mǔ) — Mother (女 with two dots)",
-              "arabic": "أم — ست وعليها نقطتين"
+              "arabic": "أم — ست 女 وعليها نقطتين (علامة الأمومة)"
             }
           ]
         },
@@ -2006,7 +2006,7 @@ export const chineseContent: SubjectContent = {
             },
             {
               "label": "氵water radical: 汉/没",
-              "arabic": "مكوّن المية: صيني (هان) / مفيش"
+              "arabic": "مكوّن المية 氵 = تلات نقط مية: 汉 / 没"
             },
             {
               "label": "口 mouth: 叫/吗/问 (door + mouth)",
@@ -2040,10 +2040,10 @@ export const chineseContent: SubjectContent = {
             },
             {
               "aspect": "Trap",
-              "termA": "男 is one character, not 男人 written short",
+              "termA": "男 alone = male; 男人 = a man",
               "termB": "女儿 = daughter, 儿子 = son",
               "arabicAspect": "الفخ",
-              "arabicTermA": "男 حرف واحد لوحده",
+              "arabicTermA": "男 لوحدها = ذكر، و男人 = راجل",
               "arabicTermB": "女儿 بنت و儿子 ابن"
             }
           ]
@@ -2054,12 +2054,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh8-1",
           "question": "男 (nán) is made of…",
           "options": [
-            "女 + 子",
             "田 + 力",
+            "女 + 子",
             "人 + 口",
             "日 + 月"
           ],
-          "correct": 1,
+          "correct": 0,
           "explanation": "男 = 田 (field) + 力 (strength) = man.",
           "explanationAr": "ليه صح؟ 男 = حقل + قوة. تعرفها إزاي؟ بصمجة: الراجل بيشتغل بقوته في الحقل. الفخ: 女+子 دي 好 (كويس)."
         },
@@ -2068,11 +2068,11 @@ export const chineseContent: SubjectContent = {
           "question": "好 (hǎo) is made of…",
           "options": [
             "田 + 力",
-            "女 + 子",
             "亻+ 也",
+            "女 + 子",
             "门 + 口"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "好 = 女 (woman) + 子 (child) = good.",
           "explanationAr": "ليه صح؟ 好 = ست + طفل = كويس. تعرفها إزاي؟ الأم وطفلها صورة الخير. الفخ: 亻+也 دي 他 (هو)."
         },
@@ -2094,11 +2094,11 @@ export const chineseContent: SubjectContent = {
           "question": "您 (nín) has 心 (heart) under 你 because…",
           "options": [
             "It is plural",
-            "It is the polite 'you' — respect from the heart",
             "It means 'we'",
-            "It is a question word"
+            "It is a question word",
+            "It is the polite 'you' — respect from the heart"
           ],
-          "correct": 1,
+          "correct": 3,
           "explanation": "您 = 你 + 心 = polite you.",
           "explanationAr": "ليه صح؟ القلب تحت أنت = احترام من القلب = حضرتك. تعرفها إزاي؟ أي حرف تحته 心 له علاقة بالمشاعر. الفخ: 们 هي علامة الجمع."
         },
@@ -2106,12 +2106,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh8-5",
           "question": "问 (wèn, to ask) is made of…",
           "options": [
-            "门 (door) + 口 (mouth)",
             "女 + 马",
+            "门 (door) + 口 (mouth)",
             "日 + 月",
             "田 + 力"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "问 = mouth at the door = to ask.",
           "explanationAr": "ليه صح؟ بُق عند الباب بيسأل = 问. تعرفها إزاي؟ 口 تحت 门. الفخ: 吗 = 口+马 أداة سؤال، مش فعل يسأل."
         },
@@ -2120,11 +2120,11 @@ export const chineseContent: SubjectContent = {
           "question": "明 (míng, bright) is made of…",
           "options": [
             "女 + 子",
-            "日 (sun) + 月 (moon)",
             "人 + 大",
-            "讠+ 青"
+            "讠+ 青",
+            "日 (sun) + 月 (moon)"
           ],
-          "correct": 1,
+          "correct": 3,
           "explanation": "明 = sun + moon = bright; 明天 = tomorrow.",
           "explanationAr": "ليه صح؟ شمس + قمر = نور/وضوح. تعرفها إزاي؟ موجودة في 明天 (بكره). الفخ: 讠+青 دي 请 (من فضلك)."
         },
@@ -2133,11 +2133,11 @@ export const chineseContent: SubjectContent = {
           "question": "语 (yǔ, language) starts with 讠, which means…",
           "options": [
             "Water",
-            "Speech / language",
             "Person",
+            "Speech / language",
             "Roof"
           ],
-          "correct": 1,
+          "correct": 2,
           "explanation": "讠= speech radical: 说/语/请/读/谢.",
           "explanationAr": "ليه صح؟ 讠 مكوّن الكلام: يتكلم ولغة ومن فضلك ويقرأ ويشكر. تعرفها إزاي؟ أي حرف شماله 讠 له علاقة بالكلام. الفخ: 氵 تلات نقط مية."
         },
@@ -2145,12 +2145,12 @@ export const chineseContent: SubjectContent = {
           "id": "zh8-8",
           "question": "家 (jiā, home/family) has 宀 on top, which is…",
           "options": [
-            "A roof",
             "A mouth",
+            "A roof",
             "A field",
             "A heart"
           ],
-          "correct": 0,
+          "correct": 1,
           "explanation": "宀 = roof: 家 home, 字 character (child under roof).",
           "explanationAr": "ليه صح؟ 宀 سقف البيت: 家 عيلة/بيت و字 حرف (طفل تحت سقف). تعرفها إزاي؟ السقف فوق الحرف. الفخ: 口 بُق و田 حقل."
         }
@@ -3638,8 +3638,8 @@ export const chineseContent: SubjectContent = {
           "ar": "谢谢 شكرًا ← ردها 不谢/不客气 العفو · 对不起 آسف ← ردها 没关系 مفيش مشكلة · 再见 مع السلامة"
         },
         {
-          "en": "Tones change meaning: mā mother · mǎ horse — and 不 becomes bú before a 4th tone (不谢 búxiè)",
-          "ar": "النغمة بتغيّر المعنى: mā أم · mǎ حصان — و不 بتتنطق bú قبل النغمة الرابعة (不谢)"
+          "en": "Tones change meaning: mā mother · mǎ horse — 不 becomes bú before a 4th tone (不谢 búxiè), and 你好 is actually spoken ní hǎo (3rd+3rd tone sandhi) though written nǐ hǎo",
+          "ar": "النغمة بتغيّر المعنى: mā أم · mǎ حصان — و不 بتتنطق bú قبل النغمة الرابعة (不谢)، و你好 بتتنطق فعليًا ní hǎo رغم إنها مكتوبة nǐ hǎo"
         }
       ]
     },
@@ -3717,7 +3717,7 @@ export const chineseContent: SubjectContent = {
       "front": "💴",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "元 (yuán)",
-      "backAr": "يوان (عملة الصين)"
+      "backAr": "يوان (عملة الصين) — خطين فوق شخص 人"
     },
     {
       "front": "✋",
@@ -3748,7 +3748,7 @@ export const chineseContent: SubjectContent = {
       "front": "🥤",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "可乐 (kělè)",
-      "backAr": "كولا"
+      "backAr": "كولا — كلمة دخيلة صوتها زي cola"
     },
     {
       "front": "🗺️",
@@ -3760,13 +3760,13 @@ export const chineseContent: SubjectContent = {
       "front": "7️⃣",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "七 (qī)",
-      "backAr": "سبعة"
+      "backAr": "سبعة — خط أفقي وخط مايل نازل زي رقم 7"
     },
     {
       "front": "👕",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "衣 (yī)",
-      "backAr": "هدوم / ملابس — نطقها زي 一 واحد"
+      "backAr": "هدوم / ملابس — نطقها زي 一 واحد، والكلمة الكاملة 衣服 (yīfu)"
     },
     {
       "front": "🧊",
@@ -3778,7 +3778,7 @@ export const chineseContent: SubjectContent = {
       "front": "🐑",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "羊 (yáng)",
-      "backAr": "خروف / معزة"
+      "backAr": "خروف / معزة — فوقها قرنين"
     },
     {
       "front": "🐱",
@@ -3826,19 +3826,19 @@ export const chineseContent: SubjectContent = {
       "front": "🇺🇸",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "美国 (Měiguó)",
-      "backAr": "أمريكا"
+      "backAr": "أمريكا — 美 جميل + 国 دولة"
     },
     {
       "front": "🇬🇧",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "英国 (Yīngguó)",
-      "backAr": "بريطانيا"
+      "backAr": "بريطانيا — 英 + 国 دولة (آخر كل دولة 国)"
     },
     {
       "front": "👩‍🏫",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "老师 (lǎoshī)",
-      "backAr": "مدرّس / أستاذ"
+      "backAr": "مدرّس / أستاذ — 老 كبير ومحترم + 师"
     },
     {
       "front": "🧑‍🎓",
@@ -3850,19 +3850,19 @@ export const chineseContent: SubjectContent = {
       "front": "🍜",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "中国菜 (Zhōngguó cài)",
-      "backAr": "أكل صيني — 菜 أكلة"
+      "backAr": "أكل صيني — 菜 فوقها نبات 艹 (خضار)"
     },
     {
       "front": "🏫",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "学校 (xuéxiào)",
-      "backAr": "مدرسة"
+      "backAr": "مدرسة — 学 تعلم + 校"
     },
     {
       "front": "📚",
       "frontAr": "الصورة دي إيه بالصيني؟ فكّر قبل ما تقلب 🖼️",
       "back": "书 (shū)",
-      "backAr": "كتاب",
+      "backAr": "كتاب — 书 خطوطها زي صفحات كتاب مفتوح",
       "image": "images/chinese/book.svg"
     },
     {
@@ -3893,7 +3893,7 @@ export const chineseContent: SubjectContent = {
       "front": "⭐ 你好",
       "frontAr": "انطقها وترجمها قبل ما تقلب",
       "back": "nǐ hǎo — Hello",
-      "backAr": "مرحبًا"
+      "backAr": "مرحبًا — 你 أنت + 好 كويس (ست+طفل)"
     },
     {
       "front": "⭐ 谢谢",
@@ -3917,13 +3917,13 @@ export const chineseContent: SubjectContent = {
       "front": "⭐ 汉语 / 汉字",
       "frontAr": "إيه الفرق بين الكلمتين؟",
       "back": "Hànyǔ / Hànzì",
-      "backAr": "اللغة الصينية / الحروف الصينية"
+      "backAr": "اللغة (语 شمالها كلام 讠) / الحروف (字 طفل تحت سقف)"
     },
     {
       "front": "⭐ 会说汉语",
       "frontAr": "ترجم الجملة قبل ما تقلب",
       "back": "huì shuō Hànyǔ",
-      "backAr": "بعرف أتكلم صيني"
+      "backAr": "بعرف أتكلم صيني — 会 مهارة + 说 يتكلم (讠 كلام)"
     }
   ],
   "expectedExam": [
@@ -3931,12 +3931,12 @@ export const chineseContent: SubjectContent = {
       "id": "zh-exam-1",
       "question": "Which reply fits 对不起？",
       "options": [
-        "不谢",
         "没关系",
+        "不谢",
         "你好吗",
         "再见"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "没关系 replies to an apology.",
       "explanationAr": "ليه صح؟ رد الاعتذار 没关系. الفخ: 不谢 رد الشكر."
     },
@@ -3945,11 +3945,11 @@ export const chineseContent: SubjectContent = {
       "question": "你是哪国人？ — the best answer is…",
       "options": [
         "我叫李月",
-        "我是埃及人",
         "我是学生",
-        "我很好"
+        "我很好",
+        "我是埃及人"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "Country + 人 answers nationality.",
       "explanationAr": "ليه صح؟ سؤال الجنسية رده دولة + 人. الفخ: 我是学生 شغلانة مش جنسية."
     },
@@ -3971,11 +3971,11 @@ export const chineseContent: SubjectContent = {
       "question": "我不会写汉字 means…",
       "options": [
         "I can write characters",
-        "I cannot write Chinese characters",
         "I don't write names",
-        "I read characters"
+        "I read characters",
+        "I cannot write Chinese characters"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "不会写 = cannot write.",
       "explanationAr": "ليه صح؟ 不会 نفي المهارة. الفخ: 会读 يقرأ مش يكتب."
     },
@@ -3984,11 +3984,11 @@ export const chineseContent: SubjectContent = {
       "question": "What is the pinyin of 爷爷？",
       "options": [
         "nǎinai",
-        "yéye",
         "bàba",
+        "yéye",
         "gēge"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "爷爷 = yéye.",
       "explanationAr": "ليه صح؟ 爷爷 yéye. الفخ: nǎinai تيتة."
     },
@@ -4009,12 +4009,12 @@ export const chineseContent: SubjectContent = {
       "id": "zh-exam-7",
       "question": "Which word means 'classmate'?",
       "options": [
-        "朋友",
         "同学",
+        "朋友",
         "学生",
         "老师"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "同学 = classmate.",
       "explanationAr": "ليه صح؟ 同学 زميل دراسة. الفخ: 学生 طالب عمومًا."
     },
@@ -4023,11 +4023,11 @@ export const chineseContent: SubjectContent = {
       "question": "中国菜很好吃 — 好吃 means…",
       "options": [
         "Expensive",
-        "Delicious",
         "Spicy",
+        "Delicious",
         "Cheap"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "好吃 = delicious.",
       "explanationAr": "ليه صح؟ 好吃 لذيذ. الفخ: 做中国菜 يطبخ."
     },
@@ -4035,12 +4035,12 @@ export const chineseContent: SubjectContent = {
       "id": "zh-exam-9",
       "question": "男 (nán) is composed of…",
       "options": [
-        "女+子",
         "田+力",
+        "女+子",
         "日+月",
         "门+口"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "男 = field + strength.",
       "explanationAr": "ليه صح؟ حقل + قوة. الفخ: 女+子 دي 好."
     },
@@ -4049,11 +4049,11 @@ export const chineseContent: SubjectContent = {
       "question": "How do you say 'fridge' (doctor's picture word)?",
       "options": [
         "地图 (dìtú)",
-        "冰箱 (bīngxiāng)",
         "耳机 (ěrjī)",
-        "咖啡 (kāfēi)"
+        "咖啡 (kāfēi)",
+        "冰箱 (bīngxiāng)"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "冰箱 = fridge.",
       "explanationAr": "ليه صح؟ 冰箱 تلاجة (冰 تلج). الفخ: 地图 خريطة."
     },
@@ -4074,12 +4074,12 @@ export const chineseContent: SubjectContent = {
       "id": "zh-exam-12",
       "question": "我家有四口人 means…",
       "options": [
-        "My family has 4 people",
         "I have 4 homes",
         "My home is big",
-        "Four people are old"
+        "Four people are old",
+        "My family has 4 people"
       ],
-      "correct": 0,
+      "correct": 3,
       "explanation": "四口人 = four family members.",
       "explanationAr": "ليه صح؟ 口 كلمة عدّ العيلة. الفخ: 家 بيت/عيلة مش عدد بيوت."
     },
@@ -4088,11 +4088,11 @@ export const chineseContent: SubjectContent = {
       "question": "Which is the polite 'you'?",
       "options": [
         "你",
-        "您",
         "他",
+        "您",
         "们"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "您 = polite you.",
       "explanationAr": "ليه صح؟ 您 تحتها قلب. الفخ: 们 علامة جمع."
     },
@@ -4113,12 +4113,12 @@ export const chineseContent: SubjectContent = {
       "id": "zh-exam-15",
       "question": "汉语 means…",
       "options": [
-        "China",
         "Chinese language",
+        "China",
         "Chinese characters",
         "Chinese food"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "汉语 = language; 汉字 = characters.",
       "explanationAr": "ليه صح؟ 语 لغة. الفخ: 汉字 الحروف."
     },
@@ -4127,11 +4127,11 @@ export const chineseContent: SubjectContent = {
       "question": "A: 谢谢你！ B: …",
       "options": [
         "没关系",
-        "不客气",
         "对不起",
+        "不客气",
         "你好吗"
       ],
-      "correct": 1,
+      "correct": 2,
       "explanation": "不客气 = you're welcome.",
       "explanationAr": "ليه صح؟ رد الشكر العفو. الفخ: 没关系 رد اعتذار."
     },
@@ -4139,12 +4139,12 @@ export const chineseContent: SubjectContent = {
       "id": "zh-exam-17",
       "question": "Which character is 'seven'?",
       "options": [
-        "一",
         "七",
+        "一",
         "十",
         "八"
       ],
-      "correct": 1,
+      "correct": 0,
       "explanation": "七 = seven.",
       "explanationAr": "ليه صح؟ 七 سبعة. الفخ: 十 عشرة و八 تمانية."
     },
@@ -4153,11 +4153,11 @@ export const chineseContent: SubjectContent = {
       "question": "我的汉语老师 — 的 shows…",
       "options": [
         "Question",
-        "Possession (my)",
         "Negation",
-        "Plural"
+        "Plural",
+        "Possession (my)"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "的 = possessive particle.",
       "explanationAr": "ليه صح؟ 的 بتاع/ملكية. الفخ: 们 جمع و吗 سؤال."
     },
@@ -4179,11 +4179,11 @@ export const chineseContent: SubjectContent = {
       "question": "这个字怎么读？ asks…",
       "options": [
         "How to write it",
-        "How to read it aloud",
         "What it means in Arabic",
-        "Who wrote it"
+        "Who wrote it",
+        "How to read it aloud"
       ],
-      "correct": 1,
+      "correct": 3,
       "explanation": "怎么读 = how is it pronounced.",
       "explanationAr": "ليه صح؟ 读 يقرأ بصوت. الفخ: 怎么写 كتابة."
     }

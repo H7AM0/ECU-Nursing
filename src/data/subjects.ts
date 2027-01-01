@@ -35,7 +35,7 @@ export const subjects: Subject[] = [
     status: "ready",
     href: "/applied-nutrition",
     noteAr: "11 محاضرة + مراجعة الدكتور + امتحان بمؤقت — جاهزة بالكامل",
-    questionTypesAr: ["MCQ من مراجعة الدكتور ⭐","Matching 5 قصاد 6","امتحان متوقع بمؤقت"],
+    questionTypesAr: ["MCQ من مراجعة الدكتور ⭐","Matching 5 قصاد 6","امتحان تدريبي بمؤقت"],
   },
   {
     id: "biochemistry",
@@ -50,7 +50,7 @@ export const subjects: Subject[] = [
     status: "ready",
     href: "/subject/biochemistry",
     noteAr: "7 موضوعات من ملفات المحاضرات + أسئلة دليل الدراسة وكويز المعادن — جاهزة",
-    questionTypesAr: ["MCQ بشرح عربي","Matching وإكمال","امتحان متوقع بمؤقت"],
+    questionTypesAr: ["MCQ بشرح عربي","Matching وإكمال","امتحان تدريبي بمؤقت"],
   },
   {
     id: "chinese",
