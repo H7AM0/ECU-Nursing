@@ -42,11 +42,12 @@ export default function SubjectsPage() {
       </div>
       <p className="arabic-text text-center text-sm font-semibold text-foreground mt-4">⏰ وقتك ضيق؟ ادخل مادتك ← مراجعة الدكتور ⭐ ← امتحان بمؤقت</p>
 
-      <Link href="/subject/biochemistry" className="block mt-5 bg-card border border-border rounded-2xl overflow-hidden shadow-sm hover:border-primary transition-colors">
-        <img src="images/infographics/biochem-summary.webp" alt="Biochemistry high-yield exam summary infographic" loading="lazy" decoding="async" className="w-full h-auto bg-white" />
-        <span className="block px-5 py-4 text-center">
-          <span className="arabic-text block font-extrabold">🖼️ جديد: ملخصات Biochemistry البصرية (6 صور)</span>
-          <span className="arabic-text block text-sm text-muted-foreground mt-1">إنفوجرافيك لكل موضوع بترجمة عربي وصندوق «لازم تحفظ» — ادخل مادة البايو ودوس «ملخصات بصرية»</span>
+      <Link href="/subject/biochemistry" className="card-lift flex items-center gap-4 mt-5 bg-card border border-border rounded-2xl p-3 shadow-sm hover:border-primary transition-colors">
+        <img src="images/infographics/biochem-summary.webp" alt="Biochemistry high-yield exam summary infographic" loading="lazy" decoding="async" className="w-24 sm:w-32 h-auto rounded-xl bg-white shrink-0" />
+        <span className="min-w-0">
+          <span className="arabic-text block font-extrabold">🖼️ ملخصات Biochemistry البصرية (6 صور)</span>
+          <span className="arabic-text block text-sm text-muted-foreground mt-1">إنفوجرافيك لكل موضوع بترجمة عربي وصندوق «لازم تحفظ»</span>
+          <span className="arabic-text block text-sm font-bold text-primary mt-1">شوفها في مادة البايو ←</span>
         </span>
       </Link>
 

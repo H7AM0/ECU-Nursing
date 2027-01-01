@@ -165,9 +165,6 @@ export default function HomePage() {
     <div className="py-8 space-y-10">
       {/* 1 — Hero + duas */}
       <section className="text-center">
-        <p className="arabic-text text-sm font-bold text-amber-700 dark:text-amber-400 mb-3">
-          🎉 سنة جديدة سعيدة — Happy New Year
-        </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-primary mb-1">ECU Nursing</h1>
         <h2 className="text-xl font-semibold text-foreground mb-2">Applied Nutrition 🥗</h2>
         <p className="arabic-text text-muted-foreground text-sm max-w-lg mx-auto">
