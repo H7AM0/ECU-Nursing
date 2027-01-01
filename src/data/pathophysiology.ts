@@ -1593,6 +1593,7 @@ export const pathophysiologyContent: SubjectContent = {
       ],
     },
   ],
+  visualSummaries: [{ src: "images/infographics/patho-shock.webp", title: "Pathophysiology of Shock", captionAr: "الصدمة: الأنواع والأسباب والآلية، والدكتور أكدت إنها محاضرة مهمة. بصمجة: نقص حجم، قلبية، انسدادية، توزيعية.", orientation: "portrait" }],
   gapsAr: [
     "بعض شرائح المحاضرات (خصوصًا 3 و4 و5) كانت صور من غير نص مستخرج، فالمحتوى اتبنى على عناوين المحاضرة وأهدافها ILOs والأسئلة اللي في آخرها مع الشرح القياسي للموضوع.",
   ],

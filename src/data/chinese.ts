@@ -4188,6 +4188,7 @@ export const chineseContent: SubjectContent = {
       "explanationAr": "ليه صح؟ 读 يقرأ بصوت. الفخ: 怎么写 كتابة."
     }
   ],
+  visualSummaries: [{ src: "images/infographics/chinese-review.webp", title: "Chinese — Exam Review Cheat Sheet", captionAr: "ملخص الصيني للامتحان: أهم الكلمات والحروف والجذور بصمجة بالشكل، مع ترجمة عربي. دوس على الصورة تكبر.", orientation: "portrait" }],
   "examMinutes": 30,
   "gapsAr": [
     "ملفات الـ LMS: الدرس 1 متكرر 3 مرات بنفس المحتوى (ملفات 0 و1 و2 نسخ متطابقة)، وملف الدرس 5 (我会说汉语) صور بس من غير نص — اتقرأ بصريًا من الصفحات. ترتيب الدروس هنا زي ملفات الـ LMS (الدرس 5 = 我会说汉语 والدرس 6 = العيلة والسن).",

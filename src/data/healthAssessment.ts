@@ -928,6 +928,7 @@ export const healthAssessmentContent: SubjectContent = {
     { id: "ha-ex-19", question: "The nurse palpates a hard, fixed, 2.5 cm neck lymph node. The correct action is:", options: ["Document as normal", "Report as abnormal finding", "Massage it", "Ignore if painless"], correct: 1, explanation: "Hard fixed large node is abnormal and must be reported.", explanationAr: "ليه صح: غدة صلبة وثابتة وكبيرة غير طبيعية ولازم بلاغ. تعرفها إزاي: الطبيعي طرية ومتحركة وصغيرة. الفخ: عدم الألم مش بيطمن هنا، بالعكس." },
     { id: "ha-ex-20", question: "An unconscious patient arrives in the emergency department. First assessment is:", options: ["Full health history from family", "ABCs — airway, breathing, circulation", "BMI and general survey details", "Review of systems"], correct: 1, explanation: "Emergency assessment starts with ABCs.", explanationAr: "ليه صح: فاقد وعي في الطوارئ نبدأ ABCs قبل أي تاريخ. تعرفها إزاي: حياة الأول. الفخ: التاريخ الكامل بعد الاستقرار." },
   ],
+  visualSummaries: [{ src: "images/infographics/health-osce.webp", title: "Health Assessment — Clinical Examination Guide", captionAr: "دليل الفحص الإكلينيكي: تقنيات الفحص وأماكن الإيد والعلامات الحيوية، بترجمة عربي وقواعد ذهبية للامتحان.", orientation: "landscape" }],
   examMinutes: 30,
   doctorRevision: healthAssessmentDoctorRevision,
   gapsAr: [

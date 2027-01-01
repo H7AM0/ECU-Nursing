@@ -46,6 +46,10 @@ export default function FinalRevisionPage() {
         <h1 className="text-2xl font-extrabold text-primary mb-1">Final Revision Summary</h1>
         <p className="arabic-text text-muted-foreground text-sm">ملخص المراجعة النهائي — Applied Nutrition</p>
         <p className="text-sm text-muted-foreground mt-2">Key points for all 11 lectures — perfect for last-minute review</p>
+        <a href="images/infographics/nutrition-diabetes.webp" target="_blank" rel="noreferrer" className="block max-w-3xl mx-auto mt-5 text-start">
+          <img src="images/infographics/nutrition-diabetes.webp" alt="Applied Nutrition and Diabetes infographic" loading="lazy" className="w-full rounded-2xl border border-border" />
+          <span className="arabic-text block text-sm text-muted-foreground mt-2">🖼️ ملخص بصري: Applied Nutrition والسكري — دوس على الصورة تكبر وتتحفظ.</span>
+        </a>
         <div className="flex justify-center gap-2 mt-4">
           <button onClick={() => setOpenCards(new Set(revisionSections.map(s => s.id)))}
             className="px-4 py-2 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors">
