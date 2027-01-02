@@ -1,70 +1,76 @@
-# ECU Nursing
+<div align="center">
 
-![Subjects](https://img.shields.io/badge/subjects-5-16b9e8) ![Study modes](https://img.shields.io/badge/study_modes-practice_%2B_timed_exam-8b5cf6) ![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)
+<img src="https://telegra.ph/file/19f7cbbf3959941cda6b5.jpg" width="110" alt="ECU Nursing logo" />
 
-A volunteer student effort to make shared nursing revision material easier for classmates to use. ECU Nursing brings the subjects, bilingual study notes, and practice tools together in one place. It is independent and is not affiliated with Egyptian Chinese University.
+<h1>ECU Nursing</h1>
 
-**[Open the study site](https://h7am0.github.io/ECU-Nursing/)**
+<p><b>One home for every ECU Nursing subject: bilingual mind maps, practice questions with instant feedback, and timed exams.</b></p>
 
-> **Join the ECU Nursing Telegram channel** for revision updates and new material: **[t.me/ecu_nursing](https://t.me/ecu_nursing)**
+<p>
+<a href="https://h7am0.github.io/ECU-Nursing/">🌐 Live site</a> &nbsp;·&nbsp;
+<a href="https://t.me/ecu_nursing">📢 Telegram channel</a> &nbsp;·&nbsp;
+<a href="https://www.instagram.com/by_7amo/">📸 Instagram</a> &nbsp;·&nbsp;
+<a href="https://t.me/api_3">✈️ Telegram</a>
+</p>
 
-## Screenshots
+</div>
 
-### Home page
+![ECU Nursing home page](assets/screenshots/home-ar.png)
 
-![Arabic home page with the five subjects](assets/screenshots/home-ar.png)
+## ✨ What is inside
 
-### Practice and timed-exam modes on a phone
+- **Five subjects in one site:** Applied Nutrition, Biochemistry, Chinese Language, Health Assessment and Pathophysiology.
+- **Bilingual mind maps** for every lecture, English with Arabic under each point.
+- **Practice questions with instant feedback** — MCQ, matching and fill-in-the-blank, each answer explained in Arabic.
+- **Doctor's revision kept separate** from expected exam practice, so students know which is which.
+- **Timed exams** with a duration you choose, a final score and a full review of your mistakes.
+- **Flashcards, quick search, stars for hard questions, and a progress bar for every lecture.**
+- **Dark mode by default, no accounts, no downloads** — open the link and start studying.
 
-![Health Assessment practice and timed-exam options on a phone](assets/screenshots/health-assessment-modes-mobile.png)
+## 🚀 How to use it
 
-### Health Assessment timed exam on a phone
+1. Open the [live site](https://h7am0.github.io/ECU-Nursing/).
+2. Pick your subject from the home page.
+3. Read the mind map for the lecture, then solve its questions — the site tells you straight away why an answer is right or wrong.
+4. Before the exam, take a timed exam and review only the ones you got wrong.
+5. Revision PDFs and updates are posted on the [Telegram channel](https://t.me/ecu_nursing).
 
-![Health Assessment timed exam question view on a phone](assets/screenshots/health-assessment-timed-exam-mobile.png)
+## 📚 Subjects
 
-## Subjects and current content
+| Subject | Study units | Timed exam practice |
+| --- | ---: | --- |
+| Applied Nutrition | 11 lectures | 1 set of 50 MCQs |
+| Biochemistry | 7 topics | 1 set of 30 MCQs |
+| Chinese Language | 7 lessons + 1 radicals review | 1 set of 20 MCQs |
+| Health Assessment | 10 lectures | 3 forms of 40 MCQs |
+| Pathophysiology | 13 lectures | 1 set of 26 MCQs |
 
-Counts below are from the current source data. **Unit MCQs** are questions attached to topics or lectures; they are separate from the timed exam sets.
+## 📸 Screenshots
 
-| Subject | Study units | Unit MCQs | Doctor-source material | Timed exam practice |
-| --- | ---: | ---: | ---: | --- |
-| Applied Nutrition | 11 lectures | 220 | 115 doctor-source questions | 1 set of 50 MCQs; practice also has 10 fill-ins and 5 matching sets |
-| Biochemistry | 7 topics | 82 | 6 doctor-source questions | 1 set of 30 MCQs |
-| Chinese Language | 7 lessons + 1 radicals review | 63 | 78 doctor-source questions | 1 set of 20 MCQs |
-| Health Assessment | 10 lectures | 29 | 356 doctor-source questions | 3 distinct forms of 40 MCQs each |
-| Pathophysiology | 13 lectures | 108 | No separate question bank; 47 doctor-emphasis points | 1 set of 26 MCQs |
+| Practice and timed-exam modes | Timed exam on a phone |
+| --- | --- |
+| ![Health Assessment practice and timed-exam choices on a phone](assets/screenshots/health-assessment-modes-mobile.png) | ![Timed exam question view on a phone](assets/screenshots/health-assessment-timed-exam-mobile.png) |
 
-Doctor-source questions are kept separate from expected exam practice. Health Assessment's three timed forms use distinct questions selected from the doctor's revision bank. The current timed practice does **not** have three forms for every subject.
+## 🙏 Credits
 
-## Features
+- A voluntary student effort for ECU Nursing classmates, independent and not affiliated with Egyptian Chinese University.
+- Content follows the course lectures and the doctor's revision sessions.
+- Built with AI tools as an assistant for code and content organization; the study structure and the review are mine.
 
-- Arabic-first navigation with English course terms and bilingual mind maps and explanations.
-- Lecture and topic sections with clear navigation, comparison material, and question practice.
-- Untimed practice with immediate feedback, plus timed exams where students choose the duration.
-- Separate doctor-revision and expected-exam material where it is available.
-- Flashcards and other practice activities on supported subjects.
-- A Telegram channel link for updates and shared revision material.
+## 👤 Author
 
-## Technology
+<div align="center">
 
-React 19, TypeScript, Vite 6, Tailwind CSS 4, and Wouter. The site is built for GitHub Pages with hash-based routes.
+<img src="https://telegra.ph/file/19f7cbbf3959941cda6b5.jpg" width="128" alt="Hamo" />
 
-## Run locally
+**Hamo • حـمــو**
 
-```bash
-npm install
-npm run dev
-```
+<a href="https://www.instagram.com/by_7amo/">Instagram <img src="https://cdn.simpleicons.org/instagram/E4405F" width="16" alt="Instagram" /></a>
+·
+<a href="https://t.me/api_3"><img src="https://cdn.simpleicons.org/telegram/26A5E4" width="16" alt="Telegram" /> Telegram</a>
 
-To check types and build:
+</div>
 
-```bash
-npm run typecheck
-npm run build
-```
-
-The production build is generated in `dist/`. GitHub Pages serves the deployed site from `docs/` on `main`.
-
-## License
+## 📄 License
 
 [MIT](LICENSE)
