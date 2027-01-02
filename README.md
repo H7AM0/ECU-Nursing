@@ -1,16 +1,12 @@
 <div align="center">
 
-<img src="https://telegra.ph/file/19f7cbbf3959941cda6b5.jpg" width="110" alt="ECU Nursing logo" />
-
 <h1>ECU Nursing</h1>
 
 <p><b>One home for every ECU Nursing subject: bilingual mind maps, practice questions with instant feedback, and timed exams.</b></p>
 
 <p>
-<a href="https://h7am0.github.io/ECU-Nursing/">🌐 Live site</a> &nbsp;·&nbsp;
-<a href="https://t.me/ecu_nursing">📢 Telegram channel</a> &nbsp;·&nbsp;
-<a href="https://www.instagram.com/by_7amo/">📸 Instagram</a> &nbsp;·&nbsp;
-<a href="https://t.me/api_3">✈️ Telegram</a>
+<a href="https://h7am0.github.io/ECU-Nursing/"><img src="https://cdn.simpleicons.org/googlechrome/16B9E8" width="16" alt="Live site" /> Live site</a> &nbsp;·&nbsp;
+<a href="https://t.me/ecu_nursing"><img src="https://cdn.simpleicons.org/telegram/26A5E4" width="16" alt="Telegram channel" /> Telegram channel</a>
 </p>
 
 </div>
@@ -44,6 +40,10 @@
 | Chinese Language | 7 lessons + 1 radicals review | 1 set of 20 MCQs |
 | Health Assessment | 10 lectures | 3 forms of 40 MCQs |
 | Pathophysiology | 13 lectures | 1 set of 26 MCQs |
+
+## 🎬 Demo
+
+![ECU Nursing in use: comparison tables, matching questions and a timed exam](assets/screenshots/site-demo.gif)
 
 ## 📸 Screenshots
 
