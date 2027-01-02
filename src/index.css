@@ -644,10 +644,17 @@ main figure.bg-card {
 }
 
 @media (max-width: 639px) {
-  nav a,
-  nav button,
-  main button,
-  main [role="tab"] {
+  a,
+  button,
+  [role="tab"],
+  summary,
+  input,
+  select {
     min-height: 44px;
+  }
+  footer a,
+  main a:not(.subject-card):not(.block) {
+    display: inline-flex;
+    align-items: center;
   }
 }
