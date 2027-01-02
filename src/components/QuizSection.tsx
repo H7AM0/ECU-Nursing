@@ -229,9 +229,9 @@ export default function QuizSection({
   }, [defaultTab]);
 
   const tabs = [
-    { key: "mcq" as const, label: `MCQ (${mcqs.length})`, icon: "📝", show: mcqs.length > 0 },
-    { key: "match" as const, label: `Matching (${matching.length})`, icon: "🔗", show: matching.length > 0 },
-    { key: "fill" as const, label: `Fill-in-Blank (${fills.length})`, icon: "✏️", show: fills.length > 0 },
+    { key: "mcq" as const, arabic: "أسئلة متعددة", label: `MCQ (${mcqs.length})`, icon: "📝", show: mcqs.length > 0 },
+    { key: "match" as const, arabic: "التوصيل", label: `Matching (${matching.length})`, icon: "🔗", show: matching.length > 0 },
+    { key: "fill" as const, arabic: "اكمل الجملة", label: `Fill-in-Blank (${fills.length})`, icon: "✏️", show: fills.length > 0 },
   ].filter(t => t.show);
 
   if (tabs.length === 0) return null;
@@ -243,18 +243,19 @@ export default function QuizSection({
           {tabs.map(t => (
             <button key={t.key}
               onClick={() => setTab(t.key)}
-              className={`flex-1 py-2 px-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+              className={`flex-1 min-h-11 py-2 px-2 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                 tab === t.key ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              {t.icon} {t.label}
+              <span className="arabic-text block text-sm font-extrabold leading-tight">{t.icon} {t.arabic}</span>
+              <span className="block text-[11px] opacity-75 leading-tight">{t.label}</span>
             </button>
           ))}
         </div>
       )}
       <div key={tab} className="tab-panel">
         {tab === "mcq" && mcqs.length > 0 && <MCQSet mcqs={mcqs} lectureId={lectureId} />}
-        {tab === "match" && <div className="space-y-4">{matching.map(q => <MatchingGame key={q.id} q={q} title="Matching — وصّل كل مصطلح بتعريفه" />)}</div>}
+        {tab === "match" && <div className="space-y-4">{matching.map(q => <MatchingGame key={q.id} q={q} title="وصّل كل مصطلح بتعريفه — Matching" />)}</div>}
         {tab === "fill" && <div className="space-y-4">{fills.map((q, i) => <FillBlock key={q.id} q={q} idx={i} onAnswer={() => handleFillAnswer(q.id)} />)}</div>}
       </div>
     </div>

@@ -642,3 +642,12 @@ main figure.bg-card {
   main details.bg-card:hover,
   main figure.bg-card:hover { transform: none !important; }
 }
+
+@media (max-width: 639px) {
+  nav a,
+  nav button,
+  main button,
+  main [role="tab"] {
+    min-height: 44px;
+  }
+}

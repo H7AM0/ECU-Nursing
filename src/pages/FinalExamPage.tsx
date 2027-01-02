@@ -323,9 +323,9 @@ export default function FinalExamPage() {
   const totalPossible = finalExamMCQs.length + finalExamFills.length + matchTotal;
 
   const tabs = [
-    { key: "mcq" as const, label: `📝 MCQ (${finalExamMCQs.length})`, sub: `${mcqCorrect}/${mcqAnswered} correct` },
-    { key: "fill" as const, label: `✏️ Fill-in-Blank (${finalExamFills.length})`, sub: `${fillCorrect}/${fillAnswered} correct` },
-    { key: "match" as const, label: `🔗 Matching (${finalExamMatching.length} sets)`, sub: `${matchCorrect}/${matchTotal} correct` },
+    { key: "mcq" as const, arabic: "📝 أسئلة متعددة", label: `MCQ (${finalExamMCQs.length})`, sub: `${mcqCorrect}/${mcqAnswered} correct` },
+    { key: "fill" as const, arabic: "✏️ اكمل الجملة", label: `Fill-in-Blank (${finalExamFills.length})`, sub: `${fillCorrect}/${fillAnswered} correct` },
+    { key: "match" as const, arabic: "🔗 التوصيل", label: `Matching (${finalExamMatching.length} sets)`, sub: `${matchCorrect}/${matchTotal} correct` },
   ];
 
   return (
@@ -334,8 +334,8 @@ export default function FinalExamPage() {
       <SubjectBreadcrumb subjectName="Applied Nutrition" subjectHref="/applied-nutrition" current="الامتحان التدريبي" />
       <div className="text-center">
         <div className="text-4xl mb-2">📝</div>
-        <h1 className="text-2xl font-extrabold text-primary mb-1">Final Exam</h1>
-        <p className="arabic-text text-muted-foreground text-sm">الامتحان النهائي — Applied Nutrition</p>
+        <h1 className="arabic-text text-3xl font-extrabold text-primary mb-1">الامتحان النهائي</h1>
+        <p className="text-muted-foreground text-sm">Final Exam — Applied Nutrition</p>
         <p className="text-sm text-muted-foreground mt-2">
           {finalExamMCQs.length} MCQ • {finalExamFills.length} Fill-in-Blank • {finalExamMatching.length} Matching Sets
         </p>
@@ -364,7 +364,8 @@ export default function FinalExamPage() {
               tab === t.key ? "bg-card text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <div>{t.label}</div>
+            <div className="arabic-text text-sm font-extrabold leading-tight">{t.arabic}</div>
+            <div className="opacity-75 text-[11px] leading-tight">{t.label}</div>
             <div className="opacity-70 text-xs">{t.sub}</div>
           </button>
         ))}

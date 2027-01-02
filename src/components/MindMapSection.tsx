@@ -49,8 +49,8 @@ export default function MindMapSection({ nodes }: { nodes: MindMapNode[] }) {
   return (
     <div className="space-y-3">
       <div className="bg-primary/5 rounded-xl p-3 mb-4 text-sm text-primary font-medium border border-primary/20">
-        💡 Click any section to expand or collapse. Arabic translations shown below each term.
-        <span className="arabic-text block text-xs mt-1 text-muted-foreground">انقر لتوسيع أو طي أي قسم. تظهر الترجمة العربية أسفل كل مصطلح.</span>
+        <span className="arabic-text block text-base font-extrabold">💡 انقر لتوسيع أو طي أي قسم. تظهر الترجمة العربية أسفل كل مصطلح.</span>
+        <span className="block text-xs mt-1 text-muted-foreground">Click any section to expand or collapse. Arabic translations shown below each term.</span>
       </div>
       {nodes.map((node, i) => (
         <MindNode key={i} node={node} depth={0} />

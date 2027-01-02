@@ -180,7 +180,7 @@ export default function LecturePage() {
             return (
               <button key={s}
                 onClick={() => goSection(s)} role="tab" aria-selected={isActive} aria-current={isActive ? "page" : undefined}
-                className={`flex-1 flex flex-col items-center py-2 px-2 rounded-xl text-xs font-medium card-lift border-2 ${
+                className={`flex-1 min-h-11 flex flex-col items-center justify-center py-2 px-2 rounded-xl text-xs font-medium card-lift border-2 ${
                   isActive
                     ? `${colorBg[lecture.color]} text-white border-transparent shadow-md scale-105`
                     : isPast
@@ -189,8 +189,8 @@ export default function LecturePage() {
                 }`}
               >
                 <span className="text-base">{isPast && !isActive ? "✅" : meta.icon}</span>
-                <span className="mt-0.5">{meta.label}</span>
-                <span className="arabic-text text-xs opacity-80">{meta.arabic}{isActive ? " · أنت هنا" : ""}</span>
+                <span className="arabic-text mt-0.5 text-sm font-extrabold leading-tight">{meta.arabic}{isActive ? " · أنت هنا" : ""}</span>
+                <span className="text-[11px] opacity-75 leading-tight">{meta.label}</span>
               </button>
             );
           })}

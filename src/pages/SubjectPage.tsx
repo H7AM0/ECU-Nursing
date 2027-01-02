@@ -91,8 +91,9 @@ export default function SubjectPage() {
       <SubjectBreadcrumb subjectName={subject.name} subjectHref={`/subject/${subject.id}`} current={breadcrumbCurrent} />
       <div className={`bg-gradient-to-l ${subject.color} rounded-3xl px-5 sm:px-6 py-7 text-center shadow-sm`}>
         <p className="text-4xl" aria-hidden>{subject.icon}</p>
-        <h1 className="font-extrabold text-2xl text-white mt-2">{subject.name}</h1>
-        <p className="arabic-text text-white/85 mt-1">{subject.nameAr} · {subject.code} · الامتحان {subject.examDate} ({subject.examTime})</p>
+        <h1 className="arabic-text font-extrabold text-3xl text-white mt-2">{subject.nameAr}</h1>
+        <p className="text-white/85 text-sm mt-1">{subject.name} · {subject.code}</p>
+        <p className="arabic-text text-white/90 font-bold mt-1">الامتحان {subject.examDate} ({subject.examTime})</p>
       </div>
 
       <p className="arabic-text text-center text-sm font-bold leading-relaxed mt-4 px-2">
@@ -174,8 +175,8 @@ export default function SubjectPage() {
                   <Link href="/" className="text-primary hover:underline">قائمة المواد</Link>
                 </div>
                 {topicNav?.sourceLabel && <p className="text-xs font-extrabold text-primary mt-4">{topicNav.sourceLabel} · {subject.name}</p>}
-                <h2 className="font-extrabold text-xl mt-2"><span aria-hidden>{topic.icon}</span> {topicNav?.title}</h2>
-                <p className="arabic-text text-muted-foreground">{topicNav?.arabicTitle}</p>
+                <h2 className="arabic-text font-extrabold text-2xl mt-2"><span aria-hidden>{topic.icon}</span> {topicNav?.arabicTitle}</h2>
+                <p className="text-sm text-muted-foreground mt-0.5">{topicNav?.title}</p>
                 <div className="grid grid-cols-3 gap-1.5 mt-5" role="tablist" aria-label="أقسام المحاضرة أو الموضوع">
                   {[
                     { key: "map", label: "الخريطة والشرح" },
@@ -223,7 +224,7 @@ export default function SubjectPage() {
             <div className="mt-5 space-y-4">
               {content.finalRevision.map((s, i) => (
                 <details key={i} className="bg-card border border-border rounded-2xl px-5 py-4" open={i === 0}>
-                  <summary className="font-bold cursor-pointer list-none">{s.title} <span className="arabic-text text-primary text-xs font-bold">· دوس يفتح ▾</span> <span className="arabic-text text-muted-foreground text-sm">· {s.titleAr}</span></summary>
+                  <summary className="cursor-pointer list-none"><span className="arabic-text font-extrabold text-base">{s.titleAr}</span> <span className="arabic-text text-primary text-xs font-bold">· دوس يفتح ▾</span> <span className="block text-xs text-muted-foreground mt-0.5">{s.title}</span></summary>
                   <ul className="mt-3 space-y-2.5">
                     {s.points.map((p, j) => (
                       <li key={j}>

@@ -54,8 +54,8 @@ export default function SubjectsPage() {
             <div className={`bg-gradient-to-l ${s.color} px-5 py-4 flex items-center gap-3`}>
               <span className="subject-icon text-3xl" aria-hidden>{s.icon}</span>
               <span className="min-w-0">
-                <span className="block font-bold text-white leading-tight">{s.name}</span>
-                <span className="arabic-text block text-white/85 text-sm">{s.nameAr} · {s.code}</span>
+                <span className="arabic-text block font-extrabold text-lg text-white leading-tight">{s.nameAr}</span>
+                <span className="block text-white/85 text-xs mt-0.5">{s.name} · {s.code}</span>
               </span>
               <span className={`ms-auto shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${
                 s.status === "ready"
@@ -83,7 +83,7 @@ export default function SubjectsPage() {
       
       <p className="text-center mt-10">
         <a href="https://t.me/ecu_nursing" target="_blank" rel="noopener noreferrer"
-          className="arabic-text inline-block px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
+          className="arabic-text inline-flex min-h-11 items-center px-5 py-2.5 rounded-xl text-sm font-bold bg-[#0077b5] text-white hover:bg-[#00669c] transition-colors">
           📢 ملفات المراجعة والتحديثات على تيليجرام
         </a>
       </p>
